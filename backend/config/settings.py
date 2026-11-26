@@ -8,13 +8,15 @@ from dotenv import load_dotenv
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
-DATA_PATH = BACKEND_DIR / "data" / "assistant_state.json"
+IS_VERCEL = bool(os.getenv("VERCEL"))
+DATA_PATH = (Path("/tmp/turnix_data") if IS_VERCEL else (BACKEND_DIR / "data")) / "assistant_state.json"
 ENV_PATH = BACKEND_DIR / ".env"
 
 
 def reload_env() -> None:
-    """Recarga backend/.env en memoria."""
-    load_dotenv(ENV_PATH, override=True)
+    """Recarga backend/.env en memoria si existe (en Vercel usa Environment Variables)."""
+    if ENV_PATH.exists():
+        load_dotenv(ENV_PATH, override=True)
 
 
 reload_env()

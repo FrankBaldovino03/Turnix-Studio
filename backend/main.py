@@ -1,6 +1,14 @@
 """Punto de entrada del servidor Flask de Turnix (con blindaje de seguridad)."""
+import os
+import sys
 import threading
 import time
+from pathlib import Path
+
+_BACKEND_DIR = str(Path(__file__).resolve().parent)
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
+
 from flask import Flask
 from flask_cors import CORS
 from api import register_blueprints
@@ -12,9 +20,13 @@ from services.mail_service import procesar_recordatorios_correo
 def create_app() -> Flask:
     app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="/static")
     app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 300
+    origins = ["http://127.0.0.1:5000", "http://localhost:5000"]
+    vercel_url = os.getenv("VERCEL_URL", "").strip()
+    if vercel_url:
+        origins.append(f"https://{vercel_url}")
     CORS(
         app,
-        resources={r"/api/*": {"origins": ["http://127.0.0.1:5000", "http://localhost:5000"]}},
+        resources={r"/api/*": {"origins": origins}},
         supports_credentials=True,
     )
     aplicar_seguridad_app(app)
