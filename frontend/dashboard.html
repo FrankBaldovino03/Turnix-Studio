@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Turnix </title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant+Garamond:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/base/variables.css">
+  <link rel="stylesheet" href="/static/css/base/layout.css">
+  <link rel="stylesheet" href="/static/css/base/components.css">
+  <link rel="stylesheet" href="/static/css/modules/agenda.css?v=20261126a">
+  <link rel="stylesheet" href="/static/css/modules/nomina.css">
+  <link rel="stylesheet" href="/static/css/modules/equipo.css">
+  <link rel="stylesheet" href="/static/css/modules/clientes.css">
+  <link rel="stylesheet" href="/static/css/modules/enlaces.css">
+  <link rel="stylesheet" href="/static/css/modules/analisis.css">
+  <link rel="stylesheet" href="/static/css/modules/finanzas.css">
+  <link rel="stylesheet" href="/static/css/modules/servicios.css">
+  <link rel="stylesheet" href="/static/css/modules/productos.css">
+  <link rel="stylesheet" href="/static/css/modules/resenas.css">
+  <link rel="stylesheet" href="/static/css/modules/suscripcion.css">
+  <link rel="stylesheet" href="/static/css/modules/wizard.css">
+  <link rel="stylesheet" href="/static/css/modules/configuracion.css">
+  <link rel="stylesheet" href="/static/css/modules/asistente.css">
+  <link rel="stylesheet" href="/static/css/base/responsive.css?v=20261126a">
+</head>
+
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Backdrop móvil -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- ===== MENÚ LATERAL ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="tx-brand-lockup" style="display:inline-flex;align-items:center;gap:10px;" aria-label="Turnix Studio">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:32px;height:32px;display:block;flex:none;color:var(--gold, #6366f1);">
+            <path d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z" fill="currentColor"/>
+            <rect x="6" y="42" width="16" height="16" rx="1.5" fill="currentColor" opacity="0.82"/>
+          </svg>
+          <span style="display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.025em;line-height:0.96;color:var(--cream, #f5efe6);">Turnix</span>
+            <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:13.5px;letter-spacing:0.04em;color:var(--gold-bright, var(--gold, #a5b4fc));margin-top:1px;">Studio</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group">
+          <div class="nav-label">OPERACIÓN DIARIA</div>
+          <a class="nav-item active" data-view="agenda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Agenda</span>
+          </a>
+          <a class="nav-item" data-view="nomina">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+            <span>Nómina</span>
+          </a>
+          <a class="nav-item" data-view="equipo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Equipo de trabajo</span>
+          </a>
+          <a class="nav-item" data-view="clientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+              <circle cx="10" cy="7" r="4" />
+              <path d="M21 11v6M18 14h6" />
+            </svg>
+            <span>Clientes</span>
+          </a>
+          <a class="nav-item" data-view="enlaces">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Reservas por enlace</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">GESTIÓN Y ANÁLISIS</div>
+          <div class="nav-accordion">
+            <button type="button" class="nav-item has-sub" data-sub="sub-analisis">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 3v18h18" />
+                <path d="M18 17V9M13 17V5M8 17v-3" />
+              </svg>
+              <span>Análisis de Datos</span>
+              <i class="chev"></i>
+            </button>
+            <div class="submenu" id="sub-analisis">
+              <a class="sub-item active" data-view="analisis" data-analisis-tab="historico"><svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg><span>Histórico de citas</span></a>
+              <a class="sub-item" data-view="analisis" data-analisis-tab="ingresos"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg><span>Resumen de ingresos</span></a>
+              <a class="sub-item" data-view="analisis" data-analisis-tab="clientes-mov"><svg viewBox="0 0 24 24">
+                  <path d="M3 3v18h18" />
+                  <path d="M7 15l4-4 3 3 5-6" />
+                </svg><span>Movimiento de clientes</span></a>
+              <a class="sub-item" data-view="analisis" data-analisis-tab="por-cobrar"><svg viewBox="0 0 24 24">
+                  <path d="M20 7H5a2 2 0 0 1 0-4h13v4" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15V7" />
+                  <circle cx="16" cy="14" r="1" />
+                </svg><span>Servicios por cobrar</span></a>
+              <a class="sub-item" data-view="analisis" data-analisis-tab="rentabilidad"><svg viewBox="0 0 24 24">
+                  <path d="M5 21V10M12 21V3M19 21v-7" />
+                </svg><span>Rentabilidad</span></a>
+            </div>
+          </div>
+
+          <div class="nav-accordion">
+            <button type="button" class="nav-item has-sub" data-sub="sub-finanzas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3l9-5Z" />
+              </svg>
+              <span>Finanzas</span>
+              <i class="chev"></i>
+            </button>
+            <div class="submenu" id="sub-finanzas">
+              <a class="sub-item" data-view="finanzas" data-fin-tab="movimientos"><svg viewBox="0 0 24 24">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg><span>Movimientos</span></a>
+              <a class="sub-item" data-view="finanzas" data-fin-tab="nuevo"><svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="15" height="13" rx="2" />
+                  <path d="M20 2v6M17 5h6" />
+                </svg><span>Nuevo movimiento</span></a>
+              <a class="sub-item" data-view="finanzas" data-fin-tab="cierre"><svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M7 8h10M7 12h4M7 16h4M15 14h2v4h-2z" />
+                </svg><span>Cierre de caja</span></a>
+              <a class="sub-item" data-view="finanzas" data-fin-tab="historial"><svg viewBox="0 0 24 24">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5M12 7v5l3 2" />
+                </svg><span>Historial de cierres</span></a>
+              <a class="sub-item" data-view="finanzas" data-fin-tab="ganancias"><svg viewBox="0 0 24 24">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg><span>Ganancias del local</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">CATÁLOGO</div>
+          <div class="nav-accordion">
+            <button type="button" class="nav-item has-sub" data-sub="sub-servicios">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Servicios</span>
+              <i class="chev"></i>
+            </button>
+            <div class="submenu" id="sub-servicios">
+              <a class="sub-item" data-view="servicios" data-svc-tab="lista"><svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg><span>Servicios</span></a>
+              <a class="sub-item" data-view="servicios" data-svc-tab="crear"><svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14" />
+                </svg><span>Crear servicio</span></a>
+            </div>
+          </div>
+
+          <div class="nav-accordion">
+            <button type="button" class="nav-item has-sub" data-sub="sub-productos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+                <path d="m12 12 8-4.5M12 12v9M12 12 4 7.5" />
+              </svg>
+              <span>Productos</span>
+              <i class="chev"></i>
+            </button>
+            <div class="submenu" id="sub-productos">
+              <a class="sub-item" data-view="productos" data-prd-tab="lista"><svg viewBox="0 0 24 24">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+                  <path d="m12 12 8-4.5M12 12v9M12 12 4 7.5" />
+                </svg><span>Productos</span></a>
+              <a class="sub-item" data-view="productos" data-prd-tab="venta"><svg viewBox="0 0 24 24">
+                  <path d="M3 9l1-5h16l1 5" />
+                  <path d="M4 9v11h16V9" />
+                  <path d="M9 20v-6h6v6" />
+                </svg><span>Venta</span></a>
+              <a class="sub-item" data-view="productos" data-prd-tab="categorias"><svg viewBox="0 0 24 24">
+                  <path d="M12 3l4 7H8l4-7Z" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <circle cx="17.5" cy="17.5" r="3.5" />
+                </svg><span>Categorías</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-label">AJUSTES Y MÁS</div>
+          <a class="nav-item" data-view="resenas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Reseñas</span>
+          </a>
+          <a class="nav-item" data-view="suscripcion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
+            </svg>
+            <span>Mi suscripción</span>
+          </a>
+          <a class="nav-item" data-view="pagos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M7 9h10M7 13h6" />
+            </svg>
+            <span>Mis pagos</span>
+          </a>
+          <a class="nav-item" data-view="configuracion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Configuración</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a class="nav-item logout" id="logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="btn-toggle-sidebar" aria-label="Alternar menú lateral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div class="biz-greeting">
+            <input type="file" id="biz-logo-file" accept="image/*" hidden>
+            <div class="avatar" id="biz-avatar-btn" title="Haz clic para cambiar la foto del negocio">
+              <img id="user-avatar-img" alt="Logo del negocio" hidden>
+              <span id="user-avatar-text" class="avatar-default-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="greeting-text">
+              <span class="saludo" id="saludo-hora">¡Buenas noches!</span>
+              <strong id="user-nombre">Mi Negocio</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="trial-badge" id="trial-badge">🎁 Te quedan 15 días de prueba gratis</span>
+
+          <button type="button" class="voice-btn" id="btn-voz" title="Asistente Turnix (consulta cualquier duda)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+              <path d="M19 11a7 7 0 0 1-14 0" />
+              <path d="M12 18v3" />
+              <path d="M8.5 21h7" />
+              <circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Asistente</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="btn-soporte" aria-label="Soporte técnico" title="Soporte">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path
+                d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+          </button>
+
+          <div class="notif-wrap" id="notif-wrap">
+            <button type="button" class="icon-btn notif-btn" id="btn-notif" aria-label="Notificaciones"
+              title="Notificaciones">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-dot" id="notif-dot" hidden></span>
+            </button>
+
+            <div class="notif-pop hidden" id="notif-panel">
+              <div class="notif-pop-head">
+                <div class="notif-head-title">
+                  <strong>Notificaciones</strong>
+                  <span class="notif-count-pill hidden" id="notif-count-pill">0</span>
+                </div>
+                <div class="notif-head-actions">
+                  <button type="button" class="notif-clear-btn" id="btn-limpiar-notifs" title="Marcar todas como leídas">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 12 6 17 15 8"/><polyline points="9 12 14 17 23 8"/></svg>
+                    <span>Marcar todas leídas</span>
+                  </button>
+                  <button type="button" class="icon-btn-sm notif-close-x" id="close-notif-panel" aria-label="Cerrar">✕</button>
+                </div>
+              </div>
+              <div class="notif-pop-list" id="notif-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chatbot Flotante del Asistente Turnix (Voz femenina + "Hey Turnix") -->
+      <div class="voice-card voice-chatbot hidden" id="voice-card" role="dialog" aria-label="Asistente Turnix">
+        <div class="voice-card-head">
+          <div class="voice-bot-id">
+            <span class="voice-bot-avatar" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.6 3.7L17.5 8l-3.9 1.3L12 13l-1.6-3.7L6.5 8l3.9-1.3L12 3Z"/>
+                <path d="M5 16l.8 1.8L7.6 18.6l-1.8.8L5 21l-.8-1.6-1.8-.8 1.8-.8L5 16Z"/>
+                <path d="M19 15l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7.7-1.5Z"/>
+              </svg>
+              <i class="voice-bot-online"></i>
+            </span>
+            <div>
+              <strong>Turnix Asistente</strong>
+              <small id="voice-status">En línea · Di "Hey Turnix"</small>
+            </div>
+          </div>
+          <div class="voice-head-right">
+            <button type="button" class="voice-wake-pill" id="voice-wake-btn" title="Activar escucha continua 'Hey Turnix'">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              <span>Hey Turnix</span>
+            </button>
+            <button type="button" class="icon-btn-sm" id="close-voice" aria-label="Cerrar asistente">✕</button>
+          </div>
+        </div>
+
+        <div class="voice-messages" id="voice-messages">
+          <div class="voice-msg bot">
+            ¡Hola! Soy tu asistente Turnix. Pregúntame lo que necesites o di <strong>"Hey Turnix"</strong> seguido de tu pregunta.
+          </div>
+        </div>
+
+        <div class="voice-chips" id="voice-chips">
+          <button type="button" class="voice-chip" data-vq="¿Cuántas reservas tengo para mañana?">Reservas mañana</button>
+          <button type="button" class="voice-chip" data-vq="¿Cuánto hemos facturado hoy?">Ingresos hoy</button>
+          <button type="button" class="voice-chip" data-vq="¿Qué productos tienen bajo stock?">Stock bajo</button>
+          <button type="button" class="voice-chip" data-vq="¿Cuántos días me quedan de suscripción?">Mi suscripción</button>
+        </div>
+
+        <form class="voice-ask-form" id="voice-form">
+          <input type="text" id="voice-input" placeholder='Pregúntame lo que quieras...' autocomplete="off" />
+          <button type="button" class="voice-mini-mic" id="voice-mic-btn" title="Hablar por micrófono" aria-label="Hablar por micrófono">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button type="submit" class="voice-ask-btn" aria-label="Enviar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Banner de Bienvenida y Progreso -->
+      <section class="onboarding-banner" id="onboarding-banner">
+        <div class="onboarding-head" id="onboarding-toggle">
+          <div class="onboarding-left">
+            <span class="rocket-ico" aria-hidden="true">🚀</span>
+            <div class="onboarding-info">
+              <strong id="welcome-title">Configura tu negocio</strong>
+              <span class="onboarding-sub" id="onboarding-count">1 de 6 completados</span>
+            </div>
+          </div>
+          <div class="onboarding-right">
+            <svg class="arrow-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </div>
+        </div>
+        <ul class="onboarding-steps hidden" id="onboarding-steps"></ul>
+      </section>
+      <div id="views-root"></div>
+    </div>
+  </div>
+
+  <div id="modals-root"></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/js/core/legalConsent.js?v=20261125a"></script>
+  <script src="/static/js/api/httpClient.js"></script>
+  <script src="/static/js/api/syncApi.js"></script>
+  <script src="/static/js/api/whatsappApi.js"></script>
+  <script src="/static/js/core/store.js?v=20261123"></script>
+  <script src="/static/js/core/ui.js?v=20261123"></script>
+  <script src="/static/js/modules/wizard.js"></script>
+  <script src="/static/js/modules/agenda.js"></script>
+  <script src="/static/js/modules/nomina.js"></script>
+  <script src="/static/js/modules/equipo.js"></script>
+  <script src="/static/js/modules/clientes.js?v=20261126a"></script>
+  <script src="/static/js/modules/enlaces.js"></script>
+  <script src="/static/js/modules/analisis.js"></script>
+  <script src="/static/js/modules/finanzas.js"></script>
+  <script src="/static/js/modules/servicios.js"></script>
+  <script src="/static/js/modules/productos.js"></script>
+  <script src="/static/js/modules/resenas.js"></script>
+  <script src="/static/js/modules/suscripcion.js"></script>
+  <script src="/static/js/modules/asistente.js?v=20261123"></script>
+  <script src="/static/js/modules/configuracion.js?v=20261126b"></script>
+  <script src="/static/js/core/loader.js"></script>
+</body>
+
+</html>

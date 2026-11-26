@@ -1,0 +1,350 @@
+      <!-- ===== VISTA: EQUIPO DE TRABAJO ===== -->
+      <section class="view" id="view-equipo">
+        <div id="equipo-lista-view">
+          <div class="eq-page-head">
+            <h2>Equipo de trabajo</h2>
+          </div>
+          <div class="eq-toolbar">
+            <div class="eq-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="eq-buscar" placeholder="Buscar..." autocomplete="off" />
+            </div>
+            <div class="eq-filter-wrap">
+              <select id="eq-filtro-estado" class="eq-select">
+                <option value="todos">Todos los estados</option>
+                <option value="activo">Activos</option>
+                <option value="inactivo">Inactivos</option>
+              </select>
+            </div>
+            <button type="button" class="btn-gold-eq" id="btn-nuevo-esp">+ Agregar miembro</button>
+          </div>
+
+          <div class="eq-table-card">
+            <table class="eq-table">
+              <thead>
+                <tr>
+                  <th><button type="button" class="eq-sort-btn" id="eq-sort-nombre">Miembro <span class="eq-sort-arrows">↑↓</span></button></th>
+                  <th class="center"><button type="button" class="eq-sort-btn" id="eq-sort-calif">Calificación <span class="eq-sort-arrows">↑↓</span></button></th>
+                  <th class="center">Estado</th>
+                  <th class="center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-equipo"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="equipo-form-view" style="display:none">
+          <div class="eq-form-topbar">
+            <button type="button" class="eq-back-btn" id="btn-eq-volver" aria-label="Volver al equipo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h2 id="eq-form-title">Agregar trabajador</h2>
+          </div>
+
+          <div class="eq-form-layout">
+            <aside class="eq-form-side">
+              <div class="eq-side-worker">
+                <div class="eq-side-avatar" id="eq-side-avatar">
+                  <span id="eq-side-initial">N</span>
+                  <img id="eq-side-img" alt="" style="display:none" />
+                </div>
+                <span class="eq-side-name" id="eq-side-name">Nuevo trabajador</span>
+              </div>
+              <nav class="eq-side-nav">
+                <button type="button" class="eq-side-tab active" id="eq-tab-datos">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>Datos generales</span>
+                </button>
+                <button type="button" class="eq-side-tab" id="eq-tab-horario">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>Horario</span>
+                </button>
+              </nav>
+            </aside>
+
+            <form class="eq-form-main" id="form-especialista" novalidate>
+              <input type="hidden" id="es-edit-idx" value="" />
+
+              <div id="eq-panel-datos" class="eq-panel-fields">
+                <div class="eq-avatar-upload">
+                  <div class="eq-avatar-circle" id="es-foto-preview">
+                    <svg id="es-foto-placeholder" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                    <img id="es-foto-img" alt="Foto del trabajador" style="display:none" />
+                  </div>
+                  <label for="es-foto-file" class="eq-cam-btn" title="Subir foto">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </label>
+                  <input type="file" id="es-foto-file" accept="image/*" hidden />
+                </div>
+
+                <div class="eq-field">
+                  <label for="es-nombre">Nombre completo *</label>
+                  <input type="text" id="es-nombre" class="eq-underline-input" placeholder="Ej: Juan Pérez" required />
+                </div>
+
+                <div class="eq-field solo-plan-premium">
+                  <label for="es-usuario">Nombre de usuario</label>
+                  <input type="text" id="es-usuario" class="eq-underline-input" maxlength="60" placeholder="Ej: juan.barbero" autocomplete="off" />
+                </div>
+
+                <div class="eq-field">
+                  <label for="es-num-doc">Cédula o NIT *</label>
+                  <div class="eq-doc-row">
+                    <select id="es-tipo-doc" class="eq-underline-select">
+                      <option value="CC">CC - Cédula</option>
+                      <option value="CE">CE - Extranjería</option>
+                      <option value="NIT">NIT - Jurídico</option>
+                      <option value="TI">TI - Identidad</option>
+                    </select>
+                    <input type="text" id="es-num-doc" class="eq-underline-input" inputmode="numeric" placeholder="1234567890" required />
+                  </div>
+                  <small class="eq-hint">Elige el tipo y escribe solo los números.</small>
+                </div>
+
+                <div class="eq-field">
+                  <label for="es-tel">Teléfono</label>
+                  <div class="eq-tel-row">
+                    <span class="eq-tel-prefix">🇨🇴 +57</span>
+                    <input type="tel" id="es-tel" class="eq-underline-input" inputmode="numeric" maxlength="10" placeholder="3001234567" />
+                  </div>
+                  <small class="eq-hint">Número celular en Colombia (10 dígitos).</small>
+                </div>
+
+                <div class="eq-field solo-plan-premium">
+                  <label for="es-correo">Correo electrónico</label>
+                  <input type="email" id="es-correo" class="eq-underline-input" maxlength="120" placeholder="Ej: juan@correo.com" autocomplete="off" />
+                </div>
+
+                <div class="eq-switch-row">
+                  <label for="es-activo">Activo</label>
+                  <label class="eq-switch">
+                    <input type="checkbox" id="es-activo" checked />
+                    <span class="eq-switch-slider"></span>
+                  </label>
+                </div>
+
+                <!-- Doble casilla legal obligatoria e independiente (Ley 1581 de 2012 · SIC Colombia) -->
+                <div class="eq-legal-checks" style="margin:0.4rem 0 0.6rem;padding:0.75rem 0.9rem;border-radius:12px;border:1px solid var(--border);background:var(--surface-1);display:flex;flex-direction:column;gap:0.5rem;font-size:0.8rem;line-height:1.45;">
+                  <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
+                    <input type="checkbox" id="es-chk-terminos" required style="margin-top:2px;accent-color:var(--gold);" />
+                    <span>El especialista conoce y acepta los <a href="/legal#terminos" target="_blank" rel="noopener" style="color:var(--gold-bright);text-decoration:underline;font-weight:600;">Términos y Condiciones de Uso</a>. *</span>
+                  </label>
+                  <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
+                    <input type="checkbox" id="es-chk-privacidad" required style="margin-top:2px;accent-color:var(--gold);" />
+                    <span>El especialista autoriza el tratamiento de sus datos y notificaciones por WhatsApp según la <a href="/legal#privacidad" target="_blank" rel="noopener" style="color:var(--gold-bright);text-decoration:underline;font-weight:600;">Política de Privacidad (Ley 1581 de 2012 · SIC)</a>. *</span>
+                  </label>
+                </div>
+
+                <button type="button" class="eq-btn-full" id="btn-eq-siguiente">Siguiente</button>
+              </div>
+
+              <div id="eq-panel-horario" class="eq-panel-fields" style="display:none">
+                <div class="eq-horario-sec">
+                  <h3 class="eq-sec-title">Selecciona los días de la semana</h3>
+                  <div class="eq-days-grid" id="eq-horario-days">
+                    <div class="eq-days-col">
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Lun" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Lunes</span>
+                      </label>
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Mar" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Martes</span>
+                      </label>
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Mié" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Miércoles</span>
+                      </label>
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Jue" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Jueves</span>
+                      </label>
+                    </div>
+                    <div class="eq-days-col">
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Vie" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Viernes</span>
+                      </label>
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Sáb" checked />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Sábado</span>
+                      </label>
+                      <label class="eq-day-check">
+                        <input type="checkbox" class="eq-day-input" data-day="Dom" />
+                        <span class="eq-day-box" aria-hidden="true">✓</span>
+                        <span>Domingo</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eq-horario-sec">
+                  <h3 class="eq-sec-title">Selecciona el horario</h3>
+
+                  <div class="eq-shift-block">
+                    <label class="eq-shift-check">
+                      <input type="checkbox" id="eq-turno-manana" checked />
+                      <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                      <span>Turno mañana</span>
+                    </label>
+                    <div class="eq-shift-times" id="eq-manana-times">
+                      <div class="eq-time-group">
+                        <span>Inicio</span>
+                        <div class="eq-time-stepper">
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="h:1" aria-label="Subir hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-ini-h">9</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="h:-1" aria-label="Bajar hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="m:15" aria-label="Subir minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-ini-m">00</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="m:-15" aria-label="Bajar minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="p:1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-ini-p">AM</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaIni" data-step="p:-1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="eq-time-group">
+                        <span>Fin</span>
+                        <div class="eq-time-stepper">
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="h:1" aria-label="Subir hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-fin-h">12</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="h:-1" aria-label="Bajar hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="m:15" aria-label="Subir minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-fin-m">00</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="m:-15" aria-label="Bajar minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="p:1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tm-fin-p">PM</div>
+                            <button type="button" class="eq-step-arr" data-picker="mananaFin" data-step="p:-1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="eq-shift-block">
+                    <label class="eq-shift-check">
+                      <input type="checkbox" id="eq-turno-tarde" checked />
+                      <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                      <span>Turno tarde</span>
+                    </label>
+                    <div class="eq-shift-times" id="eq-tarde-times">
+                      <div class="eq-time-group">
+                        <span>Inicio</span>
+                        <div class="eq-time-stepper">
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="h:1" aria-label="Subir hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-ini-h">12</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="h:-1" aria-label="Bajar hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="m:15" aria-label="Subir minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-ini-m">00</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="m:-15" aria-label="Bajar minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="p:1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-ini-p">PM</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeIni" data-step="p:-1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="eq-time-group">
+                        <span>Fin</span>
+                        <div class="eq-time-stepper">
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="h:1" aria-label="Subir hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-fin-h">6</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="h:-1" aria-label="Bajar hora">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="m:15" aria-label="Subir minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-fin-m">00</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="m:-15" aria-label="Bajar minutos">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                          <div class="eq-step-col">
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="p:1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                            </button>
+                            <div class="eq-step-val" id="tt-fin-p">PM</div>
+                            <button type="button" class="eq-step-arr" data-picker="tardeFin" data-step="p:-1" aria-label="Cambiar AM/PM">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eq-horario-actions">
+                  <button type="button" class="eq-btn-sec" id="btn-eq-atras">Atrás</button>
+                  <button type="submit" class="eq-btn-full" id="btn-eq-guardar">Guardar trabajador</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>

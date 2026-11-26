@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Portal · Turnix</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/static/css/pages/trabajador.css?v=20261126c">
+</head>
+
+<body>
+  <div class="wp-layout" id="wp-layout">
+    <div class="wp-backdrop" id="wp-backdrop"></div>
+
+    <!-- Menú lateral del Especialista -->
+    <aside class="wp-sidebar" id="wp-sidebar">
+      <div class="wp-side-brand">
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:4px;" aria-label="Turnix Studio">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:30px;height:30px;display:block;flex:none;color:var(--accent, #6366f1);">
+            <path d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z" fill="currentColor"/>
+            <rect x="6" y="42" width="16" height="16" rx="1.5" fill="currentColor" opacity="0.82"/>
+          </svg>
+          <span style="display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:800;letter-spacing:-0.025em;line-height:0.96;">Turnix</span>
+            <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:13px;letter-spacing:0.04em;color:var(--accent-light, var(--accent, #a5b4fc));margin-top:1px;">Studio</span>
+          </span>
+        </div>
+        <small id="wp-side-biz">Mi Estudio</small>
+      </div>
+
+      <div class="wp-side-profile">
+        <div class="wp-side-avatar" id="wp-side-avatar">E</div>
+        <div class="wp-side-pinfo">
+          <strong id="wp-side-name">Especialista</strong>
+          <small id="wp-side-cargo">Especialista</small>
+        </div>
+      </div>
+
+      <nav class="wp-side-nav" aria-label="Menú del especialista">
+        <button type="button" class="wp-nav-item active" data-wp-tab="citas">
+          <i class="fa-regular fa-calendar-check wp-ico" aria-hidden="true"></i>
+          <span>Mis Citas</span>
+        </button>
+        <button type="button" class="wp-nav-item" data-wp-tab="horario">
+          <i class="fa-regular fa-clock wp-ico" aria-hidden="true"></i>
+          <span>Mi Horario</span>
+        </button>
+        <button type="button" class="wp-nav-item" data-wp-tab="ganancias">
+          <i class="fa-solid fa-wallet wp-ico" aria-hidden="true"></i>
+          <span>Mis Ganancias</span>
+        </button>
+        <button type="button" class="wp-nav-item" data-wp-tab="perfil">
+          <i class="fa-regular fa-user wp-ico" aria-hidden="true"></i>
+          <span>Mi Perfil</span>
+        </button>
+      </nav>
+
+      <div class="wp-side-foot">
+        <button type="button" class="wp-logout-btn" id="btn-wp-logout">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="wp-content">
+      <div class="wp-shell">
+        <!-- Barra superior editorial -->
+        <div class="wp-appbar">
+          <button type="button" class="wp-menu-btn" id="btn-wp-menu" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+
+          <span class="wp-appbar-brand" style="display:inline-flex;align-items:center;gap:8px;">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:24px;height:24px;display:block;flex:none;color:var(--accent, #6366f1);">
+              <path d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z" fill="currentColor"/>
+              <rect x="6" y="42" width="16" height="16" rx="1.5" fill="currentColor" opacity="0.82"/>
+            </svg>
+            <span style="display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;line-height:0.96;">Turnix</span>
+              <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:11px;color:var(--accent-light, var(--accent, #a5b4fc));">Studio</span>
+            </span>
+          </span>
+
+          <div class="wp-notif-wrap" id="wp-notif-wrap">
+            <button type="button" class="wp-bell-btn" id="btn-wp-notif" aria-label="Notificaciones" aria-expanded="false">
+              <i class="fa-regular fa-bell" aria-hidden="true"></i>
+              <span class="wp-bell-badge hidden" id="wp-bell-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cabecera de saludo -->
+        <header class="wp-header">
+          <div class="wp-greet-left">
+            <div class="wp-worker-avatar" id="wp-worker-avatar">E</div>
+            <div class="wp-greet-txt">
+              <span class="wp-saludo" id="wp-saludo">¡Buenos días!</span>
+              <h1 class="wp-worker-name" id="wp-worker-name">Especialista</h1>
+              <small class="wp-biz-meta"><span id="wp-biz-name">Turnix</span> · <span
+                  id="wp-worker-doc">CC</span></small>
+            </div>
+          </div>
+        </header>
+
+        <!-- Banner Hero: Tus ingresos al día -->
+        <section class="wp-hero-card">
+          <div class="wp-hero-top">
+            <div class="wp-hero-badge">
+              <span class="wp-gold-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+              <span>Tus ingresos al día</span>
+            </div>
+            <div class="wp-rating-chip">
+              <i class="fa-solid fa-star star" aria-hidden="true"></i>
+              <strong id="wp-kpi-calif">0.0</strong>
+              <small id="wp-kpi-resenas">(0)</small>
+            </div>
+          </div>
+
+          <div class="wp-hero-body">
+            <div>
+              <div class="wp-hero-amount" id="wp-kpi-neto">$ 0</div>
+              <div class="wp-hero-sub" id="wp-kpi-periodo">Período actual</div>
+            </div>
+            <div class="wp-hero-mini-stats">
+              <button type="button" class="wp-mini-stat" id="btn-wp-kpi-hoy" title="Ver todas mis citas">
+                <strong id="wp-kpi-hoy">0</strong>
+                <span>Citas hoy</span>
+              </button>
+              <button type="button" class="wp-mini-stat" id="btn-wp-kpi-completadas" title="Ver solo citas completadas">
+                <strong id="wp-kpi-servs">0</strong>
+                <span>Completadas</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: PRÓXIMAS CITAS -->
+        <section class="wp-section" id="wp-tab-citas">
+          <div class="wp-citas-sticky" id="wp-citas-sticky">
+            <div class="wp-sec-head">
+              <h2 id="wp-citas-heading">Próximas citas</h2>
+              <button type="button" class="wp-link-all" id="btn-wp-ver-todas">Ver todas</button>
+            </div>
+            <div class="wp-day-strip" id="wp-day-strip"></div>
+          </div>
+          <div class="wp-cards-stack" id="wp-citas-list"></div>
+        </section>
+
+        <!-- TAB 2: MI HORARIO -->
+        <section class="wp-section hidden" id="wp-tab-horario">
+          <div class="wp-sec-head">
+            <h2>Mi horario laboral</h2>
+            <span class="wp-soft-pill" id="wp-esp-cargo">Especialista</span>
+          </div>
+          <div class="wp-navy-panel">
+            <h3>Días laborales</h3>
+            <div class="wp-days-row" id="wp-days-row"></div>
+          </div>
+          <div class="wp-navy-panel">
+            <h3>Turnos asignados</h3>
+            <div class="wp-turnos-box" id="wp-turnos-box"></div>
+          </div>
+          <div class="wp-navy-panel">
+            <h3>Excepciones y días no laborables</h3>
+            <div class="wp-turnos-box" id="wp-excepciones-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MIS GANANCIAS -->
+        <section class="wp-section hidden" id="wp-tab-ganancias">
+          <div class="wp-sec-head">
+            <h2>Detalle de ganancias</h2>
+            <span class="wp-soft-pill" id="wp-gan-rango">—</span>
+          </div>
+          <div class="wp-navy-panel wp-gan-card">
+            <div class="wp-gan-row"><span>Comisiones por servicios</span><strong id="wp-g-com">$ 0</strong></div>
+            <div class="wp-gan-row"><span>Bonos / incentivos</span><strong class="ok" id="wp-g-bonos">+ $ 0</strong>
+            </div>
+            <div class="wp-gan-row"><span>Deducciones / adelantos</span><strong class="bad" id="wp-g-ded">- $ 0</strong>
+            </div>
+            <div class="wp-gan-row total"><span>Total estimado a recibir</span><strong id="wp-g-neto">$ 0</strong></div>
+          </div>
+          <div id="wp-gan-conceptos"></div>
+          <div class="wp-navy-panel wp-ledger-panel">
+            <div class="wp-ledger-head">
+              <div class="wp-ledger-title">
+                <h3>Servicios realizados</h3>
+                <span class="wp-ledger-count" id="wp-gan-count">0</span>
+              </div>
+              <div class="wp-ledger-tabs" id="wp-gan-view-tabs">
+                <button type="button" class="wp-ledger-tab active" data-gan-view="resumen">Por servicio</button>
+                <button type="button" class="wp-ledger-tab" data-gan-view="detalle">Detalle</button>
+              </div>
+            </div>
+            <div class="wp-ledger-list" id="wp-gan-servicios"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MI PERFIL -->
+        <section class="wp-section hidden" id="wp-tab-perfil">
+          <div class="wp-sec-head">
+            <h2>Mi perfil</h2>
+            <span class="wp-soft-pill" id="wp-prof-estado">Cuenta activa</span>
+          </div>
+          <div class="wp-navy-panel wp-prof-card">
+            <div class="wp-prof-top">
+              <div class="wp-prof-avatar-wrap">
+                <div class="wp-prof-avatar" id="wp-prof-avatar">E</div>
+                <button type="button" class="wp-prof-cam-btn" id="btn-wp-cambiar-foto" title="Cambiar foto de perfil" aria-label="Cambiar foto de perfil">
+                  <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                </button>
+                <input type="file" id="wp-foto-input" accept="image/*" class="hidden" />
+              </div>
+              <div class="wp-prof-head-info">
+                <h3 class="wp-prof-name" id="wp-prof-name">Especialista</h3>
+                <p class="wp-prof-sub" id="wp-prof-cargo">Especialista</p>
+                <div class="wp-foto-actions">
+                  <button type="button" class="wp-foto-link" id="btn-wp-cambiar-foto-txt"><i class="fa-regular fa-image" aria-hidden="true"></i> Cambiar foto</button>
+                  <button type="button" class="wp-foto-link danger hidden" id="btn-wp-quitar-foto"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Quitar foto</button>
+                </div>
+              </div>
+            </div>
+            <div class="wp-prof-grid">
+              <div class="wp-prof-item"><small>Nombre de usuario</small><strong id="wp-prof-usuario">—</strong></div>
+              <div class="wp-prof-item"><small>Documento</small><strong id="wp-prof-doc">—</strong></div>
+              <div class="wp-prof-item"><small>Negocio</small><strong id="wp-prof-biz">—</strong></div>
+              <div class="wp-prof-item"><small>Calificación promedio</small><strong id="wp-prof-calif"><i class="fa-solid fa-star" aria-hidden="true"></i> 0.0</strong></div>
+            </div>
+          </div>
+
+          <form class="wp-navy-panel wp-edit-form" id="wp-form-perfil" novalidate>
+            <h3>Editar datos de contacto</h3>
+            <div class="wp-form-grid">
+              <div class="wp-field">
+                <label for="wp-edit-tel">Teléfono / WhatsApp (+57)</label>
+                <div class="wp-tel-box">
+                  <span><i class="fa-solid fa-phone" aria-hidden="true"></i> +57</span>
+                  <input type="tel" id="wp-edit-tel" inputmode="numeric" maxlength="10" placeholder="3001234567" autocomplete="off" />
+                </div>
+              </div>
+              <div class="wp-field">
+                <label for="wp-edit-correo">Correo electrónico</label>
+                <input type="email" id="wp-edit-correo" class="wp-input" maxlength="120" placeholder="tu@correo.com" autocomplete="email" />
+              </div>
+            </div>
+            <!-- Doble casilla legal obligatoria e independiente (Ley 1581 de 2012 · SIC Colombia) -->
+            <div style="margin:0.85rem 0 0.5rem;padding:0.75rem 0.9rem;border-radius:12px;border:1px solid rgba(165,180,252,0.28);background:rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:0.5rem;font-size:0.8rem;line-height:1.45;">
+              <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
+                <input type="checkbox" id="wp-chk-terminos" required style="margin-top:2px;accent-color:var(--accent);" />
+                <span>He leído y acepto los <a href="/legal#terminos" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline;font-weight:700;">Términos y Condiciones de Uso</a>. *</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;">
+                <input type="checkbox" id="wp-chk-privacidad" required style="margin-top:2px;accent-color:var(--accent);" />
+                <span>Autorizo el tratamiento de mis datos personales y el envío de avisos de mis reservas por WhatsApp conforme a la <a href="/legal#privacidad" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline;font-weight:700;">Política de Privacidad (Ley 1581 de 2012 · SIC)</a> y <a href="/legal#cookies" target="_blank" rel="noopener" style="color:var(--accent-light);text-decoration:underline;font-weight:700;">Política de Cookies</a>. *</span>
+              </label>
+            </div>
+            <div class="wp-form-foot">
+              <button type="submit" class="wp-save-btn" id="btn-wp-save-perfil"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar cambios</button>
+            </div>
+          </form>
+
+          <!-- Personalizar color integrado dentro de Mi Perfil -->
+          <div class="wp-navy-panel">
+            <h3>Personalizar apariencia</h3>
+            <div class="wp-mode-row" id="wp-mode-btns" style="margin-bottom:1rem;">
+              <button type="button" class="wp-mode-btn active" data-wp-mode="claro"><i class="fa-solid fa-sun" aria-hidden="true"></i> Claro</button>
+              <button type="button" class="wp-mode-btn" data-wp-mode="oscuro"><i class="fa-solid fa-moon" aria-hidden="true"></i> Oscuro armonizado</button>
+            </div>
+            <div class="wp-palettes-grid" id="wp-palettes-grid"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel de Notificaciones a pantalla completa (solo reservas) -->
+  <div class="wp-notif-screen hidden" id="wp-notif-panel" role="dialog" aria-modal="true" aria-label="Notificaciones de reservas">
+    <div class="wp-notif-screen-bar">
+      <div class="wp-notif-screen-left">
+        <button type="button" class="wp-notif-back" id="btn-wp-notif-close" aria-label="Cerrar notificaciones">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </button>
+        <div>
+          <strong>Notificaciones</strong>
+          <small>Solo avisos de hoy · no leídas</small>
+        </div>
+      </div>
+      <button type="button" class="wp-notif-clear" id="btn-wp-notif-clear" title="Marcar todas como leídas"><i class="fa-solid fa-check-double" aria-hidden="true"></i> Marcar como leídas</button>
+    </div>
+    <div class="wp-notif-screen-body">
+      <div class="wp-notif-list" id="wp-notif-list">
+        <div class="wp-notif-empty"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Estás al día. No tienes notificaciones nuevas para hoy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerta de confirmación al cerrar sesión -->
+  <div class="wp-confirm-overlay hidden" id="wp-logout-modal" role="dialog" aria-modal="true" aria-labelledby="wp-logout-title">
+    <div class="wp-confirm-box">
+      <div class="wp-confirm-ico" aria-hidden="true">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+      <h3 id="wp-logout-title">¿Cerrar sesión?</h3>
+      <p>¿Estás seguro de que deseas salir de tu portal de especialista?</p>
+      <div class="wp-confirm-actions">
+        <button type="button" class="wp-confirm-btn cancel" id="btn-wp-logout-cancel">Cancelar</button>
+        <button type="button" class="wp-confirm-btn danger" id="btn-wp-logout-confirm">Sí, salir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wp-toast hidden" id="wp-toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/core/legalConsent.js?v=20261125a"></script>
+  <script src="/static/js/api/httpClient.js"></script>
+  <script src="/static/js/api/authApi.js?v=20261123i"></script>
+  <script src="/static/js/pages/trabajador.js?v=20261126b"></script>
+</body>
+
+</html>

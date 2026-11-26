@@ -1,0 +1,196 @@
+      <!-- ===== VISTA: MI SUSCRIPCIÓN ===== -->
+      <section class="view" id="view-suscripcion">
+        <div class="svc-head-bar">
+          <h2>Mi suscripción</h2>
+        </div>
+
+        <div class="sus-wrap">
+          <!-- Tarjeta principal de estado de prueba / plan -->
+          <div class="sus-hero-card" id="sus-hero-card">
+            <div class="sus-hero-top">
+              <span class="sus-badge" id="sus-badge">En prueba</span>
+              <span class="sus-plan-tag" id="sus-plan-tag">Plan Premium</span>
+            </div>
+
+            <h3 class="sus-hero-title" id="sus-title">Te quedan 15 días libres de prueba</h3>
+            <p class="sus-hero-sub" id="sus-subtitle">Tu prueba termina el —. Activa tu Plan Premium para no perder acceso.</p>
+
+            <div class="sus-progress-track">
+              <div class="sus-progress-fill" id="sus-progress-bar" style="width: 100%;"></div>
+            </div>
+
+            <button type="button" class="sus-activate-btn" id="btn-sus-activar">Activar Plan Premium</button>
+          </div>
+
+          <!-- Comparativa oficial de los 2 Planes de Turnix -->
+          <div class="sus-compare-grid">
+            <div class="sus-compare-card" data-select-plan="Plan Básico" data-plan-dias="30" data-plan-precio="40000">
+              <div class="sus-compare-head">
+                <div>
+                  <span class="sus-compare-tag">PLAN BÁSICO</span>
+                  <h4>$ 40.000 <small>COP / mes</small></h4>
+                </div>
+                <button type="button" class="btn-gold-eq sus-pick-btn">Elegir Básico</button>
+              </div>
+              <ul class="sus-feat-list">
+                <li><span>✓</span> Agenda y panel de citas</li>
+                <li><span>✓</span> Recordatorios de citas</li>
+                <li><span>✓</span> Reservas en línea</li>
+                <li><span>✓</span> Servicios y ofertas</li>
+                <li><span>✓</span> Clientes y cobro de citas</li>
+                <li><span>✓</span> Cierre de caja diario</li>
+                <li><span>✓</span> Productos e inventario</li>
+                <li><span>✓</span> App para tus clientes y reseñas</li>
+                <li><span>✓</span> Hasta 2 trabajadores</li>
+              </ul>
+            </div>
+
+            <div class="sus-compare-card featured" data-select-plan="Plan Premium" data-plan-dias="30" data-plan-precio="59900">
+              <div class="sus-compare-head">
+                <div>
+                  <span class="sus-compare-tag premium">PLAN PREMIUM</span>
+                  <h4>$ 59.900 <small>COP / mes</small></h4>
+                </div>
+                <button type="button" class="btn-gold-eq sus-pick-btn">Elegir Premium</button>
+              </div>
+              <p class="sus-feat-lead">Todo lo del Básico, más:</p>
+              <ul class="sus-feat-list">
+                <li><span>✓</span> Nómina y comisiones automáticas</li>
+                <li><span>✓</span> Comisiones fijas por rol</li>
+                <li><span>✓</span> Análisis de datos completo</li>
+                <li><span>✓</span> Rentabilidad</li>
+                <li><span>✓</span> Sugerencia de estilo con IA</li>
+                <li><span>✓</span> App para tus trabajadores</li>
+                <li><span>✓</span> Hasta 20 trabajadores</li>
+                <li><span>✓</span> Soporte prioritario</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tarjeta de detalles de la suscripción -->
+          <div class="sus-details-card">
+            <div class="sus-detail-row">
+              <span>Plan actual</span>
+              <strong id="sus-det-plan">Plan Premium (Prueba gratuita)</strong>
+            </div>
+            <div class="sus-detail-row">
+              <span>Estado</span>
+              <strong id="sus-det-estado">En prueba</strong>
+            </div>
+            <div class="sus-detail-row">
+              <span>Fecha de registro</span>
+              <strong id="sus-det-inicio">—</strong>
+            </div>
+            <div class="sus-detail-row">
+              <span id="sus-det-fin-label">Tu prueba termina</span>
+              <strong id="sus-det-fin">—</strong>
+            </div>
+            <div class="sus-detail-row">
+              <span>Días libres restantes</span>
+              <strong id="sus-det-dias">15</strong>
+            </div>
+          </div>
+
+          <!-- Botones inferiores: Historial y Cómo pagar -->
+          <div class="sus-bottom-grid">
+            <button type="button" class="sus-action-card-btn" id="btn-sus-historial">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>Historial</span>
+            </button>
+            <button type="button" class="sus-action-card-btn" id="btn-sus-como-pagar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Cómo pagar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VISTA: MIS PAGOS / HISTORIAL DE SUSCRIPCIÓN ===== -->
+      <section class="view" id="view-pagos">
+        <div class="svc-head-bar">
+          <div class="svc-title-back">
+            <button type="button" class="fin-back-btn" id="btn-pagos-volver-sus" aria-label="Volver a Mi suscripción">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h2>Mis pagos</h2>
+          </div>
+          <button type="button" class="btn-gold-eq" id="btn-pagos-activar">Activar Plan Premium</button>
+        </div>
+
+        <div class="sus-wrap">
+          <div class="prd-empty-box" id="sus-pagos-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <p>Aún no tienes pagos de suscripción registrados.</p>
+          </div>
+
+          <div class="eq-table-card hidden" id="sus-pagos-wrap">
+            <table class="eq-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Plan</th>
+                  <th>Método de pago</th>
+                  <th>Referencia Nequi</th>
+                  <th>Monto (COP)</th>
+                  <th class="center">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-pagos-sus"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MODAL: ACTIVAR PLAN PREMIUM POR NEQUI (3145678437) ===== -->
+      <div class="modal-bg hidden" id="modal-activar-plan">
+        <div class="vta-prod-modal sus-pay-modal" role="dialog" aria-modal="true" aria-labelledby="sus-modal-title">
+          <div class="vta-modal-head">
+            <h3 id="sus-modal-title">Activar Plan Premium</h3>
+            <button type="button" class="icon-btn-sm" id="btn-sus-cerrar-modal" aria-label="Cerrar">✕</button>
+          </div>
+
+          <div class="vta-modal-body sus-modal-body">
+            <label class="vta-sec-label">ELIGE TU PLAN MENSUAL (30 DÍAS)</label>
+            <div class="sus-plans-grid" id="sus-plans-grid">
+              <button type="button" class="sus-plan-option" data-plan-id="Plan Básico" data-plan-dias="30" data-plan-precio="40000">
+                <div class="sus-plan-opt-top">
+                  <strong>Plan Básico (Mensual)</strong>
+                  <span class="sus-plan-price">$ 40.000 COP</span>
+                </div>
+                <small>Agenda, Recordatorios, Reservas en línea, Servicios, Clientes y cobro, Cierre de caja diario, Productos, Reseñas y hasta 2 trabajadores</small>
+              </button>
+
+              <button type="button" class="sus-plan-option active" data-plan-id="Plan Premium" data-plan-dias="30" data-plan-precio="59900">
+                <div class="sus-plan-opt-top">
+                  <strong>Plan Premium (Mensual)</strong>
+                  <span class="sus-plan-price">$ 59.900 COP</span>
+                </div>
+                <small>Todo lo del Básico + Nómina y comisiones automáticas, Comisiones por rol, Análisis de datos, Rentabilidad, IA, App para trabajadores (hasta 20) y Soporte prioritario</small>
+              </button>
+            </div>
+
+            <label class="vta-sec-label" style="margin-top:1.15rem">MÉTODO DE PAGO · NEQUI COLOMBIA</label>
+            <div class="sus-nequi-box">
+              <div class="sus-nequi-info">
+                <span class="sus-nequi-badge">Nequi</span>
+                <div>
+                  <strong>3145678437</strong>
+                  <small>Envía el valor de tu Plan Premium a este número Nequi</small>
+                </div>
+              </div>
+              <button type="button" class="sus-copy-nequi-btn" id="btn-copiar-nequi">Copiar número</button>
+            </div>
+
+            <div class="svc-field" style="margin-top:1.05rem">
+              <label for="sus-pay-ref">Número de referencia de pago Nequi * (1 letra + 8 números)</label>
+              <input type="text" id="sus-pay-ref" class="svc-box-input" maxlength="9" placeholder="Ej. M12345678" autocomplete="off" />
+              <small class="sus-ref-help" id="sus-ref-help">Formato obligatorio: 1 letra seguida de 8 números (ej. M12345678)</small>
+            </div>
+          </div>
+
+          <div class="vta-modal-foot">
+            <button type="button" class="vta-btn-cancel" id="btn-sus-cancelar-modal">Cancelar</button>
+            <button type="button" class="vta-btn-confirm" id="btn-sus-confirmar-pago" disabled>Confirmar pago y activar</button>
+          </div>
+        </div>
+      </div>

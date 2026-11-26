@@ -1,0 +1,291 @@
+:root {
+  --bg-obsidian: #0d0f1d;
+  --bg-charcoal: #131629;
+  --bg-panel: #131629;
+  --bg-card: #171a30;
+  --bg-elevated: #1f2442;
+  --espresso: #15182e;
+  --espresso-mid: #1e2240;
+  --espresso-light: #272c52;
+  --gold: #6366f1;
+  --gold-bright: #a5b4fc;
+  --gold-dark: #4338ca;
+  --gold-soft: rgba(99, 102, 241, 0.15);
+  --cream: #f5efe6;
+  --text-soft: #d2c7b8;
+  --text-muted: #9f9588;
+  --border: rgba(129, 140, 248, 0.2);
+  --border-gold: rgba(99, 102, 241, 0.45);
+  --surface-1: #16192b;
+  --surface-2: #1f233b;
+  --green: #6ee7b7;
+  --teal: #34d399;
+  --orange: #d99b43;
+  --red: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 15%, var(--espresso-mid) 0%, var(--bg-obsidian) 62%, var(--bg-obsidian) 100%);
+  color: var(--cream);
+  min-height: 100vh;
+  transition: background 0.25s ease, color 0.2s ease;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; }
+.hidden { display: none !important; }
+.muted { color: var(--text-soft); font-size: 0.9rem; }
+
+/* ===== Contraste de letras y fondos blancos en Modo Claro ===== */
+html.tema-claro .modal,
+html.tema-claro .modal.cli-modal,
+html.tema-claro .nc-modal,
+html.tema-claro .wiz-modal,
+html.tema-claro .svc-trab-modal,
+html.tema-claro .vta-prod-modal,
+html.tema-claro .tx-confirm-box,
+html.tema-claro .dp-pop,
+html.tema-claro .dd-menu,
+html.tema-claro .notif-pop,
+html.tema-claro .voice-card,
+html.tema-claro .cal-shell,
+html.tema-claro .cal-toolbar,
+html.tema-claro .cal-topbar,
+html.tema-claro .cal-view-menu,
+html.tema-claro .cal-grid-scroll,
+html.tema-claro .onboarding-banner,
+html.tema-claro .nomina-config-card,
+html.tema-claro .nomina-periodo-card,
+html.tema-claro .nomina-kpi-card,
+html.tema-claro .nomina-emp-card,
+html.tema-claro .eq-table-card,
+html.tema-claro .res-summary-card,
+html.tema-claro .res-item-card,
+html.tema-claro .enl-top-card,
+html.tema-claro .enl-kpi-card,
+html.tema-claro .enl-periodo-tabs,
+html.tema-claro .enl-date-nav,
+html.tema-claro .panel-card {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.tema-claro .cal-sidebar,
+html.tema-claro .sop-q-btn,
+html.tema-claro .enl-url-box,
+html.tema-claro .enl-preview-btn,
+html.tema-claro .enl-nav-btn,
+html.tema-claro .enl-hoy-btn,
+html.tema-claro .voice-chatbot .voice-card-head,
+html.tema-claro .voice-msg.bot,
+html.tema-claro .voice-ask-form input,
+html.tema-claro .voice-mini-mic,
+html.tema-claro .cal-workers-header,
+html.tema-claro .cal-pill-btn,
+html.tema-claro .cal-create-btn,
+html.tema-claro .cal-collapse-btn,
+html.tema-claro .cal-expand-btn,
+html.tema-claro .cal-nav-arrow,
+html.tema-claro .cal-btn-ghost,
+html.tema-claro .cal-select-wrap,
+html.tema-claro .nc-date-row,
+html.tema-claro .nc-select-pill,
+html.tema-claro .nc-field-wrap,
+html.tema-claro .nc-new-client,
+html.tema-claro .nc-foot,
+html.tema-claro .nc-footer,
+html.tema-claro .vta-modal-foot,
+html.tema-claro .fin-modal-foot,
+html.tema-claro .worker-card,
+html.tema-claro .svc-item,
+html.tema-claro .svc-custom-form,
+html.tema-claro .nomina-card,
+html.tema-claro .nomina-input-box,
+html.tema-claro .nomina-freq-pill,
+html.tema-claro .wiz-footer,
+html.tema-claro .cli-row-input,
+html.tema-claro .eq-search-wrap,
+html.tema-claro .dd-btn,
+html.tema-claro .dp-trigger,
+html.tema-claro .svc-box-input,
+html.tema-claro .svc-box-trigger,
+html.tema-claro .fin-input,
+html.tema-claro .fin-textarea,
+html.tema-claro .fin-readonly-box {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+html.tema-claro .cal-hour-tick-group,
+html.tema-claro .cal-hour-cell,
+html.tema-claro .cal-sub-slot,
+html.tema-claro .cal-worker-lane,
+html.tema-claro .cal-hour-row,
+html.tema-claro .cal-subslot,
+html.tema-claro .cal-worker-col,
+html.tema-claro .cal-worker-col-head,
+html.tema-claro .cal-tz-cell {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #334155 !important;
+}
+
+html.tema-claro body,
+html.tema-claro h1,
+html.tema-claro h2,
+html.tema-claro h3,
+html.tema-claro h4,
+html.tema-claro strong,
+html.tema-claro th,
+html.tema-claro td,
+html.tema-claro input,
+html.tema-claro select,
+html.tema-claro textarea,
+html.tema-claro option,
+html.tema-claro .dd-btn,
+html.tema-claro .dd-opt,
+html.tema-claro .dp-trigger,
+html.tema-claro .dp-day,
+html.tema-claro .brand-wordmark,
+html.tema-claro .cal-date-label,
+html.tema-claro .cal-date-title,
+html.tema-claro .cal-hour-main,
+html.tema-claro .cal-view-opt,
+html.tema-claro .cal-view-weekends,
+html.tema-claro .cal-worker-col-head span,
+html.tema-claro .cli-co-prefix {
+  color: #0f172a !important;
+}
+
+html.tema-claro option {
+  background: #ffffff !important;
+}
+
+html.tema-claro .nav-item,
+html.tema-claro .sub-item,
+html.tema-claro .cfg-nav-btn,
+html.tema-claro .muted,
+html.tema-claro label,
+html.tema-claro small,
+html.tema-claro .cal-filter-item,
+html.tema-claro .cal-min-sub,
+html.tema-claro .nc-btn-cancel,
+html.tema-claro .vta-btn-cancel,
+html.tema-claro .fin-btn-cancel,
+html.tema-claro .cli-btn-cancel {
+  color: #334155 !important;
+}
+
+html.tema-claro .nav-label,
+html.tema-claro .cal-filters-title,
+html.tema-claro .cal-sec-title {
+  color: #475569 !important;
+  font-weight: 700;
+}
+
+html.tema-claro .nav-item.active,
+html.tema-claro .sub-item.active,
+html.tema-claro .cfg-nav-btn.active {
+  color: var(--gold-bright) !important;
+  font-weight: 700;
+}
+
+html.tema-claro input::placeholder,
+html.tema-claro textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.tema-claro .fin-val-ing,
+html.tema-claro .fin-diff-ok,
+html.tema-claro .grn,
+html.tema-claro .cli-wa-pill,
+html.tema-claro .eq-act-btn.wa,
+html.tema-claro .cli-rem-tag.sent,
+html.tema-claro .toast.tx-ok .tx-toast-body strong,
+html.tema-claro .eq-badge-estado.activo,
+html.tema-claro .sus-badge.active {
+  color: #15803d !important;
+}
+html.tema-claro .cli-wa-pill:hover,
+html.tema-claro .eq-act-btn.wa:hover {
+  color: #ffffff !important;
+}
+
+html.tema-claro .toast {
+  background: #ffffff !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
+}
+html.tema-claro .toast.tx-ok {
+  border-left-color: #16a34a !important;
+}
+html.tema-claro .toast.tx-ok .tx-toast-ico {
+  background: rgba(22, 163, 74, 0.12) !important;
+  color: #15803d !important;
+}
+html.tema-claro .toast.tx-warn,
+html.tema-claro .toast.tx-danger {
+  border-left-color: #dc2626 !important;
+}
+html.tema-claro .toast.tx-warn .tx-toast-ico,
+html.tema-claro .toast.tx-danger .tx-toast-ico {
+  background: rgba(220, 38, 38, 0.12) !important;
+  color: #b91c1c !important;
+}
+html.tema-claro .toast.tx-warn .tx-toast-body strong,
+html.tema-claro .toast.tx-danger .tx-toast-body strong {
+  color: #b91c1c !important;
+}
+html.tema-claro .tx-toast-body span {
+  color: #334155 !important;
+}
+html.tema-claro .tx-toast-close {
+  color: #64748b !important;
+}
+
+html.tema-claro .fin-val-gas,
+html.tema-claro .fin-diff-bad,
+html.tema-claro .red,
+html.tema-claro .eq-act-btn.del,
+html.tema-claro .sus-badge.expired {
+  color: #b91c1c !important;
+}
+
+html.tema-claro .btn-gold-eq,
+html.tema-claro .btn-gold-sm,
+html.tema-claro .cli-btn-save,
+html.tema-claro .nc-btn-save,
+html.tema-claro .vta-btn-confirm,
+html.tema-claro .fin-btn-save,
+html.tema-claro .svc-save-btn,
+html.tema-claro .wiz-btn-next,
+html.tema-claro .wiz-btn-finish,
+html.tema-claro .eq-btn-save,
+html.tema-claro .sus-activate-btn,
+html.tema-claro .voice-ask-btn,
+html.tema-claro .voice-msg.user,
+html.tema-claro .enl-per-btn.active,
+html.tema-claro .cfg-enl-btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+
+html.tema-claro .nc-btn-save:disabled,
+html.tema-claro .vta-btn-confirm:disabled,
+html.tema-claro .fin-btn-save:disabled,
+html.tema-claro .sus-activate-btn:disabled,
+html.tema-claro #btn-sus-confirmar-pago:disabled {
+  background: #cbd5e1 !important;
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+html.tema-claro .nc-guide-tooltip,
+html.tema-claro .nc-guide-tooltip p,
+html.tema-claro .nc-guide-skip {
+  color: #ffffff !important;
+}

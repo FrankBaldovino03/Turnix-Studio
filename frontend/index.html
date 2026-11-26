@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <title>Turnix · Acceso a tu Consola</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/static/css/pages/login.css?v=20261126e">
+</head>
+<body>
+  <main class="auth-shell" id="container">
+
+    <!-- ======================================================================= -->
+    <!-- VISTA 1: INICIAR SESIÓN (Split 50/50 oscuro con foto limpia a la izq)  -->
+    <!-- ======================================================================= -->
+    <section class="auth-view auth-view-login" aria-label="Iniciar sesión en Turnix">
+      <!-- Lado izquierdo: foto cálida a todo color con buen ambiente -->
+      <div class="login-left">
+        <img
+          src="/static/img/login-ambiente.jpg?v=20261126a"
+          alt="Equipo de estudio de belleza y barbería con Turnix"
+          class="login-left-img">
+        <div class="login-left-scrim" aria-hidden="true"></div>
+        <div class="login-left-top">
+          <a href="/inicio" class="au-brand" id="btn-home" aria-label="Volver al inicio de Turnix">
+            <span class="au-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+            <span class="au-brand-stack">
+              <span class="au-brand-main">Turnix</span>
+              <span class="au-brand-sub">Studio</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Lado derecho: consola oscura #131313 con desvanecidos azul y violeta -->
+      <div class="login-right">
+        <div class="login-form-wrap">
+          <div class="au-eyebrow-pill">
+            <span class="au-eyebrow-dot"></span>
+            <span>CONSOLA TURNIX</span>
+          </div>
+
+          <h1 class="login-title">
+            Inicia <span class="au-ser">sesión</span><br>
+            y sigue ganando tiempo.
+          </h1>
+          <p class="login-sub" id="login-caption">
+            Gestiona agenda, clientes, caja, ventas, inventario y equipo — todo desde tu consola Turnix.
+          </p>
+
+          <form id="form-login" class="auth-form is-active" novalidate>
+            <div class="au-dark-field">
+              <div class="au-dark-input-wrap">
+                <input id="l-email" type="text" required placeholder="Usuario o correo electrónico *" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="au-dark-field">
+              <div class="au-dark-input-wrap has-suffix">
+                <input id="l-pass" type="password" required placeholder="Contraseña *" autocomplete="current-password">
+                <button type="button" class="field-action toggle-pass" id="btn-toggle-l-pass" data-target="l-pass" aria-label="Mostrar u ocultar contraseña">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" y1="2" x2="22" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-meta-row" id="login-meta-row">
+              <label class="au-check-dark">
+                <input id="l-remember" type="checkbox" checked>
+                <span>Mantener sesión iniciada</span>
+              </label>
+              <button type="button" class="au-link-blue" id="btn-forgot">¿Olvidaste tu contraseña?</button>
+            </div>
+
+            <p class="msg" id="msg-login" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="au-btn-dark-submit">
+              Entrar a mi consola <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="login-switch-line" id="login-switch-links">
+              ¿Aún no tienes cuenta? <button type="button" data-go="registro">Crea tu negocio en Turnix</button>
+            </p>
+          </form>
+        </div>
+
+        <footer class="login-bottom-bar">
+          <span><span class="tls-dot"></span>Conexión cifrada · TLS 1.3</span>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+            <a href="/legal#privacidad">Privacidad</a>
+            <a href="/legal#terminos">Términos</a>
+            <span>© 2026 Turnix</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- VISTA 2: CREAR NEGOCIO / REGISTRO (Azul izq SIN vista previa + Claro der) -->
+    <!-- ======================================================================= -->
+    <section class="auth-view auth-view-registro" aria-label="Crear cuenta en Turnix">
+      <!-- Panel izquierdo azul limpio sin tarjeta de vista previa -->
+      <aside class="reg-left">
+        <div>
+          <a href="/inicio" class="au-brand" id="btn-home-reg" aria-label="Volver al inicio de Turnix">
+            <span class="au-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+            <span class="au-brand-stack">
+              <span class="au-brand-main">Turnix</span>
+              <span class="au-brand-sub">Studio</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="reg-left-body">
+          <div class="reg-welcome-pill">
+            <span>BIENVENIDO</span>
+            CONFIGURA TU CUENTA
+          </div>
+
+          <h1 class="reg-left-title">
+            Aquí comienza el<br>
+            <span class="au-ser-light">futuro</span> de tu negocio.
+          </h1>
+          <p class="reg-left-sub">
+            En menos de un minuto tendrás todo configurado. Te acompañamos paso a paso para que empieces a recibir reservas hoy mismo.
+          </p>
+        </div>
+
+        <div class="reg-left-foot">
+          <span><i class="fa-solid fa-circle-check"></i> 15 días gratis</span>
+          <span><i class="fa-solid fa-circle-check"></i> Sin tarjeta de crédito</span>
+          <span><i class="fa-solid fa-shield-halved"></i> Ley 1581 · Colombia</span>
+        </div>
+      </aside>
+
+      <!-- Panel derecho claro con los datos exactos que pide Turnix -->
+      <div class="reg-right">
+        <div class="reg-top-bar">
+          <div class="reg-step-indicator">
+            <span id="reg-step-label">PASO 1 DE 2</span>
+            <div class="reg-step-bars" aria-hidden="true">
+              <span id="reg-bar-1" class="is-on"></span>
+              <span id="reg-bar-2"></span>
+            </div>
+          </div>
+
+          <div class="reg-top-login" id="reg-switch-links">
+            ¿Ya tienes cuenta? <button type="button" data-go="login">Inicia sesión</button>
+          </div>
+        </div>
+
+        <div class="reg-form-wrap">
+          <form id="form-registro" class="auth-form" novalidate>
+            <!-- PASO 1: DATOS DEL NEGOCIO -->
+            <div id="reg-step-1">
+              <h2 class="reg-title">¡Adelante, empieza!</h2>
+              <p class="reg-sub">
+                Cuéntanos sobre tu negocio. Esta información configurará tu consola y tu enlace público de reservas.
+              </p>
+
+              <div class="au-light-field">
+                <label class="au-light-label" for="r-nombre">Nombre del negocio <span class="req">*</span></label>
+                <div class="au-light-input-wrap">
+                  <input id="r-nombre" type="text" required placeholder="Ej. Barbería El Clásico, Salón Bella..." autocomplete="organization">
+                </div>
+              </div>
+
+              <div class="au-light-field">
+                <label class="au-light-label" for="r-telefono">Teléfono / WhatsApp de contacto <span class="req">*</span></label>
+                <div class="split-phone">
+                  <div class="co-prefix" aria-label="Indicativo Colombia +57">
+                    <svg class="co-flag" viewBox="0 0 24 16" aria-hidden="true">
+                      <rect width="24" height="8" fill="#FCD116"/>
+                      <rect y="8" width="24" height="4" fill="#003893"/>
+                      <rect y="12" width="24" height="4" fill="#CE1126"/>
+                    </svg>
+                    <span>+57</span>
+                  </div>
+                  <input id="r-telefono" type="tel" inputmode="numeric" maxlength="10" required placeholder="300 000 0000" autocomplete="tel-national">
+                </div>
+              </div>
+
+              <div class="reg-grid-2">
+                <div class="au-light-field">
+                  <label class="au-light-label" for="r-ciudad">Ciudad <span class="req">*</span></label>
+                  <div class="city-combobox" id="ciudad-combobox">
+                    <div class="au-light-input-wrap has-suffix">
+                      <input id="r-ciudad" type="text" required placeholder="Selecciona tu ciudad" autocomplete="off"
+                             aria-autocomplete="list" aria-expanded="false" aria-controls="ciudad-dropdown">
+                      <button type="button" class="field-action" id="btn-ciudad-toggle" aria-label="Mostrar lista de ciudades">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <ul id="ciudad-dropdown" class="city-dropdown" role="listbox" hidden></ul>
+                  </div>
+                </div>
+
+                <div class="au-light-field">
+                  <label class="au-light-label" for="r-vertical">Categoría del negocio <span class="req">*</span></label>
+                  <div class="city-combobox" id="vertical-combobox">
+                    <div class="au-light-input-wrap has-suffix">
+                      <input id="r-vertical" type="text" required placeholder="Selecciona categoría" autocomplete="off"
+                             aria-autocomplete="list" aria-expanded="false" aria-controls="vertical-dropdown">
+                      <button type="button" class="field-action" id="btn-vertical-toggle" aria-label="Mostrar lista de categorías">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <ul id="vertical-dropdown" class="city-dropdown" role="listbox" hidden></ul>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="reg-btn-primary" id="btn-reg-continuar">
+                Continuar
+              </button>
+            </div>
+
+            <!-- PASO 2: CORREO, CONTRASEÑA Y CONSENTIMIENTO LEGAL -->
+            <div id="reg-step-2" hidden>
+              <h2 class="reg-title">Crea tus credenciales</h2>
+              <p class="reg-sub">
+                Te enviaremos un código de verificación de 6 dígitos a tu correo para activar tu prueba gratis de 15 días.
+              </p>
+
+              <div class="au-light-field">
+                <label class="au-light-label" for="r-email">Correo electrónico <span class="req">*</span></label>
+                <div class="au-light-input-wrap">
+                  <input id="r-email" type="email" required placeholder="tunombre@tunegocio.com" autocomplete="email">
+                </div>
+              </div>
+
+              <div class="au-light-field">
+                <label class="au-light-label" for="r-pass">Contraseña <span class="req">*</span></label>
+                <div class="au-light-input-wrap has-suffix">
+                  <input id="r-pass" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                  <button type="button" class="field-action toggle-pass" data-target="r-pass" aria-label="Mostrar u ocultar contraseña">
+                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="pw-strength-box" id="pw-strength-box" hidden>
+                  <div class="pw-strength-head">
+                    <div class="pw-strength-bars" id="pw-strength-bars" data-level="0">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="pw-strength-label" id="pw-strength-label">Débil</span>
+                  </div>
+                  <div class="pw-rules">
+                    <span class="pw-rule" id="pw-rule-len">• 8+ caracteres</span>
+                    <span class="pw-rule" id="pw-rule-upper">• Mayúscula</span>
+                    <span class="pw-rule" id="pw-rule-num">• Número</span>
+                    <span class="pw-rule" id="pw-rule-sym">• Símbolo</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="au-light-field">
+                <label class="au-light-label" for="r-pass2">Confirmar contraseña <span class="req">*</span></label>
+                <div class="au-light-input-wrap has-suffix">
+                  <input id="r-pass2" type="password" required minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password">
+                  <button type="button" class="field-action toggle-pass" data-target="r-pass2" aria-label="Mostrar u ocultar confirmación">
+                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  </button>
+                </div>
+                <span class="pw-match-badge bad" id="pw-match-badge" hidden>Las contraseñas no coinciden</span>
+              </div>
+
+              <div class="legal-consent-box">
+                <label>
+                  <input id="r-chk-terminos" type="checkbox" required>
+                  <span>He leído y acepto los <a href="/legal#terminos">Términos y Condiciones de Uso</a> de Turnix. *</span>
+                </label>
+                <label>
+                  <input id="r-chk-privacidad" type="checkbox" required>
+                  <span>Autorizo el tratamiento de mis datos conforme a la <a href="/legal#privacidad">Política de Privacidad (Ley 1581 · SIC)</a> y la <a href="/legal#cookies">Política de Cookies</a>. *</span>
+                </label>
+              </div>
+
+              <p class="msg" id="msg-registro" role="status" aria-live="polite"></p>
+
+              <div class="reg-step2-actions">
+                <button type="button" class="reg-btn-back" id="btn-reg-atras">← Atrás</button>
+                <button type="submit" class="reg-btn-primary">Enviar código <span class="btn-arrow" aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <footer class="reg-bottom-bar">
+          <span>Al continuar aceptas nuestros <a href="/legal#terminos">Términos</a> y <a href="/legal#privacidad">Privacidad</a>.</span>
+          <span>© 2026 Turnix</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE CÓDIGO OTP PARA CONFIRMAR REGISTRO                             -->
+  <!-- ======================================================================= -->
+  <div class="reg-code-backdrop" id="modal-codigo-registro" hidden>
+    <div class="reg-code-card" role="dialog" aria-modal="true" aria-labelledby="reg-code-title">
+      <div class="reg-code-ico" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      </div>
+      <h3 id="reg-code-title">Confirma tu correo</h3>
+      <p class="reg-code-desc">Enviamos un código de 6 dígitos a <strong id="reg-code-email"></strong>. Ingrésalo para crear tu cuenta.</p>
+
+      <input
+        id="reg-codigo-input"
+        class="reg-code-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        autocomplete="one-time-code"
+        placeholder="000000"
+        aria-label="Código de confirmación de 6 dígitos"
+      />
+
+      <p class="msg" id="msg-codigo-reg" role="status" aria-live="polite"></p>
+
+      <button type="button" class="reg-btn-primary" id="btn-confirmar-codigo">Confirmar y crear cuenta</button>
+
+      <div class="reg-code-actions">
+        <button type="button" id="btn-reenviar-codigo">Reenviar código</button>
+        <button type="button" class="reg-code-cancel" id="btn-cancelar-codigo">Cambiar correo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VISTA 3: RECUPERAR CONTRASEÑA (Tarjeta split oscura estilo consola)     -->
+  <!-- ======================================================================= -->
+  <div class="forgot-backdrop" id="modal-olvide-clave" hidden>
+    <div class="forgot-split-card" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <!-- Panel izquierdo con grid oscuro y seguridad -->
+      <div class="forgot-left">
+        <div>
+          <div class="au-brand" style="margin-bottom:32px;">
+            <span class="au-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+            <span class="au-brand-stack">
+              <span class="au-brand-main">Turnix</span>
+              <span class="au-brand-sub">Studio</span>
+            </span>
+          </div>
+
+          <div class="forgot-sec-pill">
+            <i class="fa-solid fa-shield-halved"></i>
+            SEGURIDAD DE TU CUENTA
+          </div>
+
+          <h2 class="forgot-left-title">
+            Recupera el acceso a tu <span class="au-ser-light">negocio</span> en minutos.
+          </h2>
+          <p class="forgot-left-desc">
+            Verificamos tu identidad por correo con un código de 6 dígitos y guardamos tu nueva contraseña encriptada. Nadie de Turnix puede verla.
+          </p>
+        </div>
+
+        <ul class="forgot-trust-list">
+          <li>
+            <span class="forgot-trust-ico"><i class="fa-solid fa-lock"></i></span>
+            <span>Cifrado de extremo a extremo</span>
+          </li>
+          <li>
+            <span class="forgot-trust-ico"><i class="fa-solid fa-check"></i></span>
+            <span>Tus datos del negocio están seguros</span>
+          </li>
+          <li>
+            <span class="forgot-trust-ico"><i class="fa-solid fa-key"></i></span>
+            <span>Verificación segura con código OTP de 6 dígitos</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Panel derecho con flujo real de 3 pasos de Turnix -->
+      <div class="forgot-right">
+        <div>
+          <div class="forgot-stepper" aria-label="Pasos de recuperación">
+            <div class="forgot-step-node is-active" id="fstep-node-1">
+              <span>1</span>
+              Solicitar
+            </div>
+            <div class="forgot-step-line"></div>
+            <div class="forgot-step-node" id="fstep-node-2">
+              <span>2</span>
+              Verifica tu correo
+            </div>
+            <div class="forgot-step-line"></div>
+            <div class="forgot-step-node" id="fstep-node-3">
+              <span>3</span>
+              Nueva clave
+            </div>
+          </div>
+
+          <div class="forgot-lock-ico" aria-hidden="true">
+            <i class="fa-solid fa-lock" style="font-size:18px;"></i>
+            <span class="forgot-lock-dot"><i class="fa-solid fa-shield"></i></span>
+          </div>
+
+          <h3 class="forgot-right-title" id="forgot-title">
+            Restablecer tu <span class="au-ser">contraseña</span>
+          </h3>
+
+          <!-- Paso 1: Ingresar correo registrado -->
+          <div id="forgot-step-1">
+            <p class="forgot-right-sub">
+              Escribe el correo asociado a tu cuenta. Te enviaremos un código de 6 dígitos para crear una contraseña nueva.
+            </p>
+            <div class="au-dark-field">
+              <label class="au-dark-label" for="forgot-email">CORREO ELECTRÓNICO</label>
+              <div class="au-dark-input-wrap has-icon">
+                <span class="au-input-lead-ico"><i class="fa-regular fa-envelope"></i></span>
+                <input id="forgot-email" type="email" placeholder="tunombre@negocio.com" autocomplete="email">
+              </div>
+            </div>
+            <p class="msg" id="msg-forgot-1" role="status" aria-live="polite"></p>
+            <button type="button" class="au-btn-dark-submit" id="btn-forgot-enviar">
+              Enviar código de recuperación →
+            </button>
+          </div>
+
+          <!-- Paso 2: Ingresar código de 6 dígitos -->
+          <div id="forgot-step-2" hidden>
+            <p class="forgot-right-sub">
+              Enviamos un código de 6 dígitos a <strong id="forgot-email-show" style="color:#ffffff;"></strong>. Ingrésalo para continuar.
+            </p>
+            <input
+              id="forgot-codigo-input"
+              class="reg-code-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              aria-label="Código de recuperación de 6 dígitos"
+            />
+            <p class="msg" id="msg-forgot-2" role="status" aria-live="polite"></p>
+            <button type="button" class="au-btn-dark-submit" id="btn-forgot-verificar">
+              Verificar código →
+            </button>
+          </div>
+
+          <!-- Paso 3: Nueva contraseña y confirmación -->
+          <div id="forgot-step-3" hidden>
+            <p class="forgot-right-sub">
+              Código verificado. Ahora crea tu nueva contraseña segura.
+            </p>
+            <div class="au-dark-field">
+              <label class="au-dark-label" for="forgot-pass1">NUEVA CONTRASEÑA</label>
+              <div class="au-dark-input-wrap">
+                <input id="forgot-pass1" type="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="au-dark-field">
+              <label class="au-dark-label" for="forgot-pass2">REPITA CONTRASEÑA</label>
+              <div class="au-dark-input-wrap">
+                <input id="forgot-pass2" type="password" minlength="6" placeholder="Repite tu nueva contraseña" autocomplete="new-password">
+              </div>
+            </div>
+            <p class="msg" id="msg-forgot-3" role="status" aria-live="polite"></p>
+            <button type="button" class="au-btn-dark-submit" id="btn-forgot-guardar">
+              Guardar nueva contraseña →
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="forgot-actions-row">
+            <button type="button" class="forgot-back-btn" id="btn-forgot-cerrar">
+              ← Volver al inicio de sesión
+            </button>
+            <a href="/inicio#contacto" class="forgot-back-btn" style="text-decoration:none;">
+              <i class="fa-regular fa-circle-question"></i> Necesito ayuda
+            </a>
+          </div>
+          <div class="forgot-foot-bar">
+            <span>Turnix © 2026</span>
+            <div>
+              <a href="/legal#privacidad">Privacidad</a>
+              <a href="/legal#terminos">Términos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/core/legalConsent.js?v=20261125a"></script>
+  <script src="/static/js/api/httpClient.js?v=20261126a"></script>
+  <script src="/static/js/api/authApi.js?v=20261124c"></script>
+  <script src="/static/js/pages/auth.js?v=20261126a"></script>
+  <script>
+    // Flujo de 2 pasos para el registro (conserva 100% de las validaciones de auth.js)
+    (function () {
+      const step1 = document.getElementById("reg-step-1");
+      const step2 = document.getElementById("reg-step-2");
+      const btnNext = document.getElementById("btn-reg-continuar");
+      const btnBack = document.getElementById("btn-reg-atras");
+      const lblStep = document.getElementById("reg-step-label");
+      const bar1 = document.getElementById("reg-bar-1");
+      const bar2 = document.getElementById("reg-bar-2");
+
+      function setRegStep(num) {
+        if (!step1 || !step2) return;
+        const isTwo = num === 2;
+        step1.hidden = isTwo;
+        step2.hidden = !isTwo;
+        if (lblStep) lblStep.textContent = isTwo ? "PASO 2 DE 2" : "PASO 1 DE 2";
+        if (bar1) bar1.classList.add("is-on");
+        if (bar2) bar2.classList.toggle("is-on", isTwo);
+        if (isTwo) document.getElementById("r-email")?.focus();
+      }
+
+      btnNext?.addEventListener("click", () => {
+        const nombre = (document.getElementById("r-nombre")?.value || "").trim();
+        const tel = (document.getElementById("r-telefono")?.value || "").replace(/\D/g, "");
+        const ciudad = (document.getElementById("r-ciudad")?.value || "").trim();
+        const vertical = (document.getElementById("r-vertical")?.value || "").trim();
+
+        if (!nombre) {
+          mostrarMensaje(msgRegistro, "Ingresa el nombre de tu negocio para continuar.", "error");
+          document.getElementById("r-nombre")?.focus();
+          return;
+        }
+        if (tel.length !== 10) {
+          mostrarMensaje(msgRegistro, "Ingresa un número celular de Colombia válido (10 dígitos).", "error");
+          document.getElementById("r-telefono")?.focus();
+          return;
+        }
+        if (!ciudad) {
+          mostrarMensaje(msgRegistro, "Selecciona la ciudad de tu negocio.", "error");
+          document.getElementById("r-ciudad")?.focus();
+          return;
+        }
+        if (!vertical) {
+          mostrarMensaje(msgRegistro, "Selecciona la categoría de tu negocio.", "error");
+          document.getElementById("r-vertical")?.focus();
+          return;
+        }
+        setRegStep(2);
+      });
+
+      btnBack?.addEventListener("click", () => setRegStep(1));
+
+      document.querySelectorAll('[data-go="registro"]').forEach(btn => {
+        btn.addEventListener("click", () => setRegStep(1));
+      });
+
+      // Sincronizar stepper visual de Recuperar Contraseña con los pasos reales de auth.js
+      const f1 = document.getElementById("forgot-step-1");
+      const f2 = document.getElementById("forgot-step-2");
+      const f3 = document.getElementById("forgot-step-3");
+      const n1 = document.getElementById("fstep-node-1");
+      const n2 = document.getElementById("fstep-node-2");
+      const n3 = document.getElementById("fstep-node-3");
+
+      function syncForgotStepper() {
+        const step = !f3?.hidden ? 3 : (!f2?.hidden ? 2 : 1);
+        [n1, n2, n3].forEach((node, idx) => {
+          if (!node) return;
+          const s = idx + 1;
+          node.classList.toggle("is-active", s === step);
+          node.classList.toggle("is-done", s < step);
+        });
+      }
+
+      [f1, f2, f3].forEach(el => {
+        if (el) new MutationObserver(syncForgotStepper).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+      });
+    })();
+  </script>
+</body>
+</html>

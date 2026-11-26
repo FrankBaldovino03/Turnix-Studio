@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="txMarkGrad" x1="8" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#11667a"/>
+    </linearGradient>
+    <linearGradient id="txSqGrad" x1="6" y1="42" x2="22" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <!-- Marca geométrica principal: arco superior izquierdo + barra superior + cinta diagonal -->
+  <path
+    d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z"
+    fill="url(#txMarkGrad)"
+  />
+  <!-- Cuadro inferior izquierdo alineado -->
+  <rect x="6" y="42" width="16" height="16" rx="1.5" fill="url(#txSqGrad)"/>
+</svg>
+

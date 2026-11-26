@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6366f1">
+  <title>Marco Legal · Turnix Colombia</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/static/css/pages/landing.css?v=20261126q">
+  <style>
+    body.turnix-legal-page {
+      margin: 0;
+      background: #fdfcf9;
+      color: #0d0f1d;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* En la página legal la cápsula superior siempre tiene sombra suave sobre el fondo claro */
+    .turnix-legal-page .bl-nav-capsule {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 32px rgba(13, 15, 29, 0.06);
+      border: 1px solid rgba(13, 15, 29, 0.07);
+    }
+
+    .lg-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 152px 24px 96px;
+    }
+
+    .lg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 22px;
+    }
+
+    .lg-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3b5bfd;
+      display: inline-block;
+      flex: none;
+    }
+
+    .lg-page-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(36px, 5.2vw, 62px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #0d0f1d;
+      margin: 0 0 22px;
+      max-width: 780px;
+    }
+
+    .lg-page-lead {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #5b6378;
+      margin: 0 0 42px;
+      padding-bottom: 36px;
+      max-width: 100%;
+      border-bottom: 1px solid rgba(13, 15, 29, 0.09);
+    }
+
+    .lg-page-lead-inner {
+      display: block;
+      max-width: 620px;
+    }
+
+    .lg-doc-section {
+      display: none;
+      max-width: 820px;
+    }
+
+    .lg-doc-section.is-active {
+      display: block;
+      animation: lgFadeIn 0.22s ease;
+    }
+
+    @keyframes lgFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lg-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 28px;
+    }
+
+    .lg-meta-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lg-doc-section h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0d0f1d;
+      margin: 36px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .lg-doc-section h2:first-of-type {
+      margin-top: 8px;
+    }
+
+    .lg-doc-section p,
+    .lg-doc-section li {
+      font-size: 15.5px;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    .lg-doc-section ul {
+      padding-left: 20px;
+      margin: 10px 0 22px;
+    }
+
+    .lg-doc-section li {
+      margin-bottom: 8px;
+    }
+
+    .lg-doc-section strong {
+      color: #0d0f1d;
+    }
+
+    .lg-doc-section code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      background: rgba(99, 102, 241, 0.08);
+      color: #4338ca;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .lg-callout {
+      background: #ffffff;
+      border: 1px solid rgba(13, 15, 29, 0.09);
+      border-left: 3px solid #3b5bfd;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 0 0 28px;
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .lg-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(13, 15, 29, 0.09);
+      background: #ffffff;
+    }
+
+    .lg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lg-table th,
+    .lg-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(13, 15, 29, 0.07);
+      vertical-align: top;
+    }
+
+    .lg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lg-table th {
+      background: #f8f9fc;
+      color: #0d0f1d;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .lg-table td {
+      color: #475569;
+    }
+
+    @media (max-width: 720px) {
+      .lg-shell {
+        padding: 124px 20px 72px;
+      }
+    }
+  </style>
+</head>
+
+<body class="turnix-landing turnix-legal-page">
+  <!-- ===== MISMO MENÚ SUPERIOR EN CÁPSULA FLOTANTE QUE LA LANDING ===== -->
+  <header class="bl-navbar-floating" id="bl-navbar">
+    <div class="bl-nav-capsule">
+      <a href="/inicio" class="bl-brand" aria-label="Turnix Inicio">
+        <span class="bl-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+        <span class="bl-brand-stack">
+          <span class="bl-brand-text">Turnix</span>
+          <span class="bl-brand-sub">Studio</span>
+        </span>
+      </a>
+
+      <nav class="bl-nav-links" id="bl-nav-links" aria-label="Navegación principal">
+        <div class="bl-nav-dropdown" data-dropdown>
+          <button type="button" class="bl-nav-trigger" aria-expanded="false">
+            <span>Características</span>
+            <i class="fa-solid fa-chevron-down bl-chev"></i>
+          </button>
+          <div class="bl-mega-menu">
+            <div class="bl-mega-grid">
+              <a href="/inicio#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-regular fa-calendar-check"></i></span>
+                <div>
+                  <strong>Agenda</strong>
+                  <span>Gestiona las citas de tu negocio por colores y categorías</span>
+                </div>
+              </a>
+              <a href="/inicio#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-percent"></i></span>
+                <div>
+                  <strong>Comisiones a profesionales</strong>
+                  <span>Nómina automática por porcentaje o comisión fija por rol</span>
+                </div>
+              </a>
+              <a href="/inicio#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-cash-register"></i></span>
+                <div>
+                  <strong>Sistema de caja</strong>
+                  <span>Cierre diario separando Efectivo, Nequi y Transferencias</span>
+                </div>
+              </a>
+              <a href="/inicio#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-boxes-stacked"></i></span>
+                <div>
+                  <strong>Inventario y productos</strong>
+                  <span>Controla existencias, ventas y alertas de stock bajo</span>
+                </div>
+              </a>
+              <a href="/inicio#equipo" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                <div>
+                  <strong>Portal del Especialista</strong>
+                  <span>Cada trabajador ve solo sus citas, horario y ganancias</span>
+                </div>
+              </a>
+              <a href="/inicio#bot-whatsapp" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-brands fa-whatsapp"></i></span>
+                <div>
+                  <strong>Bot de WhatsApp con IA</strong>
+                  <span>Agenda citas 24/7 y avisa a tus especialistas automáticamente</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/inicio#planes">Planes</a>
+        <a href="/inicio#negocios">Negocios</a>
+        <a href="/inicio#equipo">Para tu equipo</a>
+        <a href="/inicio#contacto">Contacto</a>
+
+        <div class="bl-mobile-only-actions">
+          <a href="/login" class="bl-btn bl-btn-nav-outline bl-btn-block">Iniciar sesión</a>
+          <a href="/login?modo=registro" class="bl-btn bl-btn-nav-solid bl-btn-block">Empieza gratis</a>
+        </div>
+      </nav>
+
+      <div class="bl-nav-actions">
+        <a href="/login" class="bl-btn bl-btn-nav-outline">Iniciar sesión</a>
+        <a href="/login?modo=registro" class="bl-btn bl-btn-nav-solid">Empieza gratis</a>
+        <button type="button" class="bl-mobile-toggle" id="bl-mobile-toggle" aria-label="Abrir menú"
+          aria-controls="bl-nav-links" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lg-shell">
+    <div class="lg-eyebrow" id="lg-eyebrow">
+      <span class="lg-eyebrow-dot"></span>
+      <span id="lg-eyebrow-text">MARCO LEGAL · REPÚBLICA DE COLOMBIA</span>
+    </div>
+
+    <h1 class="lg-page-title" id="lg-page-title">
+      Términos y condiciones del uso de la plataforma TURNIX
+    </h1>
+
+    <p class="lg-page-lead">
+      <span class="lg-page-lead-inner" id="lg-page-lead">
+        Estos términos regulan el acceso y uso de la plataforma Turnix por parte del usuario. Al utilizar el servicio aceptas el contenido de este documento.
+      </span>
+    </p>
+
+    <!-- ======================================================================= -->
+    <!-- DOCUMENTO 1: TÉRMINOS Y CONDICIONES (DOCUMENTO COMPLETO) -->
+    <!-- ======================================================================= -->
+    <article class="lg-doc-section is-active" id="terminos" data-legal-panel="terminos">
+      <div class="lg-meta-bar">
+        <span><i class="fa-solid fa-code-commit"></i> Versión: v1.0-2026-CO</span>
+        <span><i class="fa-regular fa-calendar"></i> Última actualización: Noviembre de 2026</span>
+        <span><i class="fa-solid fa-scale-balanced"></i> Ley 1480 de 2011 · Ley 527 de 1999 · República de Colombia</span>
+      </div>
+
+      <div class="lg-callout">
+        <strong>Resumen transparente (Ley 1480 de 2011 · Estatuto del Consumidor):</strong> Turnix es una plataforma tecnológica de software como servicio (SaaS) en la nube diseñada para barberías, salones de belleza, estudios de uñas, centros de estética y spas en Colombia. Al crear una cuenta, vincular tu WhatsApp o reservar una cita a través de Turnix, aceptas íntegramente los presentes Términos y Condiciones.
+      </div>
+
+      <h2>1. Objeto y alcance del servicio</h2>
+      <p>
+        Los presentes Términos y Condiciones regulan el acceso, registro, suscripción y utilización de la plataforma web y servicios digitales de <strong>TURNIX</strong> (en adelante, «la Plataforma»), incluyendo su consola administrativa, el portal de reservas en línea para clientes, el portal exclusivo para especialistas (<code>/trabajador</code>), el módulo de inventario, cierre de caja, liquidación de comisiones y el Bot automatizado de atención y recordatorios por WhatsApp.
+      </p>
+      <p>
+        TURNIX provee exclusivamente herramientas tecnológicas de gestión y automatización. TURNIX <strong>no presta servicios de barbería, peluquería, estética ni bienestar</strong>, ni actúa como empleador, representante legal o intermediario laboral entre el Establecimiento, sus Especialistas y los Clientes Finales.
+      </p>
+
+      <h2>2. Definiciones clave</h2>
+      <ul>
+        <li><strong>Establecimiento o Administrador:</strong> Persona natural o jurídica propietaria o administradora de una barbería, salón de belleza, estudio de uñas, estética o spa que crea una cuenta en TURNIX para gestionar su negocio.</li>
+        <li><strong>Especialista o Trabajador:</strong> Profesional (barbero, estilista, manicurista, esteticista, masajista u otro) registrado por el Establecimiento para consultar su agenda, recibir avisos en su propio WhatsApp y visualizar sus comisiones.</li>
+        <li><strong>Cliente Final:</strong> Usuario que agenda, confirma, reprograma o califica una cita en un Establecimiento a través del enlace público de reservas o del Bot de WhatsApp.</li>
+        <li><strong>Suscripción:</strong> Plan mensual contratado por el Establecimiento para disfrutar de las funcionalidades habilitadas en la Plataforma una vez finalizado el período de prueba gratuita.</li>
+        <li><strong>Bot de WhatsApp:</strong> Asistente automatizado conectado al número de WhatsApp del Establecimiento encargado de mostrar servicios, consultar disponibilidad, confirmar reservas, enviar recordatorios 20 minutos antes, solicitar reseñas por WhatsApp y notificar directamente al especialista asignado.</li>
+      </ul>
+
+      <h2>3. Registro, veracidad de la información y seguridad de la cuenta</h2>
+      <p>
+        Para utilizar las funciones administrativas de TURNIX, el Establecimiento debe completar el proceso de registro proporcionando información veraz, actualizada y completa, incluyendo nombre comercial, ciudad, categoría, correo electrónico válido y número de WhatsApp activo en Colombia (+57).
+      </p>
+      <ul>
+        <li>El Administrador declara ser mayor de edad y contar con plena capacidad legal para obligarse en nombre propio o del Establecimiento que representa.</li>
+        <li>Las credenciales de acceso (contraseña, códigos OTP de verificación y sesiones activas) son personales e intransferibles. El Administrador es responsable de toda actividad realizada desde su cuenta y deberá notificar de inmediato a soporte ante cualquier acceso no autorizado.</li>
+        <li>TURNIX podrá suspender temporal o definitivamente cuentas creadas con datos falsos, suplantación de identidad o uso fraudulento de períodos de prueba gratuita.</li>
+      </ul>
+
+      <h2>4. Aceptación previa, expresa y trazable (Ley 527 de 1999)</h2>
+      <p>
+        Al marcar la casilla independiente <em>«Acepto los Términos y Condiciones de Uso»</em> en cualquiera de los formularios de TURNIX, el usuario manifiesta su consentimiento libre, previo, expreso e informado en los términos de la <strong>Ley 527 de 1999</strong> sobre mensajes de datos y comercio electrónico.
+      </p>
+      <p>
+        Para garantizar plena transparencia y validez probatoria, TURNIX genera un registro criptográfico inmutable que almacena fecha y hora exacta (UTC y hora oficial de Colombia), dirección IP de origen, navegador utilizado, versión vigente del documento aceptado y firma de integridad <strong>SHA-256</strong>.
+      </p>
+
+      <h2>5. Prueba gratuita de 15 días, planes, tarifas y vencimiento</h2>
+      <p>
+        Todas las tarifas se expresan en pesos colombianos (COP) y se informan de manera clara y anticipada antes de cualquier cobro:
+      </p>
+      <ul>
+        <li><strong>Prueba gratuita de 15 días calendario:</strong> Todo nuevo Establecimiento dispone de quince (15) días calendario de prueba gratuita con acceso a la plataforma y sin obligación de registrar tarjeta de crédito ni medios de pago al momento de registrarse.</li>
+        <li><strong>Plan Básico ($ 40.000 COP / mes):</strong> Incluye agenda y calendario vivo por colores, recordatorios de citas, enlace público de reservas en línea, catálogo de servicios y ofertas, gestión de clientes y cobro de citas, cierre de caja diario, productos e inventario, reseñas de clientes y capacidad operativa de <strong>hasta 2 especialistas</strong>.</li>
+        <li><strong>Plan Premium ($ 59.900 COP / mes):</strong> Incluye todas las herramientas del Plan Básico más cálculo automático de nómina y comisiones (por porcentaje o comisión fija por rol), análisis de datos y rentabilidad en tiempo real, sugerencia de estilo con IA, portal exclusivo para trabajadores (<code>/trabajador</code>), capacidad operativa de <strong>hasta 20 especialistas</strong> y soporte prioritario.</li>
+        <li><strong>Bloqueo automático por vencimiento:</strong> Una vez culminados los 15 días de prueba gratuita o vencido el período mensual contratado sin renovación, el sistema restringirá automáticamente el acceso operativo y habilitará únicamente el módulo de pagos para reactivar la suscripción sin pérdida de datos durante el plazo de retención vigente.</li>
+        <li><strong>Actualización de tarifas:</strong> TURNIX podrá ajustar los precios de sus planes previa notificación al correo electrónico registrado del Administrador con al menos treinta (30) días calendario de anticipación.</li>
+      </ul>
+
+      <h2>6. Cancelación, derecho de retracto y reversión de pagos</h2>
+      <p>
+        En cumplimiento del <strong>Estatuto del Consumidor (Ley 1480 de 2011)</strong>:
+      </p>
+      <ul>
+        <li><strong>Cancelación sin permanencia:</strong> El Establecimiento no está sujeto a cláusulas de permanencia mínima y puede cancelar su suscripción en cualquier momento antes de la fecha de renovación del siguiente ciclo mensual. La cancelación evita cobros futuros y mantiene el acceso hasta el último día del período ya pagado.</li>
+        <li><strong>Derecho de retracto (Art. 47 Ley 1480 de 2011):</strong> Cuando la suscripción se adquiera por medios electrónicos y el servicio no haya comenzado a ejecutarse de forma efectiva, el usuario podrá ejercer su derecho de retracto dentro de los cinco (5) días hábiles siguientes al pago, solicitando el reembolso a través de los canales oficiales de soporte.</li>
+        <li><strong>Reversión del pago (Art. 51 Ley 1480 de 2011):</strong> En caso de fraude, operación no solicitada o cobro duplicado con medios de pago electrónicos, el usuario podrá solicitar la reversión conforme a los plazos y requisitos legales vigentes en Colombia.</li>
+      </ul>
+
+      <h2>7. Uso del Bot de WhatsApp y notificaciones automáticas</h2>
+      <p>
+        El Bot de WhatsApp de TURNIX opera conectado al número propio del Establecimiento para automatizar respuestas, agendar turnos, enviar recordatorios 20 minutos antes de cada cita, enviar avisos al WhatsApp del especialista asignado y solicitar calificaciones al finalizar el servicio.
+      </p>
+      <ul>
+        <li>El Establecimiento se obliga a utilizar el Bot exclusivamente para comunicaciones transaccionales, agendamiento, recordatorios y atención al cliente legítima, cumpliendo las políticas de comercio y anti-spam de WhatsApp / Meta.</li>
+        <li>Queda estrictamente prohibido utilizar la integración de WhatsApp para envío masivo de publicidad no solicitada (spam), cadenas, contenido ilegal o mensajes a personas que no hayan interactuado ni autorizado contacto con el Establecimiento.</li>
+        <li>TURNIX no se hace responsable por suspensiones temporales o restricciones impuestas por WhatsApp / Meta derivadas del mal uso de la línea telefónica por parte del Establecimiento o por fallas externas de conectividad de dicho proveedor.</li>
+      </ul>
+
+      <h2>8. Responsabilidades de cada rol dentro de la Plataforma</h2>
+      <ul>
+        <li><strong>Responsabilidades del Establecimiento (Administrador):</strong> Actúa como <em>Responsable del Tratamiento</em> de los datos de sus clientes y trabajadores registrados en la Plataforma; garantiza contar con su autorización previa cuando ingrese datos manualmente; responde por la calidad, precio, cumplimiento y facturación de los servicios presenciales que ofrece a sus clientes; y asume exclusivamente todas las obligaciones laborales, fiscales, de seguridad social y liquidación real de pagos frente a sus especialistas.</li>
+        <li><strong>Responsabilidades del Especialista / Trabajador:</strong> Debe custodiar sus credenciales de ingreso al portal <code>/trabajador</code>, utilizar la información de las citas únicamente para la prestación del servicio agendado y abstenerse de copiar, descargar o divulgar datos personales de los clientes para fines externos al Establecimiento.</li>
+        <li><strong>Responsabilidades del Cliente Final:</strong> Se compromete a suministrar nombre y número de WhatsApp verídicos al agendar citas, respetar las políticas de puntualidad o cancelación del Establecimiento y hacer un uso respetuoso de los canales de reserva y calificación.</li>
+      </ul>
+
+      <h2>9. Conductas prohibidas y uso aceptable</h2>
+      <p>El usuario se compromete a no realizar ninguna de las siguientes acciones:</p>
+      <ul>
+        <li>Intentar acceder sin autorización a cuentas, bases de datos, servidores o información perteneciente a otros establecimientos.</li>
+        <li>Realizar ingeniería inversa, descompilación, raspado automatizado (<em>scraping</em>), pruebas de carga no autorizadas o copia del código fuente y diseño de TURNIX.</li>
+        <li>Introducir virus, código malicioso, scripts automatizados o cualquier mecanismo que degrade la estabilidad y seguridad del servicio.</li>
+        <li>Subir o difundir contenidos ilícitos, difamatorios, discriminatorios o que infrinjan derechos de terceros.</li>
+      </ul>
+
+      <h2>10. Disponibilidad del servicio, mantenimiento y respaldo</h2>
+      <p>
+        TURNIX realiza esfuerzos técnicos continuos para mantener la Plataforma disponible las 24 horas del día, los 7 días de la semana. Sin embargo, pueden presentarse ventanas de mantenimiento programado, actualizaciones de seguridad o interrupciones ajenas al control razonable de TURNIX (fallas de proveedores de nube, telecomunicaciones o APIs de terceros).
+      </p>
+      <p>
+        Se recomienda al Establecimiento exportar periódicamente sus reportes contables y cierres de caja. En caso de cancelación definitiva de la cuenta, TURNIX conservará los datos durante un período de gracia de hasta noventa (90) días calendario para facilitar su reactivación o exportación, salvo obligación legal de conservación o solicitud expresa de supresión.
+      </p>
+
+      <h2>11. Propiedad intelectual e industrial</h2>
+      <p>
+        Todo el software, arquitectura, código fuente, interfaces gráficas, marcas, logotipos, textos, íconos, bases de datos y documentación de <strong>TURNIX</strong> son propiedad exclusiva de sus titulares y están protegidos por la legislación de propiedad intelectual de la República de Colombia, la Decisión 351 y la Decisión 486 de la Comunidad Andina. El pago de una suscripción otorga únicamente una licencia limitada, no exclusiva, revocable e intransferible de uso mientras la cuenta permanezca activa.
+      </p>
+
+      <h2>12. Limitación de responsabilidad, modificaciones y ley aplicable</h2>
+      <p>
+        TURNIX no será responsable por lucro cesante, pérdida de citas derivadas de inasistencia de clientes, errores de digitación del Establecimiento en tarifas o porcentajes de comisión, ni disputas comerciales entre el Establecimiento y sus clientes o trabajadores. En cualquier evento, la responsabilidad total acumulada de TURNIX frente a un Establecimiento estará limitada al valor efectivamente pagado por este durante los últimos tres (3) meses de suscripción.
+      </p>
+      <p>
+        TURNIX podrá actualizar estos Términos y Condiciones cuando existan cambios normativos o nuevas funcionalidades, publicando la versión actualizada en esta misma página. Estos Términos se rigen íntegramente por las leyes de la <strong>República de Colombia</strong>, y cualquier controversia será resuelta ante la jurisdicción ordinaria colombiana.
+      </p>
+    </article>
+
+    <!-- ======================================================================= -->
+    <!-- DOCUMENTO 2: POLÍTICA DE PRIVACIDAD Y TRATAMIENTO DE DATOS (COMPLETA) -->
+    <!-- ======================================================================= -->
+    <article class="lg-doc-section" id="privacidad" data-legal-panel="privacidad">
+      <div class="lg-meta-bar">
+        <span><i class="fa-solid fa-code-commit"></i> Versión: v1.0-2026-CO</span>
+        <span><i class="fa-regular fa-calendar"></i> Última actualización: Noviembre de 2026</span>
+        <span><i class="fa-solid fa-shield-halved"></i> Ley 1581 de 2012 · Decreto 1377 de 2013 (SIC Colombia)</span>
+      </div>
+
+      <div class="lg-callout">
+        <strong>Principio de Minimización y Necesidad (Art. 4 Ley 1581 de 2012):</strong> Turnix solicita exclusivamente los datos estrictamente necesarios para operar el agendamiento, las notificaciones por WhatsApp, la gestión del equipo y el control administrativo. No recolectamos datos sensibles (salud, biométricos, afiliación política o religiosa) ni almacenamos números de tarjetas bancarias.
+      </div>
+
+      <h2>1. Marco normativo y principios rectores</h2>
+      <p>
+        La presente Política de Privacidad y Tratamiento de Datos Personales se expide en estricto cumplimiento del artículo 15 de la Constitución Política de Colombia, la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto Reglamentario 1377 de 2013</strong> (compilado en el Decreto Único Reglamentario 1074 de 2015) y las directrices emitidas por la <strong>Superintendencia de Industria y Comercio (SIC)</strong>.
+      </p>
+      <p>El tratamiento de datos personales en TURNIX se rige por los siguientes principios:</p>
+      <ul>
+        <li><strong>Legalidad y Finalidad:</strong> Toda recolección responde a un propósito legítimo, explícito e informado al titular.</li>
+        <li><strong>Libertad:</strong> El tratamiento solo se ejecuta con consentimiento previo, expreso e informado del titular, salvo mandato legal.</li>
+        <li><strong>Veracidad y Calidad:</strong> La información debe ser veraz, completa, exacta, actualizada y comprobable.</li>
+        <li><strong>Transparencia:</strong> El titular puede obtener en cualquier momento información sobre la existencia de datos que le conciernan.</li>
+        <li><strong>Acceso y Circulación Restringida:</strong> Los datos no estarán disponibles en medios de acceso público sin controles técnicos y únicamente acceden a ellos personas autorizadas según su rol.</li>
+        <li><strong>Seguridad y Confidencialidad:</strong> Se aplican medidas técnicas, humanas y administrativas para evitar adulteración, pérdida, consulta o uso fraudulento.</li>
+      </ul>
+
+      <h2>2. Roles en el tratamiento de datos personales</h2>
+      <p>Para mayor claridad frente a los titulares y la autoridad de control (SIC):</p>
+      <ul>
+        <li><strong>TURNIX como Responsable del Tratamiento:</strong> Actúa como Responsable respecto de los datos de registro, contacto, facturación y soporte de los <em>Propietarios o Administradores de Establecimientos</em> que contratan la Plataforma o solicitan información comercial.</li>
+        <li><strong>TURNIX como Encargado del Tratamiento:</strong> Actúa como Encargado respecto de los datos de <em>Clientes Finales</em> y <em>Especialistas / Trabajadores</em> administrados por cada Establecimiento dentro de su cuenta. En estos casos, el <strong>Establecimiento</strong> es el Responsable del Tratamiento y define los servicios, horarios y comunicaciones hacia sus clientes.</li>
+      </ul>
+
+      <h2>3. Datos mínimos recolectados y finalidades específicas</h2>
+      <p>
+        En aplicación del principio de minimización, TURNIX limita la captura de información estrictamente a los campos necesarios para cada perfil:
+      </p>
+      <div class="lg-table-wrap">
+        <table class="lg-table">
+          <thead>
+            <tr>
+              <th>Titular de los datos</th>
+              <th>Datos mínimos solicitados</th>
+              <th>Finalidad exclusiva y legítima</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cliente Final que agenda cita</strong></td>
+              <td>Nombre y apellido, número de WhatsApp (+57) y correo electrónico (opcional).</td>
+              <td>Registrar y confirmar su reserva, enviar recordatorio automático 20 minutos antes de la cita, recordatorio de seguimiento a los 15 días, gestionar cambios o cancelaciones y enviar encuesta de calificación por WhatsApp.</td>
+            </tr>
+            <tr>
+              <td><strong>Especialista / Trabajador</strong></td>
+              <td>Nombre completo, número de documento (CC/NIT para acceso y nómina), número de WhatsApp (+57) y correo electrónico (opcional).</td>
+              <td>Habilitar su acceso seguro al portal <code>/trabajador</code>, enviarle a su WhatsApp exclusivamente los avisos de sus propias citas asignadas, organizar sus horarios y calcular automáticamente sus comisiones y liquidaciones.</td>
+            </tr>
+            <tr>
+              <td><strong>Propietario / Administrador del Negocio</strong></td>
+              <td>Nombre del establecimiento, correo electrónico, ciudad, categoría del negocio y celular WhatsApp (+57).</td>
+              <td>Crear y administrar su cuenta en TURNIX, enviar códigos de verificación OTP de 6 dígitos, habilitar su enlace público de reservas, gestionar la suscripción y brindar soporte técnico.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Datos sensibles y datos de menores de edad</h2>
+      <p>
+        TURNIX <strong>no solicita ni requiere datos sensibles</strong> (tales como origen racial o étnico, orientación política, convicciones religiosas o filosóficas, estado de salud, datos biométricos o vida sexual). En caso de que algún establecimiento registre notas operativas internas relacionadas con preferencias estéticas del cliente, deberá contar con su autorización expresa y abstenerse de ingresar información clínica o sensible.
+      </p>
+      <p>
+        El uso de las cuentas administrativas está dirigido exclusivamente a personas mayores de 18 años. Cuando un menor de edad acuda a un servicio presencial, la reserva deberá ser gestionada por su padre, madre o representante legal, respetando siempre el interés superior del menor conforme al artículo 7 de la Ley 1581 de 2012.
+      </p>
+
+      <h2>5. Autorización del titular y trazabilidad probatoria</h2>
+      <p>
+        Conforme al Decreto 1377 de 2013, TURNIX obtiene la autorización previa, expresa e informada mediante casillas de verificación independientes (no premarcadas en flujos de consentimiento) y conserva prueba verificable de dicha aceptación, incluyendo fecha, hora exacta, dirección IP, documento aceptado, versión y sello criptográfico <strong>SHA-256</strong>.
+      </p>
+
+      <h2>6. Derechos de los Titulares (Derechos ARCO · Art. 8 Ley 1581 de 2012)</h2>
+      <p>Como titular de tus datos personales en la República de Colombia, tienes derecho en cualquier momento y de manera gratuita a:</p>
+      <ul>
+        <li><strong>Conocer, actualizar y rectificar</strong> tus datos personales frente a TURNIX o frente al Establecimiento donde agendaste tu cita, especialmente frente a datos parciales, inexactos, incompletos o fraccionados.</li>
+        <li><strong>Solicitar prueba de la autorización</strong> otorgada para el tratamiento de tus datos personales.</li>
+        <li><strong>Ser informado</strong>, previa solicitud, respecto del uso que se le ha dado a tus datos personales.</li>
+        <li><strong>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC)</strong> por presuntas infracciones a lo dispuesto en la Ley 1581 de 2012 y las normas que la modifiquen o complementen.</li>
+        <li><strong>Revocar la autorización y/o solicitar la supresión</strong> del dato cuando en el tratamiento no se respeten los principios, derechos y garantías constitucionales y legales, o cuando no exista un deber legal o contractual de permanecer en la base de datos.</li>
+        <li><strong>Acceder en forma gratuita</strong> a tus datos personales que hayan sido objeto de tratamiento.</li>
+      </ul>
+
+      <h2>7. Procedimiento para consultas y reclamos (Art. 14 y 15 Ley 1581)</h2>
+      <p>Para ejercer cualquiera de tus derechos de Habeas Data, puedes radicar tu solicitud ante el Establecimiento donde reservaste o a través del canal oficial de soporte de TURNIX, indicando tu nombre completo, número de identificación o WhatsApp registrado, descripción clara de los hechos o solicitud y medio de respuesta:</p>
+      <ul>
+        <li><strong>Consultas (Art. 14):</strong> Serán atendidas en un término máximo de <strong>diez (10) días hábiles</strong> contados a partir de la fecha de recibo. Si no fuere posible atenderla en dicho plazo, se informará al interesado los motivos de la demora y la nueva fecha de respuesta, que en ningún caso superará cinco (5) días hábiles adicionales.</li>
+        <li><strong>Reclamos de corrección, actualización o supresión (Art. 15):</strong> Si el reclamo resulta incompleto, se requerirá al interesado dentro de los cinco (5) días siguientes para que subsane las fallas. Una vez completo, será atendido en un término máximo de <strong>quince (15) días hábiles</strong> contados a partir del día siguiente a su recibo (prorrogable hasta por 8 días hábiles adicionales informando oportunamente los motivos).</li>
+      </ul>
+
+      <h2>8. Medidas técnicas, humanas y administrativas de seguridad</h2>
+      <p>
+        TURNIX implementa estándares modernos de seguridad de la información para proteger la integridad y confidencialidad de los datos almacenados:
+      </p>
+      <ul>
+        <li>Almacenamiento de contraseñas mediante algoritmos de hash criptográfico con sal (<strong>PBKDF2 / Werkzeug</strong>), nunca en texto plano.</li>
+        <li>Tokens de sesión firmados con <strong>HMAC-SHA256</strong> transmitidos en cookies seguras con bandera <code>HttpOnly</code> y política <code>SameSite</code>.</li>
+        <li>Protección activa contra ataques de fuerza bruta y limitación de intentos fallidos de inicio de sesión.</li>
+        <li>Códigos de verificación OTP de 6 dígitos generados mediante generadores criptográficamente seguros (CSPRNG) con expiración corta.</li>
+        <li>Aislamiento lógico estricto por establecimiento (arquitectura multi-tenant con protección Anti-IDOR) para garantizar que ningún negocio ni especialista pueda consultar información de otro.</li>
+      </ul>
+
+      <h2>9. Transferencia, transmisión y conservación de la información</h2>
+      <p>
+        TURNIX no vende, alquila ni comercializa bases de datos personales a terceros. Los datos únicamente podrán ser transmitidos a proveedores tecnológicos estrictamente necesarios para la operación del servicio (infraestructura de servidores en la nube, correo electrónico transaccional y pasarela de mensajería WhatsApp), bajo obligaciones contractuales de confidencialidad y seguridad acordes con la Ley 1581 de 2012.
+      </p>
+      <p>
+        Los datos personales se conservarán únicamente durante el tiempo razonable y necesario para cumplir las finalidades descritas, mantener activa la cuenta del Establecimiento o atender obligaciones legales, contables o probatorias en Colombia.
+      </p>
+
+      <h2>10. Vigencia y modificaciones a esta Política</h2>
+      <p>
+        La presente Política rige a partir de su publicación en noviembre de 2026. Cualquier cambio sustancial respecto a la identificación del Responsable o las finalidades del tratamiento será comunicado oportunamente a los titulares a través de esta página y los canales oficiales antes de su entrada en vigor.
+      </p>
+    </article>
+
+    <!-- ======================================================================= -->
+    <!-- DOCUMENTO 3: POLÍTICA DE COOKIES (COMPLETA) -->
+    <!-- ======================================================================= -->
+    <article class="lg-doc-section" id="cookies" data-legal-panel="cookies">
+      <div class="lg-meta-bar">
+        <span><i class="fa-solid fa-code-commit"></i> Versión: v1.0-2026-CO</span>
+        <span><i class="fa-regular fa-calendar"></i> Última actualización: Noviembre de 2026</span>
+        <span><i class="fa-solid fa-cookie-bite"></i> Transparencia de Cookies Técnicas y Almacenamiento Local</span>
+      </div>
+
+      <div class="lg-callout">
+        <strong>Compromiso sin rastreo invasivo:</strong> Turnix utiliza exclusivamente cookies técnicas esenciales y almacenamiento local funcional necesarios para mantener tu sesión segura y recordar tus preferencias de interfaz. <strong>No instalamos cookies publicitarias de terceros ni vendemos perfiles de navegación.</strong>
+      </div>
+
+      <h2>1. ¿Qué son las cookies y el almacenamiento local?</h2>
+      <p>
+        Las <strong>cookies</strong> son pequeños archivos de texto que un sitio web guarda en tu navegador (computador, celular o tableta) para recordar información técnica indispensable durante tu visita, como mantener iniciada tu sesión de forma segura. El <strong>almacenamiento local</strong> (<code>localStorage</code>) cumple una función similar dentro de tu dispositivo para conservar configuraciones visuales como tu tema o preferencias de interfaz sin enviarlas innecesariamente en cada petición al servidor.
+      </p>
+
+      <h2>2. Categorías de tecnologías utilizadas por TURNIX</h2>
+      <ul>
+        <li><strong>Cookies técnicas estrictamente necesarias:</strong> Son indispensables para que la Plataforma funcione de manera segura (autenticación de administradores y especialistas, prevención de suplantación de sesión y protección CSRF). Sin ellas no es posible operar la consola ni el portal del trabajador.</li>
+        <li><strong>Almacenamiento funcional y de preferencias:</strong> Permite recordar configuraciones elegidas voluntariamente por el usuario, como el color del tema visual, modo claro/oscuro y el registro de su elección en el aviso de cookies.</li>
+        <li><strong>Cookies publicitarias o de perfilado de terceros:</strong> <strong>TURNIX no utiliza</strong> cookies publicitarias, píxeles de venta de audiencias ni rastreadores de comportamiento entre sitios externos.</li>
+      </ul>
+
+      <h2>3. Inventario detallado de cookies y claves de almacenamiento</h2>
+      <div class="lg-table-wrap">
+        <table class="lg-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo y seguridad</th>
+              <th>Finalidad exacta</th>
+              <th>Duración</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>turnix_session</code></td>
+              <td>Cookie Técnica Esencial (<code>HttpOnly; SameSite=Lax</code>)</td>
+              <td>Autenticar de forma segura al administrador del establecimiento o al especialista mediante firma criptográfica HMAC-SHA256 y proteger la sesión activa.</td>
+              <td>24 horas (o hasta cerrar sesión)</td>
+            </tr>
+            <tr>
+              <td><code>turnix_cookie_consent_v1</code></td>
+              <td>Almacenamiento Local Legal</td>
+              <td>Guardar tu elección sobre el aviso de cookies junto con la versión y fecha de aceptación para no volver a mostrar el banner en cada visita.</td>
+              <td>12 meses</td>
+            </tr>
+            <tr>
+              <td><code>turnix_wp_theme_*</code> / <code>colorTema</code></td>
+              <td>Preferencia de Interfaz (<code>localStorage</code>)</td>
+              <td>Recordar la paleta de color y preferencias visuales seleccionadas por el usuario en su dispositivo.</td>
+              <td>Persistente hasta que el usuario limpie su navegador</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Consentimiento y trazabilidad</h2>
+      <p>
+        Al ingresar por primera vez a TURNIX, se presenta un aviso claro que te permite elegir entre <strong>«Aceptar todas»</strong> o <strong>«Solo esenciales»</strong>. Las cookies técnicas estrictamente necesarias permanecen activas para garantizar la seguridad básica de la sesión, mientras que las preferencias opcionales respetan tu elección.
+      </p>
+
+      <h2>5. ¿Cómo administrar, bloquear o eliminar cookies en tu navegador?</h2>
+      <p>
+        Puedes consultar, restringir o eliminar en cualquier momento las cookies y datos almacenados localmente desde la configuración de tu navegador:
+      </p>
+      <ul>
+        <li><strong>Google Chrome:</strong> Configuración → Privacidad y seguridad → Cookies y otros datos de sitios.</li>
+        <li><strong>Safari (macOS / iOS):</strong> Ajustes o Preferencias → Privacidad → Gestionar datos de sitios web.</li>
+        <li><strong>Microsoft Edge:</strong> Configuración → Cookies y permisos del sitio → Administrar y eliminar cookies y datos del sitio.</li>
+        <li><strong>Mozilla Firefox:</strong> Ajustes → Privacidad y seguridad → Cookies y datos del sitio.</li>
+      </ul>
+      <p>
+        Ten en cuenta que si bloqueas completamente las cookies técnicas esenciales (<code>turnix_session</code>), no podrás mantener iniciada tu sesión en la consola administrativa ni en el portal de especialistas.
+      </p>
+
+      <h2>6. Actualizaciones de esta Política de Cookies</h2>
+      <p>
+        TURNIX podrá actualizar esta Política de Cookies cuando incorpore nuevas funcionalidades técnicas o cuando así lo exijan cambios normativos en Colombia. La fecha de última actualización siempre estará visible en la parte superior de este documento.
+      </p>
+    </article>
+  </main>
+
+  <!-- ===== MISMO FOOTER QUE LA LANDING ===== -->
+  <footer class="bl-footer">
+    <div class="bl-wb">
+      <div class="bl-footer-grid">
+        <div class="bl-foot-col bl-foot-brand-col">
+          <a href="/inicio" class="bl-brand">
+            <span class="bl-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+            <span class="bl-brand-stack">
+              <span class="bl-brand-text">Turnix</span>
+              <span class="bl-brand-sub">Studio</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Soluciones</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="/inicio#negocios">Software para barberías</a></li>
+            <li><a href="/inicio#negocios">Software para salones de belleza</a></li>
+            <li><a href="/inicio#negocios">Software para salones de uñas</a></li>
+            <li><a href="/inicio#negocios">Software para centros de estética</a></li>
+            <li><a href="/inicio#negocios">Software para spas y bienestar</a></li>
+            <li><a href="/inicio#negocios">Software para cuidado & grooming</a></li>
+          </ul>
+        </div>
+
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Plataforma</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="/inicio#consola">Agenda y calendario vivo</a></li>
+            <li><a href="/inicio#bot-whatsapp">Bot de WhatsApp con IA</a></li>
+            <li><a href="/inicio#consola">Nómina y comisiones</a></li>
+            <li><a href="/inicio#consola">Cierre de caja diario</a></li>
+            <li><a href="/inicio#equipo">Portal del especialista</a></li>
+            <li><a href="/inicio#planes">Planes y precios en COP</a></li>
+          </ul>
+        </div>
+
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Legal</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="#terminos" data-legal-link="terminos">Términos y condiciones</a></li>
+            <li><a href="#privacidad" data-legal-link="privacidad">Política de privacidad</a></li>
+            <li><a href="#cookies" data-legal-link="cookies">Política de cookies</a></li>
+            <li><a href="#privacidad" data-legal-link="privacidad">Tratamiento de datos (Ley 1581)</a></li>
+            <li><a href="/inicio#contacto">Contacto y soporte</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bl-foot-bottom">
+        <div class="bl-foot-copy">
+          © 2026 Turnix · Todos los derechos reservados
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LEGAL_META = {
+      terminos: {
+        eyebrow: "MARCO LEGAL · REPÚBLICA DE COLOMBIA",
+        title: "Términos y condiciones del uso de la plataforma TURNIX",
+        lead: "Estos términos regulan el acceso y uso de la plataforma Turnix por parte del usuario. Al utilizar el servicio aceptas el contenido de este documento.",
+        docTitle: "Términos y Condiciones · Turnix"
+      },
+      privacidad: {
+        eyebrow: "PROTECCIÓN DE DATOS · LEY 1581 DE 2012 (SIC)",
+        title: "Política de privacidad y tratamiento de datos",
+        lead: "Conoce qué datos mínimos recolectamos, cómo los protegemos y cómo ejercer tus derechos de Habeas Data en Colombia.",
+        docTitle: "Política de Privacidad · Turnix"
+      },
+      cookies: {
+        eyebrow: "TRANSPARENCIA DIGITAL · COOKIES TÉCNICAS",
+        title: "Política de cookies y almacenamiento local",
+        lead: "Información clara sobre las cookies técnicas esenciales que utiliza Turnix para mantener tu sesión segura y recordar tus preferencias.",
+        docTitle: "Política de Cookies · Turnix"
+      }
+    };
+
+    function activateLegalTab(key, scrollTop = false) {
+      const tabKey = LEGAL_META[key] ? key : "terminos";
+      const meta = LEGAL_META[tabKey];
+
+      document.getElementById("lg-eyebrow-text").textContent = meta.eyebrow;
+      document.getElementById("lg-page-title").textContent = meta.title;
+      document.getElementById("lg-page-lead").textContent = meta.lead;
+      document.title = meta.docTitle;
+
+      document.querySelectorAll("[data-legal-tab]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.legalTab === tabKey);
+      });
+      document.querySelectorAll("[data-legal-panel]").forEach(panel => {
+        panel.classList.toggle("is-active", panel.dataset.legalPanel === tabKey);
+      });
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function syncFromHash(scrollTop = false) {
+      const raw = (window.location.hash || "#terminos").replace("#", "").toLowerCase();
+      activateLegalTab(raw, scrollTop);
+    }
+
+    window.addEventListener("hashchange", () => syncFromHash(true));
+    document.querySelectorAll("[data-legal-tab], [data-legal-link]").forEach(el => {
+      el.addEventListener("click", e => {
+        e.preventDefault();
+        const key = el.dataset.legalTab || el.dataset.legalLink;
+        history.replaceState(null, "", "#" + key);
+        activateLegalTab(key, true);
+      });
+    });
+
+    // Menú móvil y dropdowns del navbar
+    const navToggle = document.getElementById("bl-mobile-toggle");
+    const navLinks = document.getElementById("bl-nav-links");
+    navToggle?.addEventListener("click", () => {
+      const isOpen = navLinks?.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    });
+    document.querySelectorAll("[data-dropdown]").forEach(dd => {
+      const btn = dd.querySelector(".bl-nav-trigger");
+      btn?.addEventListener("click", e => {
+        e.stopPropagation();
+        dd.classList.toggle("open");
+      });
+    });
+    document.addEventListener("click", () => {
+      document.querySelectorAll("[data-dropdown].open").forEach(dd => dd.classList.remove("open"));
+    });
+
+    syncFromHash(false);
+  </script>
+</body>
+
+</html>

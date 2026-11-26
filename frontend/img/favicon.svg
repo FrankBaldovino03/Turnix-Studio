@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="txFavBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#011d29"/>
+      <stop offset="100%" stop-color="#0b4659"/>
+    </linearGradient>
+    <linearGradient id="txFavMark" x1="14" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#txFavBg)"/>
+  <g transform="translate(10, 10) scale(0.6875)">
+    <path
+      d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z"
+      fill="url(#txFavMark)"
+    />
+    <rect x="6" y="42" width="16" height="16" rx="1.5" fill="#7dd3fc"/>
+  </g>
+</svg>
+

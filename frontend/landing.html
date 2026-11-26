@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Turnix software para barberías, salones de belleza, estéticas y spas en Colombia: agenda online, bot de WhatsApp, nómina automática y cierre de caja. Prueba 15 días gratis.">
+  <meta name="theme-color" content="#6366f1">
+  <title>Turnix · Software de Agenda, Nómina y WhatsApp para Barberías, Salones y Spas</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/static/css/pages/landing.css?v=20261126q">
+</head>
+
+<body class="turnix-landing">
+  <!-- ===== MENÚ SUPERIOR EN CÁPSULA FLOTANTE REDONDEADA (SIEMPRE BLANCO) ===== -->
+  <header class="bl-navbar-floating" id="bl-navbar">
+    <div class="bl-nav-capsule">
+      <a href="/inicio" class="bl-brand" aria-label="Turnix Inicio">
+        <span class="bl-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+        <span class="bl-brand-stack">
+          <span class="bl-brand-text">Turnix</span>
+          <span class="bl-brand-sub">Studio</span>
+        </span>
+      </a>
+
+      <!-- Enlaces centrales exactamente como la referencia -->
+      <nav class="bl-nav-links" id="bl-nav-links" aria-label="Navegación principal">
+        <!-- Características v (con mega-menú desplegable) -->
+        <div class="bl-nav-dropdown" data-dropdown>
+          <button type="button" class="bl-nav-trigger" aria-expanded="false">
+            <span>Características</span>
+            <i class="fa-solid fa-chevron-down bl-chev"></i>
+          </button>
+          <div class="bl-mega-menu">
+            <div class="bl-mega-grid">
+              <a href="#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-regular fa-calendar-check"></i></span>
+                <div>
+                  <strong>Agenda</strong>
+                  <span>Gestiona las citas de tu negocio por colores y categorías</span>
+                </div>
+              </a>
+              <a href="#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-percent"></i></span>
+                <div>
+                  <strong>Comisiones a profesionales</strong>
+                  <span>Nómina automática por porcentaje o comisión fija por rol</span>
+                </div>
+              </a>
+              <a href="#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-cash-register"></i></span>
+                <div>
+                  <strong>Sistema de caja</strong>
+                  <span>Cierre diario separando Efectivo, Nequi y Transferencias</span>
+                </div>
+              </a>
+              <a href="#consola" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-boxes-stacked"></i></span>
+                <div>
+                  <strong>Inventario y productos</strong>
+                  <span>Controla existencias, ventas y alertas de stock bajo</span>
+                </div>
+              </a>
+              <a href="#equipo" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                <div>
+                  <strong>Portal del Especialista</strong>
+                  <span>Cada trabajador ve solo sus citas, horario y ganancias</span>
+                </div>
+              </a>
+              <a href="#bot-whatsapp" class="bl-mega-item">
+                <span class="bl-mega-ico"><i class="fa-brands fa-whatsapp"></i></span>
+                <div>
+                  <strong>Bot de WhatsApp con IA</strong>
+                  <span>Agenda citas 24/7 y avisa a tus especialistas automáticamente</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#planes">Planes</a>
+        <a href="#negocios">Negocios</a>
+        <a href="#equipo">Para tu equipo</a>
+        <a href="#contacto">Contacto</a>
+
+        <div class="bl-mobile-only-actions">
+          <a href="/login" class="bl-btn bl-btn-nav-outline bl-btn-block">Iniciar sesión</a>
+          <a href="/login?modo=registro" class="bl-btn bl-btn-nav-solid bl-btn-block">Empieza gratis</a>
+        </div>
+      </nav>
+
+      <div class="bl-nav-actions">
+        <a href="/login" class="bl-btn bl-btn-nav-outline">Iniciar sesión</a>
+        <a href="/login?modo=registro" class="bl-btn bl-btn-nav-solid">Empieza gratis</a>
+        <button type="button" class="bl-mobile-toggle" id="bl-mobile-toggle" aria-label="Abrir menú"
+          aria-controls="bl-nav-links" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 1. HERO FULL-SCREEN (FONDO OSCURO CON DESVANECIDOS AZUL Y VIOLETA) ===== -->
+    <section class="bl-hero-fullscreen" aria-label="Presentación principal">
+      <div class="bl-wb bl-hero-inner">
+        <div class="bl-hero-content">
+          <h1 class="bl-hero-h">
+            Software<br>
+            para <span class="bl-ser">barberías, salones y spas</span><br>
+            <span>en Colombia</span>
+          </h1>
+
+          <p class="bl-hero-sub">
+            Reservas online 24/7, Bot de WhatsApp en tu propio número, aviso automático al WhatsApp de cada
+            especialista, nómina al minuto y cierre de caja diario. El sistema que tu estudio adora.
+          </p>
+
+          <div class="bl-hero-ctas">
+            <a class="bl-btn bl-btn-white bl-btn-lg" href="/login?modo=registro">
+              Regístrate gratis · 15 días
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="bl-btn bl-btn-outline-white bl-btn-lg" href="/login">
+              <i class="fa-regular fa-user"></i> Iniciar sesión
+            </a>
+          </div>
+
+          <div class="bl-hero-trust">
+            <span><i class="fa-solid fa-circle-check"></i> 15 días gratis</span>
+            <span><i class="fa-solid fa-circle-check"></i> Sin tarjeta de crédito</span>
+            <span><i class="fa-solid fa-circle-check"></i> Precios en COP $</span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Composiciones de Herramientas en PNG Transparente HD (cambio automático cada 15 segundos) -->
+        <div class="bl-hero-visual bl-sculpt-gallery" aria-label="Herramientas de los negocios que usan Turnix">
+          <div class="bl-spatial-aura" aria-hidden="true"></div>
+
+          <div class="bl-sculpt-carousel bl-png-stage" id="bl-sculpt-carousel"
+            title="Haz clic para ver la siguiente categoría">
+            <!-- 1. Barberías (sube desde abajo) -->
+            <figure class="bl-png-slide is-active" data-sculpt-slide="0" data-enter="from-bottom">
+              <img src="/static/img/hero/barberia.png?v=20261126e"
+                alt="Máquina, tijeras, navaja y herramientas de barbería">
+              <figcaption>Barberías</figcaption>
+            </figure>
+
+            <!-- 2. Salones de belleza (baja desde arriba) -->
+            <figure class="bl-png-slide" data-sculpt-slide="1" data-enter="from-top">
+              <img src="/static/img/hero/salon.png?v=20261126e"
+                alt="Secador, plancha, cepillo y herramientas de salón de belleza">
+              <figcaption>Salones de belleza</figcaption>
+            </figure>
+
+            <!-- 3. Spas y bienestar (entra desde la derecha) -->
+            <figure class="bl-png-slide" data-sculpt-slide="2" data-enter="from-right">
+              <img src="/static/img/hero/spa.png?v=20261126f"
+                alt="Piedras volcánicas, aceites esenciales y elementos de spa">
+              <figcaption>Spas y bienestar</figcaption>
+            </figure>
+
+            <!-- 4. Salones de uñas (sube desde abajo) -->
+            <figure class="bl-png-slide" data-sculpt-slide="3" data-enter="from-bottom">
+              <img src="/static/img/hero/unas.png?v=20261126f"
+                alt="Esmaltes, lámpara UV, pinceles y herramientas de salón de uñas">
+              <figcaption>Salones de uñas</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. CINTA EDITORIAL EN MOVIMIENTO (MARQUEE) ===== -->
+    <section class="bl-scroll-text" aria-label="Funciones destacadas">
+      <div class="bl-scroll-track">
+        <span class="bl-scroll-item"><span>Calendario por categoría</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Comisiones automáticas</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Bot en tu WhatsApp</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Aviso al WhatsApp del especialista</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Cierre de caja diario</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Portal para trabajadores</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Reseñas por estrellas</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Calendario por categoría</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Comisiones automáticas</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Bot en tu WhatsApp</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Aviso al WhatsApp del especialista</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Cierre de caja diario</span><span class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span class="bl-ser">Portal para trabajadores</span><span
+            class="bl-blob"></span></span>
+        <span class="bl-scroll-item"><span>Reseñas por estrellas</span><span class="bl-blob"></span></span>
+      </div>
+    </section>
+
+    <!-- ===== 3. SECCIÓN DE ESPECIALIDADES ESTILO WEIBOOK (SALONES, BARBERÍAS, SPAS, UÑAS) ===== -->
+    <section class="bl-photo-strip-section" aria-label="Especialidades gestionadas con Turnix">
+      <div class="bl-wb">
+        <div class="bl-photo-strip-grid">
+
+          <!-- Card 1: Salones de belleza -->
+          <div class="bl-pstrip-card">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=85"
+              alt="Salones de belleza" class="bl-pstrip-bg-img">
+            <div class="bl-pstrip-overlay"></div>
+            <div class="bl-pstrip-content-top">
+              <h3 class="bl-pstrip-title">Salones de belleza</h3>
+              <p class="bl-pstrip-sub">Agenda y citas para cada estilista</p>
+            </div>
+            <a href="/login?modo=registro" class="bl-pstrip-btn">
+              <span>Empezar gratis</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 2: Barberías -->
+          <div class="bl-pstrip-card">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=85"
+              alt="Barberías" class="bl-pstrip-bg-img">
+            <div class="bl-pstrip-overlay"></div>
+            <div class="bl-pstrip-content-top">
+              <h3 class="bl-pstrip-title">Barberías</h3>
+              <p class="bl-pstrip-sub">Autenticidad en cada detalle</p>
+            </div>
+            <a href="/login?modo=registro" class="bl-pstrip-btn">
+              <span>Empezar gratis</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 3: Spas y bienestar -->
+          <div class="bl-pstrip-card">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85"
+              alt="Spas y bienestar" class="bl-pstrip-bg-img">
+            <div class="bl-pstrip-overlay"></div>
+            <div class="bl-pstrip-content-top">
+              <h3 class="bl-pstrip-title">Spas y bienestar</h3>
+              <p class="bl-pstrip-sub">Tratamientos, cabinas y paquetes</p>
+            </div>
+            <a href="/login?modo=registro" class="bl-pstrip-btn">
+              <span>Empezar gratis</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 4: Salones de uñas -->
+          <div class="bl-pstrip-card">
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85"
+              alt="Salones de uñas" class="bl-pstrip-bg-img">
+            <div class="bl-pstrip-overlay"></div>
+            <div class="bl-pstrip-content-top">
+              <h3 class="bl-pstrip-title">Salones de uñas</h3>
+              <p class="bl-pstrip-sub">Creatividad en cada diseño</p>
+            </div>
+            <a href="/login?modo=registro" class="bl-pstrip-btn">
+              <span>Empezar gratis</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. BENTO GRID DE 6 TARJETAS INTERACTIVAS CON MINI-CONSOLAS EN VIVO ===== -->
+    <section class="bl-section" id="consola" aria-label="Funciones principales de Turnix">
+      <div class="bl-wb">
+        <div class="bl-features-head">
+          <div>
+            <span class="bl-sec-eyebrow">El kit completo</span>
+            <h2 class="bl-sec-h">
+              Todo lo que tu negocio <span class="bl-ser">necesita</span>, en una sola consola.
+            </h2>
+          </div>
+          <div class="bl-features-cta">
+            <a class="bl-btn bl-btn-blue" href="#planes">
+              Ver planes en COP $
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="bl-btn bl-btn-ghost" href="/login?modo=registro">Probar 15 días gratis</a>
+          </div>
+        </div>
+
+        <div class="bl-f-grid">
+          <!-- Card 1 (LG - span 4, span 2 filas): Calendario vivo por categorías -->
+          <article class="bl-f-card bl-f-card-agenda">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Calendario <em>vivo</em> y por colores.</h3>
+              <p class="bl-f-card-p">
+                Organiza la agenda de cada especialista, asigna citas por servicios con colores pastel y bloquea
+                horarios en tiempo real.
+              </p>
+            </div>
+
+            <!-- Widget Agenda estilo Weibook -->
+            <div class="bl-agenda-wrapper">
+              <!-- Barra superior con selector de fecha, vista y botón nueva reserva -->
+              <div class="bl-agenda-topbar">
+                <div class="bl-ag-topbar-left">
+                  <div class="bl-ag-date-pill">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Marzo 27, 2025</span>
+                  </div>
+                  <div class="bl-ag-view-tabs">
+                    <button type="button" class="bl-ag-tab active">Día</button>
+                    <button type="button" class="bl-ag-tab">Semana</button>
+                    <button type="button" class="bl-ag-tab">Mes</button>
+                  </div>
+                </div>
+                <div class="bl-ag-topbar-right">
+                  <div class="bl-ag-nav-btns">
+                    <button type="button" class="bl-ag-nav-btn" aria-label="Anterior"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="bl-ag-nav-btn" aria-label="Siguiente"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                  <button type="button" class="bl-ag-btn-new">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Nueva reserva</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tabla de la Agenda con columnas por profesional y citas en colores pastel -->
+              <div class="bl-agenda-table-card">
+                <div class="bl-ag-grid">
+                  <!-- Líneas horizontales de fondo -->
+                  <div class="bl-ag-row-line" style="grid-row:2;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:3;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:4;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:5;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:6;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:7;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:8;"></div>
+                  <div class="bl-ag-row-line" style="grid-row:9;"></div>
+
+                  <!-- Líneas verticales de fondo -->
+                  <div class="bl-ag-col-line" style="grid-column:1;"></div>
+                  <div class="bl-ag-col-line" style="grid-column:2;"></div>
+                  <div class="bl-ag-col-line" style="grid-column:3;"></div>
+                  <div class="bl-ag-col-line" style="grid-column:4;"></div>
+                  <div class="bl-ag-col-line" style="grid-column:5;"></div>
+                  <div class="bl-ag-col-line" style="grid-column:6;"></div>
+
+                  <!-- Fila 1: Cabecera con iconos y nombres de profesionales -->
+                  <div class="bl-ag-corner-ico" style="grid-column:1; grid-row:1;">
+                    <i class="fa-regular fa-calendar-days"></i>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:2; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#fce7f3; color:#be185d;">JS</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>Jessica</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:3; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#ffedd5; color:#ea580c;">YU</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>Yulieth</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:4; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#f3e8ff; color:#9333ea;">MA</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>María</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:5; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#e0e7ff; color:#4f46e5;">JV</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>Juan V.</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:6; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#ede9fe; color:#7c3aed;">JS</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>Jessica S.</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+                  <div class="bl-ag-pro-head" style="grid-column:7; grid-row:1;">
+                    <span class="bl-ag-pro-av" style="background:#ffe4e6; color:#e11d48;">NA</span>
+                    <div class="bl-ag-pro-meta">
+                      <strong>Natalia</strong>
+                      <small>Profesional</small>
+                    </div>
+                  </div>
+
+                  <!-- Columna 1: Horas -->
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:2;">10:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:3;">11:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:4;">12:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:5;">13:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:6;">14:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:7;">15:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:8;">16:00</div>
+                  <div class="bl-ag-time-label" style="grid-column:1; grid-row:9;">17:00</div>
+
+                  <!-- Citas de Jessica (Columna 2) -->
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:2; grid-row:2 / span 2;">
+                    <span class="bl-ag-appt-client">Juan Camilo</span>
+                    <span class="bl-ag-appt-svc">Limpieza facial</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-grey" style="grid-column:2; grid-row:4 / span 2;">
+                    <span class="bl-ag-appt-client">—</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:2; grid-row:6 / span 2;">
+                    <span class="bl-ag-appt-client">Miguel</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:2; grid-row:8 / span 1;">
+                    <span class="bl-ag-appt-client">Johan</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+
+                  <!-- Citas de Yulieth (Columna 3) -->
+                  <div class="bl-ag-appt bl-ag-pastel-peach" style="grid-column:3; grid-row:2 / span 1;">
+                    <span class="bl-ag-appt-client">Vianely</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:3; grid-row:5 / span 2;">
+                    <span class="bl-ag-appt-client">Victor Hugo</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:3; grid-row:7 / span 1;">
+                    <span class="bl-ag-appt-client">Breysen</span>
+                    <span class="bl-ag-appt-svc">Uñas Acrílicas 5D</span>
+                  </div>
+
+                  <!-- Citas de María (Columna 4) -->
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:4; grid-row:3 / span 2;">
+                    <span class="bl-ag-appt-client">Valeria</span>
+                    <span class="bl-ag-appt-svc">Tratamiento capilar</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-grey" style="grid-column:4; grid-row:6 / span 1;">
+                    <span class="bl-ag-appt-client">16:30</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-grey" style="grid-column:4; grid-row:8 / span 2;">
+                    <span class="bl-ag-appt-client">17:00</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+
+                  <!-- Citas de Juan V. (Columna 5) -->
+                  <div class="bl-ag-appt bl-ag-pastel-peach" style="grid-column:5; grid-row:5 / span 1;">
+                    <span class="bl-ag-appt-client">Cristhian</span>
+                    <span class="bl-ag-appt-svc">Diseño de cejas</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-green" style="grid-column:5; grid-row:7 / span 2;">
+                    <span class="bl-ag-appt-client">Marcela</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+
+                  <!-- Citas de Jessica S. (Columna 6) -->
+                  <div class="bl-ag-appt bl-ag-pastel-peach" style="grid-column:6; grid-row:6 / span 1;">
+                    <span class="bl-ag-appt-client">Diego</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                  <div class="bl-ag-appt bl-ag-pastel-peach" style="grid-column:6; grid-row:9 / span 1;">
+                    <span class="bl-ag-appt-client">Marlon</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+
+                  <!-- Citas de Natalia (Columna 7) -->
+                  <div class="bl-ag-appt bl-ag-pastel-blue" style="grid-column:7; grid-row:7 / span 1;">
+                    <span class="bl-ag-appt-client">Juan</span>
+                    <span class="bl-ag-appt-svc">Servicio</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (MD - span 2): Nómina y comisiones al minuto -->
+          <!-- Card 2 (MD - span 2): Nómina y comisiones al minuto (Fila 1 Derecha) -->
+          <article class="bl-f-card bl-f-card-md">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-solid fa-percent"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Comisiones <em>al minuto</em>.</h3>
+              <p class="bl-f-card-p">
+                Porcentaje por servicio o comisión fija por rol. Suma bonos y descuenta adelantos automáticamente.
+              </p>
+            </div>
+            <div class="bl-f-com bl-f-card-foot">
+              <div class="bl-f-com-row"><span>Camilo · comisión (50%)</span><b>$ 185.000</b></div>
+              <div class="bl-f-com-row"><span>Diego · comisión (45%)</span><b>$ 240.000</b></div>
+              <div class="bl-f-com-row"><span>Anna · comisión fija</span><b>$ 198.000</b></div>
+              <div class="bl-f-com-row"><span>Juan · comisión (50%)</span><b>$ 162.000</b></div>
+              <div class="bl-f-com-total">
+                <span class="bl-f-com-lbl">Total nómina hoy</span>
+                <b>$ 785.000</b>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 (MD - span 2): Cierre de caja diario (Fila 2 Derecha) -->
+          <article class="bl-f-card bl-f-card-md">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-solid fa-cash-register"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Cierre de caja <em>exacto</em>.</h3>
+              <p class="bl-f-card-p">
+                Separa Efectivo en caja vs Nequi, Daviplata y Transferencias. Calcula tu ganancia libre del local al
+                instante.
+              </p>
+            </div>
+            <div class="bl-f-wallet bl-f-card-foot">
+              <div class="bl-f-wallet-row">
+                <div>
+                  <div class="bl-f-wallet-kicker">EFECTIVO + DIGITAL HOY</div>
+                  <div class="bl-f-wallet-amt">$ 847.000</div>
+                </div>
+                <div class="bl-f-wallet-chip"></div>
+              </div>
+              <div class="bl-f-wallet-meta">
+                <span>Nequi / Efectivo</span>
+                <span style="color:#6ee7b7">✓ Caja cuadrada</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (MD - span 2): Más reseñas 5 estrellas (Fila 3) -->
+          <article class="bl-f-card bl-f-card-md">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Más reseñas <em>5 estrellas</em>.</h3>
+              <p class="bl-f-card-p">
+                Al terminar la cita, Turnix encuesta por WhatsApp al cliente sobre el local y el especialista.
+              </p>
+            </div>
+            <div class="bl-f-rev bl-f-card-foot">
+              <div class="bl-f-rev-stars">★★★★★</div>
+              <div class="bl-f-rev-q">"Excelente atención, agendé en 1 minuto por WhatsApp y me recordaron antes de
+                llegar."</div>
+              <div class="bl-f-rev-meta">— Andrés M. · Cliente verificado</div>
+            </div>
+          </article>
+
+          <!-- Card 5 (MD - span 2): Productos e inventario sin sorpresas (Fila 3) -->
+          <article class="bl-f-card bl-f-card-md">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Inventario <em>sin sorpresas</em>.</h3>
+              <p class="bl-f-card-p">
+                Controla existencias por categoría, registra ventas de mostrador y recibe alertas de stock bajo.
+              </p>
+            </div>
+            <div class="bl-f-inv bl-f-card-foot">
+              <div class="bl-f-inv-row">
+                <span class="bl-f-inv-name">Cera Mate Pro</span>
+                <div class="bl-f-inv-bar">
+                  <div class="bl-f-inv-bar-fill" style="width:82%"></div>
+                </div>
+                <span class="bl-f-inv-qty">18 und</span>
+              </div>
+              <div class="bl-f-inv-row">
+                <span class="bl-f-inv-name">Tónico Barba</span>
+                <div class="bl-f-inv-bar">
+                  <div class="bl-f-inv-bar-fill" style="width:54%"></div>
+                </div>
+                <span class="bl-f-inv-qty">9 und</span>
+              </div>
+              <div class="bl-f-inv-row">
+                <span class="bl-f-inv-name">Shampoo Control</span>
+                <div class="bl-f-inv-bar">
+                  <div class="bl-f-inv-bar-fill" style="width:16%"></div>
+                </div>
+                <span class="bl-f-inv-qty" style="color:#ef4444">⚠ 2 und</span>
+              </div>
+              <div class="bl-f-inv-row">
+                <span class="bl-f-inv-name">Aceite Hidratante</span>
+                <div class="bl-f-inv-bar">
+                  <div class="bl-f-inv-bar-fill" style="width:94%"></div>
+                </div>
+                <span class="bl-f-inv-qty">24 und</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 (MD - span 2): Recordatorios automáticos por WhatsApp (Fila 3) -->
+          <article class="bl-f-card bl-f-card-md">
+            <div class="bl-f-card-spot"></div>
+            <div class="bl-f-card-ico">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <h3 class="bl-f-card-h">Recordatorios <em>automáticos</em>.</h3>
+              <p class="bl-f-card-p">
+                Reduce el ausentismo notificando a tus clientes 2 horas antes de cada cita por WhatsApp.
+              </p>
+            </div>
+            <div class="bl-f-rem bl-f-card-foot">
+              <div class="bl-f-rem-pill">
+                <i class="fa-brands fa-whatsapp" style="color:#25d366;font-size:16px;"></i>
+                <div style="flex:1;">
+                  <strong style="display:block;font-size:12px;color:#1e293b;">Recordatorio de cita</strong>
+                  <span style="font-size:11px;color:#64748b;">Hoy 3:00 PM con Camilo</span>
+                </div>
+                <span
+                  style="font-size:10px;font-weight:700;color:#16a34a;background:#dcfce7;padding:2px 8px;border-radius:999px;">✓
+                  Enviado</span>
+              </div>
+              <div class="bl-f-rem-meta">
+                <span style="font-size:11.5px;color:#64748b;">Tasa de asistencia</span>
+                <b style="font-size:12px;color:#16a34a;">96% este mes</b>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN SHOWCASE: BOT DE WHATSAPP CON IA (ESTILO WEIBOOK WANDA) ===== -->
+    <section class="bl-bot-showcase-section" id="bot-whatsapp">
+      <div class="bl-wb bl-bot-showcase-grid">
+        <!-- Columna izquierda: Título, descripción y 4 características clave -->
+        <div class="bl-bot-showcase-info">
+          <h2 class="bl-bot-showcase-title">
+            Conoce al <span class="bl-bot-serif-italic">Bot de WhatsApp</span>, tu asistente con IA.
+          </h2>
+          <p class="bl-bot-showcase-sub">
+            Responde reservas, agenda citas en tiempo real y avisa al WhatsApp de cada especialista automáticamente.
+            24/7 en tu propio número comercial, sin descargar apps.
+          </p>
+
+          <div class="bl-bot-mini-cards">
+            <div class="bl-bot-mini-card">
+              <div class="bl-bot-mini-ico">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <h4>Reservas por WhatsApp</h4>
+                <p>Tus clientes agendan conversando con lenguaje natural, sin descargar nada.</p>
+              </div>
+            </div>
+
+            <div class="bl-bot-mini-card">
+              <div class="bl-bot-mini-ico">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+              <div>
+                <h4>Aviso al especialista</h4>
+                <p>Envía un WhatsApp privado al barbero o estilista apenas le agendan una cita.</p>
+              </div>
+            </div>
+
+            <div class="bl-bot-mini-card">
+              <div class="bl-bot-mini-ico">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <h4>Solicita reseñas</h4>
+                <p>Pide reseñas por WhatsApp y calificaciones automáticamente al terminar cada cita.</p>
+              </div>
+            </div>
+
+            <div class="bl-bot-mini-card">
+              <div class="bl-bot-mini-ico">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h4>Aprende de tu negocio</h4>
+                <p>Reconoce servicios, precios, duraciones y horarios disponibles de tu agenda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Mockup de Celular con Chat interactivo en vivo -->
+        <div class="bl-bot-showcase-visual">
+          <!-- Chip flotante superior -->
+          <div class="bl-bot-float-chip bl-bot-float-top">
+            <span class="bl-bot-float-dot"></span>
+            <span>En línea · responde al instante</span>
+          </div>
+
+          <!-- Chasis del Smartphone -->
+          <div class="bl-bot-phone-chassis">
+            <div class="bl-bot-phone-notch"></div>
+
+            <!-- WhatsApp Top Header -->
+            <div class="bl-bot-wa-header">
+              <div class="bl-bot-wa-user">
+                <div class="bl-bot-wa-avatar">
+                  T
+                  <span class="bl-bot-online-badge"></span>
+                </div>
+                <div class="bl-bot-wa-meta">
+                  <strong>Turnix Assistant IA</strong>
+                  <small id="wa-bot-status-text">en línea</small>
+                </div>
+              </div>
+              <div class="bl-bot-wa-actions">
+                <i class="fa-solid fa-video"></i>
+                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </div>
+            </div>
+
+            <!-- WhatsApp Chat Body -->
+            <div class="bl-bot-wa-body" id="wa-chat-scroll-body">
+              <div class="bl-bot-wa-encryption">
+                <i class="fa-solid fa-lock"></i> Los mensajes están cifrados de extremo a extremo
+              </div>
+              <div class="bl-bot-wa-day">HOY</div>
+
+              <!-- Contenedor dinámico donde se agregan los mensajes en vivo -->
+              <div class="bl-bot-wa-messages" id="wa-messages-list"></div>
+            </div>
+
+            <!-- WhatsApp Input Bar -->
+            <div class="bl-bot-wa-inputbar">
+              <div class="bl-bot-wa-inputbox">
+                <span>Escribe un mensaje...</span>
+                <i class="fa-regular fa-face-smile"></i>
+              </div>
+              <div class="bl-bot-wa-mic">
+                <i class="fa-solid fa-microphone"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chip flotante inferior (Notificación al especialista) -->
+          <div class="bl-bot-float-chip bl-bot-float-bottom" id="wa-float-specialist-notif">
+            <i class="fa-brands fa-whatsapp" style="font-size:22px;color:#25d366;"></i>
+            <div>
+              <strong>Aviso a Camilo (Especialista)</strong>
+              <small>Nueva cita agendada: Hoy 3:00 PM · Corte y Barba</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. PORTAL EXCLUSIVO PARA TU EQUIPO (CON EL AZUL DEL SOFTWARE + FOTOS DE EQUIPO) ===== -->
+    <section class="bl-section bl-team-section" id="equipo">
+      <div class="bl-wb bl-team-grid">
+        <div class="bl-team-copy">
+          <span class="bl-sec-eyebrow">App exclusiva para trabajadores</span>
+          <h2 class="bl-sec-h">
+            Cada especialista ve <span class="bl-ser">solo lo suyo</span> en tiempo real.
+          </h2>
+          <p class="bl-sec-sub">
+            Tus profesionales consultan su agenda del día, reciben cada reserva en su propio WhatsApp y llevan el
+            control exacto de sus comisiones.
+          </p>
+
+          <div class="bl-team-points">
+            <div class="bl-tpoint">
+              <div class="bl-tpoint-ico"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <strong>Mensaje directo al WhatsApp del especialista</strong>
+                <span>Cada vez que agendan con él, recibe en su celular los datos de su cliente, servicio, fecha y
+                  hora.</span>
+              </div>
+            </div>
+            <div class="bl-tpoint">
+              <div class="bl-tpoint-ico"><i class="fa-regular fa-bell"></i></div>
+              <div>
+                <strong>Campanita exclusiva de reservas y filtro diario</strong>
+                <span>Solo muestra las citas y completadas del día correspondiente para evitar confusiones con días
+                  pasados.</span>
+              </div>
+            </div>
+            <div class="bl-tpoint">
+              <div class="bl-tpoint-ico"><i class="fa-solid fa-wallet"></i></div>
+              <div>
+                <strong>Mis ganancias por servicio y detalle</strong>
+                <span>Resumen agrupado por tipo de servicio, foto de perfil editable y selector de paleta de
+                  colores.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 28px;">
+            <a href="/login?modo=registro" class="bl-btn bl-btn-blue">
+              Activar portal para mi equipo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mockup del Portal del Especialista con el color oficial #6366f1 / #1e1b4b -->
+        <div class="bl-worker-preview-wrap">
+          <div class="bl-worker-phone">
+            <div class="bl-wp-topbar">
+              <i class="fa-solid fa-bars"></i>
+              <span class="bl-wp-brand">TURNIX</span>
+              <div class="bl-wp-bell">
+                <i class="fa-regular fa-bell"></i>
+                <b>3</b>
+              </div>
+            </div>
+
+            <div class="bl-wp-hero-card">
+              <div class="bl-wp-greet">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&q=80"
+                  alt="Anna Gonzales">
+                <div>
+                  <small>¡Buenos días!</small>
+                  <strong>Anna Gonzales</strong>
+                </div>
+              </div>
+              <div class="bl-wp-kpis">
+                <div class="bl-wp-kpi">
+                  <b>4</b>
+                  <span>Citas hoy</span>
+                </div>
+                <div class="bl-wp-kpi">
+                  <b>2</b>
+                  <span>Completadas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bl-wp-income-pill">
+              <span class="bl-wp-ck"><i class="fa-solid fa-check"></i></span>
+              <div>
+                <strong>Tus ingresos al día</strong>
+                <small>$ 420.000 COP · Quincena actual</small>
+              </div>
+            </div>
+
+            <div class="bl-wp-sec-head">
+              <strong>Próximas citas de hoy</strong>
+              <span>Ver todas</span>
+            </div>
+
+            <div class="bl-wp-days">
+              <div class="bl-wp-day active"><span>Hoy</span><b>25</b></div>
+              <div class="bl-wp-day"><span>Jue</span><b>26</b></div>
+              <div class="bl-wp-day"><span>Vie</span><b>27</b></div>
+              <div class="bl-wp-day"><span>Sáb</span><b>28</b></div>
+              <div class="bl-wp-day"><span>Lun</span><b>30</b></div>
+            </div>
+
+            <div class="bl-wp-card">
+              <div class="bl-wp-card-top">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=140&q=80"
+                  alt="Valentina">
+                <div class="bl-wp-card-title">
+                  <strong>Valentina R. Giménez</strong>
+                  <small>Manicura & Diseño</small>
+                </div>
+                <span class="bl-wp-st prog">En atención</span>
+              </div>
+              <div class="bl-wp-card-meta">
+                <div><i class="fa-regular fa-calendar"></i> <span>Hoy</span></div>
+                <div><i class="fa-regular fa-clock"></i> <span>12:15 p. m.</span></div>
+              </div>
+            </div>
+
+            <div class="bl-wp-card">
+              <div class="bl-wp-card-top">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=140&q=80"
+                  alt="Juan Pérez">
+                <div class="bl-wp-card-title">
+                  <strong>Juan Pérez</strong>
+                  <small>Corte & Barba Premium</small>
+                </div>
+                <span class="bl-wp-st">Agendada</span>
+              </div>
+              <div class="bl-wp-card-meta">
+                <div><i class="fa-regular fa-calendar"></i> <span>Hoy</span></div>
+                <div><i class="fa-regular fa-clock"></i> <span>2:30 p. m.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. PREGUNTAS FRECUENTES (TODO LO QUE QUERÍAS SABER, EN UN SOLO LUGAR) ===== -->
+    <section class="bl-section" id="faq">
+      <div class="bl-wb bl-asked-grid">
+        <div>
+          <span class="bl-sec-eyebrow" style="letter-spacing:1.5px;font-weight:700;color:#64748b;">PREGUNTAS
+            FRECUENTES</span>
+          <h2 class="bl-asked-h"
+            style="font-size:clamp(36px,4.5vw,56px);line-height:1.15;letter-spacing:-0.03em;margin:14px 0 16px;">
+            Todo lo que querías<br>
+            saber, en un solo<br>
+            lugar.
+          </h2>
+          <p class="bl-asked-sub"
+            style="max-width:440px;color:#475569;font-size:16px;line-height:1.55;margin-bottom:20px;">
+            ¿Necesitas más ayuda? Póngase en contacto con uno de nuestros asesores de soluciones.
+          </p>
+          <a href="https://wa.me/573015454159?text=Hola%20Turnix,%20necesito%20asesor%C3%ADa%20personalizada%20sobre%20el%20software"
+            target="_blank" rel="noopener" class="bl-faq-whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Escríbenos por WhatsApp
+          </a>
+        </div>
+
+        <div class="bl-asked-cards" id="bl-asked-cards">
+          <div class="bl-asked-card" role="button" tabindex="0">
+            <div class="bl-asked-q">
+              <span>¿Mis clientes necesitan descargar alguna aplicación?</span>
+              <span class="bl-icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen"></i></span>
+            </div>
+            <p>
+              No. Tus clientes reservan directamente desde tu enlace web personalizado o escribiendo al WhatsApp de tu
+              negocio, sin instalar nada ni crear contraseñas.
+            </p>
+          </div>
+
+          <div class="bl-asked-card" role="button" tabindex="0">
+            <div class="bl-asked-q">
+              <span>¿Cómo le llegan las reservas al WhatsApp de cada especialista?</span>
+              <span class="bl-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+            </div>
+            <p>
+              Cada especialista registra su número de WhatsApp. Cuando un cliente agenda una cita con él o ella, Turnix
+              le envía automáticamente un mensaje solo con los datos de sus propias reservas.
+            </p>
+          </div>
+
+          <div class="bl-asked-card" role="button" tabindex="0">
+            <div class="bl-asked-q">
+              <span>¿Qué pasa cuando terminan mis 15 días de prueba gratuita?</span>
+              <span class="bl-icon" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span>
+            </div>
+            <p>
+              Durante 15 días pruebas todo sin tarjeta de crédito. Al finalizar, eliges entre el Plan Básico ($ 40.000
+              COP/mes) o el Plan Premium ($ 59.900 COP/mes) pagando fácil por Nequi para seguir navegando.
+            </p>
+          </div>
+
+          <div class="bl-asked-card" role="button" tabindex="0">
+            <div class="bl-asked-q">
+              <span>¿Cómo entran mis trabajadores a su propio portal?</span>
+              <span class="bl-icon" aria-hidden="true"><i class="fa-solid fa-id-badge"></i></span>
+            </div>
+            <p>
+              En Equipo de trabajo registras su usuario y su número de documento (CC). Ellos ingresan desde la pantalla
+              de inicio de sesión de Turnix y acceden únicamente a su portal personal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. TARJETAS VISUALES DE NEGOCIOS Y HISTORIAS REALES (6 ESPECIALIDADES CON FOTOGRAFÍA) ===== -->
+    <section class="bl-section bl-test-section" id="negocios">
+      <div class="bl-wb">
+        <div class="bl-test-head">
+          <span class="bl-sec-eyebrow">Para cada especialidad</span>
+          <h2 class="bl-test-h">
+            Negocios que ya viven la <span class="bl-ser">diferencia</span>.
+          </h2>
+          <p class="bl-test-sub">
+            Desde barberías clásicas hasta salones de belleza, estudios de uñas, centros de estética y spas en toda
+            Colombia.
+          </p>
+        </div>
+
+        <div class="bl-test-grid bl-test-grid-6">
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"
+              alt="Barberías y Estudios">
+            <span class="bl-test-badge"><i class="fa-solid fa-scissors"></i> Barberías</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Barberías & Estudios</div>
+              <div class="bl-test-desc">Turnos por barbero, corte y barba, recordatorios cada 15 días y nómina
+                automática.</div>
+              <span class="bl-test-action-pill">Software para barberías <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+              alt="Salones de Belleza">
+            <span class="bl-test-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Salones</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Salones de Belleza & Peluquerías</div>
+              <div class="bl-test-desc">Agenda por colores para cepillado, balayage, colorimetría e inventario en tiempo
+                real.</div>
+              <span class="bl-test-action-pill">Software para salones de belleza <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=85"
+              alt="Estudios de Uñas y Cejas">
+            <span class="bl-test-badge"><i class="fa-solid fa-hand-sparkles"></i> Uñas & Cejas</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Estudios de Uñas, Cejas & Pestañas</div>
+              <div class="bl-test-desc">Control de tiempos por manicurista, portafolio de diseños y confirmación por
+                WhatsApp.</div>
+              <span class="bl-test-action-pill">Software para salones de uñas <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=85"
+              alt="Centros de Estética">
+            <span class="bl-test-badge"><i class="fa-solid fa-spa"></i> Estética</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Centros de Estética Facial & Corporal</div>
+              <div class="bl-test-desc">Historial de clientes, sesiones faciales, control de gastos y rentabilidad en
+                tiempo real.</div>
+              <span class="bl-test-action-pill">Software para centros de estética <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85"
+              alt="Spas y Bienestar">
+            <span class="bl-test-badge"><i class="fa-solid fa-leaf"></i> Spas & Relax</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Spas & Centros de Bienestar</div>
+              <div class="bl-test-desc">Gestión de cabinas, confirmaciones automáticas por WhatsApp y encuestas de
+                satisfacción.</div>
+              <span class="bl-test-action-pill">Software para spas <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="bl-test-card" href="/login?modo=registro">
+            <img class="bl-test-thumb"
+              src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1000&q=85"
+              alt="Cuidado Facial y Corporal">
+            <span class="bl-test-badge"><i class="fa-solid fa-gem"></i> Cuidado VIP</span>
+            <div class="bl-test-foot">
+              <div class="bl-test-name">Estudios de Cuidado Personal & Grooming</div>
+              <div class="bl-test-desc">Hasta 20 profesionales conectados con liquidación quincenal y cierre de caja
+                blindado.</div>
+              <span class="bl-test-action-pill">Software para estudios de cuidado <i
+                  class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. PLANES Y PRECIOS OFICIALES DE TURNIX ($ 40.000 BÁSICO / $ 59.900 PREMIUM) ===== -->
+    <section class="bl-section bl-pricing-section" id="planes">
+      <div class="bl-wb">
+        <div class="bl-test-head">
+          <span class="bl-sec-eyebrow">Precios transparentes en Colombia</span>
+          <h2 class="bl-test-h">
+            Elige el plan ideal para <span class="bl-ser">tu negocio</span>.
+          </h2>
+          <p class="bl-test-sub">
+            Empieza con <strong>15 días de prueba gratuita</strong> sin tarjeta. Paga mes a mes en COP sin permanencia.
+          </p>
+        </div>
+
+        <div class="bl-pricing-grid">
+          <!-- PLAN BÁSICO -->
+          <div class="bl-price-card">
+            <div class="bl-price-top">
+              <span class="bl-plan-badge">PLAN BÁSICO</span>
+              <p class="bl-plan-desc">Ideal para independientes o estudios de hasta 2 trabajadores con las funciones
+                esenciales de agenda y caja.</p>
+              <div class="bl-price-val">
+                <strong>$ 40.000</strong>
+                <span>COP / mes</span>
+              </div>
+            </div>
+
+            <ul class="bl-price-list">
+              <li><i class="fa-solid fa-circle-check"></i> <span>Agenda visual y panel de citas</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Recordatorios automáticos de citas</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Enlace de reservas en línea 24/7</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Catálogo de servicios y ofertas</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Base de datos de clientes y cobros</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Cierre de caja diario (Efectivo vs Nequi)</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Control de productos e inventario</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span>Encuestas de satisfacción por WhatsApp</span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Hasta 2 trabajadores conectados</strong></span>
+              </li>
+            </ul>
+
+            <a href="/login?modo=registro&plan=basico" class="bl-btn-plan-outline">
+              Empezar 15 días gratis
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- PLAN PREMIUM -->
+          <div class="bl-price-card bl-price-featured">
+            <div class="bl-popular-pill"><i class="fa-solid fa-sparkles" style="color:#f59e0b;"></i> MÁS ELEGIDO ·
+              ACCESO TOTAL</div>
+            <div class="bl-price-top">
+              <span class="bl-plan-badge bl-badge-white">PLAN PREMIUM</span>
+              <p class="bl-plan-desc">Para negocios que quieren automatizar nómina, comisiones, Bot de WhatsApp con IA y
+                app para trabajadores.</p>
+              <div class="bl-price-val">
+                <strong>$ 59.900</strong>
+                <span>COP / mes</span>
+              </div>
+            </div>
+
+            <div class="bl-plus-heading">Todo lo del Básico, más:</div>
+            <ul class="bl-price-list">
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Nómina y liquidación de comisiones en 1
+                    clic</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Comisiones fijas por rol o
+                    porcentaje</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Bot de WhatsApp con IA para reservas
+                    24/7</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Aviso directo al WhatsApp del
+                    especialista</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>App individual y privada para tus
+                    trabajadores</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Análisis de métricas y rentabilidad
+                    neta</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Hasta 20 trabajadores
+                    conectados</strong></span></li>
+              <li><i class="fa-solid fa-circle-check"></i> <span><strong>Soporte prioritario 7 días a la
+                    semana</strong></span></li>
+            </ul>
+
+            <a href="/login?modo=registro&plan=premium" class="bl-btn-plan-solid">
+              Comenzar prueba gratis (15 días)
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. SECCIÓN EDITORIAL NUMERADA (01 · 02 · 03) ESTILO WEIBOOK COLOMBIA ===== -->
+    <section class="bl-seo-section" aria-labelledby="colombia-turnix-heading">
+      <div class="bl-wb">
+        <header class="bl-seo-intro">
+          <div>
+            <p class="bl-seo-eyebrow"><span></span>Solución para Colombia</p>
+            <h2 id="colombia-turnix-heading" class="bl-seo-title">
+              Software de gestión <em>en Colombia</em>
+            </h2>
+          </div>
+          <div class="bl-seo-narrative">
+            <p>
+              Turnix permite administrar la agenda de cada especialista, reservas online, bot de WhatsApp, caja diaria,
+              productos, comisiones y seguimiento de clientes desde una sola consola. Así atiendes tu negocio sin
+              repartir la información entre chats, libretas y hojas de cálculo.
+            </p>
+            <p>
+              El sistema funciona tanto para un profesional independiente como para negocios con equipo de hasta 20
+              especialistas, sin obligar al cliente a descargar ninguna aplicación para reservar.
+            </p>
+          </div>
+        </header>
+
+        <div class="bl-outcomes-grid">
+          <article class="bl-outcome-card">
+            <span class="bl-outcome-idx">01</span>
+            <div>
+              <h3>Turnos por especialista</h3>
+              <p>Publica horarios reales según los turnos de cada trabajador, evita cruces de citas y envía cada reserva
+                al WhatsApp personal del especialista.</p>
+            </div>
+          </article>
+          <article class="bl-outcome-card">
+            <span class="bl-outcome-idx">02</span>
+            <div>
+              <h3>Caja y comisiones claras</h3>
+              <p>Registra servicios, ventas de productos, pagos por Efectivo o Nequi y liquida las comisiones del equipo
+                sin errores manuales.</p>
+            </div>
+          </article>
+          <article class="bl-outcome-card">
+            <span class="bl-outcome-idx">03</span>
+            <div>
+              <h3>Clientes que regresan</h3>
+              <p>Envía recordatorios automáticos 20 minutos antes de la cita, recordatorios a los 15 días desde la
+                última visita y encuestas por estrellas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN CONTACTO / COMIENZA TU EXPERIENCIA (WIZARD 3 PASOS) ===== -->
+    <section class="bl-contact-wizard-section" id="contacto">
+      <div class="bl-wb">
+        <div class="bl-wiz-card-wrapper">
+
+          <!-- COLUMNA IZQUIERDA: MENSAJES QUE ATRAEN CLIENTES -->
+          <div class="bl-wiz-left" id="bl-wiz-left"
+            style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85');">
+            <div class="bl-wiz-left-overlay"></div>
+            <div class="bl-wiz-left-content">
+
+              <div class="bl-wiz-left-foot">
+                <blockquote class="bl-wiz-quote" id="bl-wiz-quote">
+                  Llena tu agenda en automático mientras tú y tu equipo se concentran en atender.
+                </blockquote>
+
+                <div class="bl-wiz-dots" id="bl-wiz-dots">
+                  <button type="button" class="bl-wiz-dot active" data-slide="0" aria-label="Ver mensaje 1"></button>
+                  <button type="button" class="bl-wiz-dot" data-slide="1" aria-label="Ver mensaje 2"></button>
+                  <button type="button" class="bl-wiz-dot" data-slide="2" aria-label="Ver mensaje 3"></button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: WIZARD DE 3 PASOS -->
+          <div class="bl-wiz-right">
+            <div class="bl-wiz-badge">
+              <span class="bl-dot"></span> Comienza tu experiencia · 100% gratis
+            </div>
+
+            <h2 class="bl-wiz-title">
+              ¡Comienza tu <span class="bl-wiz-serif-italic">experiencia</span>!
+            </h2>
+
+            <p class="bl-wiz-sub">
+              Nuestro equipo de asesores está disponible para acompañarte y mostrarte de forma personalizada todo lo que
+              Turnix puede ofrecerte.
+            </p>
+
+            <!-- Barra de progreso dinámica -->
+            <div class="bl-wiz-progress-container">
+              <div class="bl-wiz-progress-meta">
+                <span class="bl-wiz-step-idx" id="bl-wiz-step-idx">Paso 1 de 3</span>
+                <span class="bl-wiz-step-name" id="bl-wiz-step-name">Cuéntanos sobre ti</span>
+              </div>
+              <div class="bl-wiz-bar-track">
+                <div class="bl-wiz-bar-fill" id="bl-wiz-bar-fill" style="width: 33.33%;"></div>
+              </div>
+            </div>
+
+            <form id="bl-contact-wizard-form" novalidate>
+
+              <!-- ===== PASO 1 DE 3: CUÉNTANOS SOBRE TI ===== -->
+              <div class="bl-wiz-step-panel active" id="bl-wiz-step-1">
+                <div class="bl-wiz-field">
+                  <label for="lead_nombre" class="bl-wiz-label">Nombre *</label>
+                  <input type="text" id="lead_nombre" name="nombre" class="bl-wiz-input" placeholder="¿Cómo te llamas?"
+                    autocomplete="name" required>
+                  <div class="bl-wiz-error" id="err-lead_nombre"></div>
+                </div>
+
+                <div class="bl-wiz-field">
+                  <label for="lead_negocio" class="bl-wiz-label">¿Cómo se llama tu negocio o emprendimiento? *</label>
+                  <input type="text" id="lead_negocio" name="negocio" class="bl-wiz-input"
+                    placeholder="Ej: Mi Barbería o Salón" autocomplete="organization" required>
+                  <div class="bl-wiz-error" id="err-lead_negocio"></div>
+                </div>
+
+                <div class="bl-wiz-btns">
+                  <button type="button" class="bl-wiz-btn-next" id="bl-wiz-btn-step-1">
+                    Continuar →
+                  </button>
+                </div>
+              </div>
+
+              <!-- ===== PASO 2 DE 3: ¿CÓMO TE CONTACTAMOS? ===== -->
+              <div class="bl-wiz-step-panel" id="bl-wiz-step-2">
+                <div class="bl-wiz-field">
+                  <label for="lead_email" class="bl-wiz-label">Correo electrónico *</label>
+                  <input type="email" id="lead_email" name="email" class="bl-wiz-input" placeholder="email@ejemplo.com"
+                    autocomplete="email" required>
+                  <div class="bl-wiz-error" id="err-lead_email"></div>
+                </div>
+
+                <div class="bl-wiz-field">
+                  <label for="lead_telefono" class="bl-wiz-label">Número de teléfono *</label>
+                  <div class="bl-wiz-phone-box">
+                    <div class="bl-wiz-prefix">
+                      <span>🇨🇴</span>
+                      <span>CO +57</span>
+                      <i class="fa-solid fa-chevron-down" style="font-size:10px;color:#94a3b8;margin-left:2px;"></i>
+                    </div>
+                    <input type="tel" id="lead_telefono" name="telefono" class="bl-wiz-input bl-wiz-phone-input"
+                      placeholder="300 000 0000" autocomplete="tel" required>
+                  </div>
+                  <div class="bl-wiz-error" id="err-lead_telefono"></div>
+                </div>
+
+                <div class="bl-wiz-btns">
+                  <button type="button" class="bl-wiz-btn-back" id="bl-wiz-back-2">
+                    ← Atrás
+                  </button>
+                  <button type="button" class="bl-wiz-btn-next" id="bl-wiz-btn-step-2">
+                    Continuar →
+                  </button>
+                </div>
+              </div>
+
+              <!-- ===== PASO 3 DE 3: SOBRE TU NEGOCIO ===== -->
+              <div class="bl-wiz-step-panel" id="bl-wiz-step-3">
+                <div class="bl-wiz-field">
+                  <label class="bl-wiz-label">¿Qué tipo de negocio tienes? *</label>
+                  <div class="bl-wiz-chips" id="chips-tipo-negocio">
+                    <button type="button" class="bl-wiz-chip" data-val="Salones de peluquería">Salones de
+                      peluquería</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Barbería">Barbería</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Centros de estética">Centros de
+                      estética</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Salones de spa">Salones de spa</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Salones de Belleza">Salones de Belleza</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Salones de uñas">Salones de uñas</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Tatuajes y piercings">Tatuajes y
+                      piercings</button>
+                  </div>
+                  <input type="hidden" id="lead_tipo_negocio" name="tipo_negocio">
+                  <div class="bl-wiz-error" id="err-lead_tipo_negocio"></div>
+                </div>
+
+                <div class="bl-wiz-field">
+                  <label class="bl-wiz-label">¿Cuántos profesionales trabajan en tu negocio? *</label>
+                  <div class="bl-wiz-chips" id="chips-profesionales">
+                    <button type="button" class="bl-wiz-chip" data-val="1 profesional">1 profesional</button>
+                    <button type="button" class="bl-wiz-chip" data-val="2 profesionales">2 profesionales</button>
+                    <button type="button" class="bl-wiz-chip" data-val="3 - 5 profesionales">3 - 5
+                      profesionales</button>
+                    <button type="button" class="bl-wiz-chip" data-val="Más de 5 profesionales">Más de 5
+                      profesionales</button>
+                  </div>
+                  <input type="hidden" id="lead_profesionales" name="profesionales">
+                  <div class="bl-wiz-error" id="err-lead_profesionales"></div>
+                </div>
+
+                <!-- Casillas de consentimiento legal Ley 1581 / SIC -->
+                <div class="bl-wiz-legal">
+                  <label class="bl-wiz-check">
+                    <input type="checkbox" id="lead_acepto_terminos" name="acepto_terminos" checked required>
+                    <span>Acepto los <a href="/legal#terminos">Términos y Condiciones</a> de Turnix *</span>
+                  </label>
+                  <label class="bl-wiz-check">
+                    <input type="checkbox" id="lead_acepto_privacidad" name="acepto_privacidad" checked required>
+                    <span>Acepto la <a href="/legal#privacidad">Política de Privacidad y Tratamiento de Datos (Ley 1581
+                        · SIC)</a> *</span>
+                  </label>
+                  <div class="bl-wiz-error" id="err-lead_legal"></div>
+                </div>
+
+                <div class="bl-wiz-btns">
+                  <button type="button" class="bl-wiz-btn-back" id="bl-wiz-back-3">
+                    ← Atrás
+                  </button>
+                  <button type="submit" class="bl-wiz-btn-next" id="bl-wiz-btn-submit">
+                    <span id="bl-wiz-submit-text">Solicitar asesoría gratis →</span>
+                    <span id="bl-wiz-submit-spinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i>
+                      Enviando...</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ===== PANTALLA DE ÉXITO ===== -->
+              <div class="bl-wiz-step-panel" id="bl-wiz-step-success">
+                <div class="bl-wiz-success-card">
+                  <div class="bl-wiz-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                  <h3>¡Solicitud recibida con éxito!</h3>
+                  <p id="bl-wiz-success-desc">
+                    Gracias. Tus datos fueron recibidos y despachados al equipo de asesores de Turnix (a
+                    <strong>sqxsolutionstech@gmail.com</strong>). Nos pondremos en contacto contigo en menos de 24 horas
+                    para personalizar tu experiencia.
+                  </p>
+                  <div style="margin-top:20px;">
+                    <a href="/login?modo=registro" class="bl-btn bl-btn-indigo bl-btn-lg">
+                      O crea tu cuenta de prueba gratis ahora →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </form>
+
+            <div class="bl-wiz-footer-text">
+              <i class="fa-solid fa-lock" style="color:#f59e0b;"></i> Datos protegidos · Sin spam, palabra · Te
+              contactamos en menos de 24 horas
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. BANNER FINAL A PANTALLA COMPLETA CON IMAGEN DESENFOCADA ===== -->
+    <section class="bl-cta-fullscreen">
+      <div class="bl-cta-bg" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80" alt="">
+        <div class="bl-cta-bg-overlay"></div>
+      </div>
+      <div class="bl-wb bl-cta-inner">
+        <h2 class="bl-cta-h">
+          Tu silla no debería esperar a que <span class="bl-ser">contestes</span>.
+        </h2>
+        <p class="bl-cta-sub">
+          Deja que Turnix agende, notifique a tus especialistas, calcule comisiones y cuadre tu caja. Tú concéntrate en
+          tu arte.
+        </p>
+        <div class="bl-cta-actions">
+          <a class="bl-btn bl-btn-white bl-btn-lg" href="/login?modo=registro">
+            Empieza gratis · 15 días
+          </a>
+          <a class="bl-btn bl-btn-outline-white bl-btn-lg" href="/login">
+            Iniciar sesión en mi cuenta
+          </a>
+        </div>
+        <div class="bl-cta-foot">
+          <span class="bl-cta-dot"></span>
+          Prueba gratis sin tarjeta · Activación inmediata
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN BLANCA AMPLIA: CÓMO EMPIEZAS EN 3 PASOS ===== -->
+    <section class="bl-pre-footer-white" aria-label="Cómo empezar con Turnix">
+      <div class="bl-wb">
+        <div class="bl-pf-head">
+          <span class="bl-pf-eyebrow">EMPIEZA SIN FRICCIÓN</span>
+          <h2 class="bl-pf-title">
+            De tu agenda manual a un negocio <span class="bl-ser">en piloto automático</span> en 3 pasos.
+          </h2>
+          <p class="bl-pf-sub">
+            Sin instalaciones, sin equipos costosos y sin contratos de permanencia. Configuras todo desde tu celular o
+            computador en minutos.
+          </p>
+        </div>
+
+        <div class="bl-pf-steps">
+          <article class="bl-pf-card">
+            <div class="bl-pf-card-top">
+              <span class="bl-pf-num">01</span>
+              <div class="bl-pf-card-ico"><i class="fa-solid fa-sliders"></i></div>
+            </div>
+            <h3>Crea tu negocio y tus servicios</h3>
+            <p>
+              Define tus horarios de atención, precios en pesos colombianos, duración de cada servicio y el porcentaje o
+              comisión fija por especialista.
+            </p>
+          </article>
+
+          <article class="bl-pf-card">
+            <div class="bl-pf-card-top">
+              <span class="bl-pf-num">02</span>
+              <div class="bl-pf-card-ico"><i class="fa-brands fa-whatsapp"></i></div>
+            </div>
+            <h3>Conecta tu WhatsApp y a tu equipo</h3>
+            <p>
+              Activa el Bot en tu número para responder 24/7 y dale a cada barbero, estilista o terapeuta su portal
+              privado con avisos directos a su celular.
+            </p>
+          </article>
+
+          <article class="bl-pf-card">
+            <div class="bl-pf-card-top">
+              <span class="bl-pf-num">03</span>
+              <div class="bl-pf-card-ico"><i class="fa-solid fa-chart-line"></i></div>
+            </div>
+            <h3>Recibe reservas y cuadra caja solo</h3>
+            <p>
+              Turnix confirma cada turno, recuerda 20 minutos antes, pide calificación por WhatsApp y al cerrar el día
+              ya tienes tu caja y nómina cuadradas.
+            </p>
+          </article>
+        </div>
+
+        <div class="bl-pf-cta-row">
+          <a href="/login?modo=registro" class="bl-pf-btn-primary">
+            Empezar mis 15 días gratis <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#planes" class="bl-pf-btn-ghost">Comparar planes en COP</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bl-footer">
+    <div class="bl-wb">
+      <div class="bl-footer-grid">
+        <!-- Columna Marca -->
+        <div class="bl-foot-col bl-foot-brand-col">
+          <a href="/inicio" class="bl-brand">
+            <span class="bl-brand-mark is-svg"><img src="/static/img/turnix-logo.svg?v=20261126a" alt=""></span>
+            <span class="bl-brand-stack">
+              <span class="bl-brand-text">Turnix</span>
+              <span class="bl-brand-sub">Studio</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Columna Soluciones -->
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Soluciones</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="#negocios">Software para barberías</a></li>
+            <li><a href="#negocios">Software para salones de belleza</a></li>
+            <li><a href="#negocios">Software para salones de uñas</a></li>
+            <li><a href="#negocios">Software para centros de estética</a></li>
+            <li><a href="#negocios">Software para spas y bienestar</a></li>
+            <li><a href="#negocios">Software para cuidado & grooming</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Plataforma -->
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Plataforma</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="#consola">Agenda y calendario vivo</a></li>
+            <li><a href="#bot-whatsapp">Bot de WhatsApp con IA</a></li>
+            <li><a href="#consola">Nómina y comisiones</a></li>
+            <li><a href="#consola">Cierre de caja diario</a></li>
+            <li><a href="#equipo">Portal del especialista</a></li>
+            <li><a href="#planes">Planes y precios en COP</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Legal -->
+        <div class="bl-foot-col">
+          <h4 class="bl-foot-heading">Legal</h4>
+          <ul class="bl-foot-nav">
+            <li><a href="/legal#terminos">Términos y condiciones</a></li>
+            <li><a href="/legal#privacidad">Política de privacidad</a></li>
+            <li><a href="/legal#cookies">Política de cookies</a></li>
+            <li><a href="/legal#privacidad">Tratamiento de datos (Ley 1581)</a></li>
+            <li><a href="#contacto">Contacto y soporte</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bl-foot-bottom">
+        <div class="bl-foot-copy">
+          © 2026 Turnix · Todos los derechos reservados
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante Volver Arriba (aparece desde la 2.ª sección y se adapta a fondos claros/oscuros) -->
+  <button type="button" class="bl-scroll-top-fab" id="bl-scroll-top-btn" aria-label="Subir al inicio"
+    title="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="/static/js/core/legalConsent.js?v=20261125a"></script>
+  <script>
+    // Carrusel Escultórico 1 a 1 del Hero (sube de abajo · baja de arriba · entra de la derecha · sube de abajo)
+    (function () {
+      const wrap = document.getElementById("bl-sculpt-carousel");
+      if (!wrap) return;
+      const slides = Array.from(wrap.querySelectorAll("[data-sculpt-slide]"));
+      let idx = -1;
+      let timer = null;
+
+      function showSlide(nextIdx) {
+        const next = ((nextIdx % slides.length) + slides.length) % slides.length;
+        if (next === idx) return;
+        const prev = idx;
+        idx = next;
+
+        slides.forEach((s, i) => {
+          s.classList.remove("is-active", "is-leaving", "anim-enter");
+          if (i === prev) s.classList.add("is-leaving");
+        });
+
+        const cur = slides[idx];
+        if (cur) {
+          void cur.offsetWidth;
+          cur.classList.add("is-active", "anim-enter");
+        }
+      }
+
+      function startLoop() {
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(idx + 1), 15000);
+      }
+
+      wrap.addEventListener("click", () => {
+        showSlide(idx + 1);
+        startLoop();
+      });
+
+      showSlide(0);
+      startLoop();
+    })();
+
+    // Botón flotante volver arriba (visible desde la 2.ª sección y adaptable a fondos oscuros/claros)
+    (function () {
+      const btnTop = document.getElementById("bl-scroll-top-btn");
+      const heroEl = document.querySelector(".bl-hero-fullscreen");
+      const darkSections = Array.from(document.querySelectorAll(".bl-cta-fullscreen, .bl-footer"));
+      if (!btnTop) return;
+
+      function updateScrollTopBtn() {
+        const heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom : 600;
+        const visible = heroBottom <= 140;
+        btnTop.classList.toggle("is-visible", visible);
+
+        if (visible) {
+          const btnY = window.innerHeight - 52;
+          const overDark = darkSections.some(sec => {
+            const r = sec.getBoundingClientRect();
+            return r.top <= btnY && r.bottom >= btnY;
+          });
+          btnTop.classList.toggle("on-dark", overDark);
+        }
+      }
+
+      btnTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      window.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+      window.addEventListener("resize", updateScrollTopBtn);
+      updateScrollTopBtn();
+    })();
+
+    // Menú móvil
+    const navToggle = document.getElementById("bl-mobile-toggle");
+    const navLinks = document.getElementById("bl-nav-links");
+    navToggle?.addEventListener("click", () => {
+      const isOpen = navLinks?.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    });
+
+    // Dropdowns del menú superior (click y hover)
+    const dropdowns = document.querySelectorAll("[data-dropdown]");
+    dropdowns.forEach(dd => {
+      const btn = dd.querySelector(".bl-nav-trigger");
+      btn?.addEventListener("click", e => {
+        e.stopPropagation();
+        const wasOpen = dd.classList.contains("open");
+        dropdowns.forEach(other => other.classList.remove("open"));
+        if (!wasOpen) dd.classList.add("open");
+      });
+    });
+    document.addEventListener("click", () => {
+      dropdowns.forEach(dd => dd.classList.remove("open"));
+    });
+
+    navLinks?.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        dropdowns.forEach(dd => dd.classList.remove("open"));
+        navToggle?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Acordeón interactivo estilo "Es bueno. Es verdad."
+    document.querySelectorAll("#bl-asked-cards .bl-asked-card").forEach(card => {
+      const toggle = () => {
+        const wasOpen = card.classList.contains("bl-open");
+        document.querySelectorAll("#bl-asked-cards .bl-asked-card").forEach(c => c.classList.remove("bl-open"));
+        if (!wasOpen) card.classList.add("bl-open");
+      };
+      card.addEventListener("click", toggle);
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    // Efecto spotlight suave al mover el cursor sobre las tarjetas Bento
+    document.querySelectorAll(".bl-f-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    // ===== WIZARD CONTACTO: COMIENZA TU EXPERIENCIA (3 PASOS) =====
+    (function initContactWizard() {
+      const slides = [
+        {
+          img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85",
+          quote: "Llena tu agenda en automático mientras tú y tu equipo se concentran en atender."
+        },
+        {
+          img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
+          quote: "Atiende a tus clientes 24/7 por WhatsApp sin perder una sola reserva nunca más."
+        },
+        {
+          img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=85",
+          quote: "Olvídate de las cuentas manuales: comisiones exactas y caja cuadrada todos los días."
+        }
+      ];
+
+      const leftCard = document.getElementById("bl-wiz-left");
+      const quoteEl = document.getElementById("bl-wiz-quote");
+      const dots = document.querySelectorAll("#bl-wiz-dots .bl-wiz-dot");
+
+      let currentSlideIdx = 0;
+      let autoSlideTimer = null;
+
+      function setSlide(idx, fromUser = false) {
+        currentSlideIdx = (idx + slides.length) % slides.length;
+        const s = slides[currentSlideIdx];
+        if (leftCard) leftCard.style.backgroundImage = `url('${s.img}')`;
+        if (quoteEl) quoteEl.textContent = s.quote;
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentSlideIdx));
+        if (fromUser) {
+          startAutoSlide(); // Reinicia el temporizador tras interacción
+        }
+      }
+
+      function startAutoSlide() {
+        stopAutoSlide();
+        autoSlideTimer = setInterval(() => {
+          setSlide((currentSlideIdx + 1) % stories.length);
+        }, 4500); // Se pasa solo cada 4.5 segundos
+      }
+
+      function stopAutoSlide() {
+        if (autoSlideTimer) {
+          clearInterval(autoSlideTimer);
+          autoSlideTimer = null;
+        }
+      }
+
+      // Auto-avance continuo del carrusel
+      startAutoSlide();
+
+      // Pausar si el usuario pasa el mouse por encima
+      leftCard?.addEventListener("mouseenter", stopAutoSlide);
+      leftCard?.addEventListener("mouseleave", startAutoSlide);
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => setSlide(idx, true));
+      });
+
+      // Control de Pasos del Wizard
+      let currentStep = 1;
+      const stepIdxEl = document.getElementById("bl-wiz-step-idx");
+      const stepNameEl = document.getElementById("bl-wiz-step-name");
+      const barFillEl = document.getElementById("bl-wiz-bar-fill");
+
+      const stepPanels = {
+        1: document.getElementById("bl-wiz-step-1"),
+        2: document.getElementById("bl-wiz-step-2"),
+        3: document.getElementById("bl-wiz-step-3"),
+        success: document.getElementById("bl-wiz-step-success"),
+      };
+
+      const stepMeta = {
+        1: { idx: "Paso 1 de 3", name: "Cuéntanos sobre ti", width: "33.33%", slide: 0 },
+        2: { idx: "Paso 2 de 3", name: "¿Cómo te contactamos?", width: "66.66%", slide: 1 },
+        3: { idx: "Paso 3 de 3", name: "Sobre tu negocio", width: "100%", slide: 2 },
+      };
+
+      function goToStep(step) {
+        currentStep = step;
+        Object.keys(stepPanels).forEach(k => {
+          if (stepPanels[k]) stepPanels[k].classList.remove("active");
+        });
+
+        if (stepPanels[step]) {
+          stepPanels[step].classList.add("active");
+        }
+
+        const meta = stepMeta[step];
+        if (meta) {
+          if (stepIdxEl) stepIdxEl.textContent = meta.idx;
+          if (stepNameEl) stepNameEl.textContent = meta.name;
+          if (barFillEl) barFillEl.style.width = meta.width;
+          setSlide(meta.slide, true);
+        }
+      }
+
+      // Validaciones Paso 1
+      const btnStep1 = document.getElementById("bl-wiz-btn-step-1");
+      const inputNombre = document.getElementById("lead_nombre");
+      const inputNegocio = document.getElementById("lead_negocio");
+      const errNombre = document.getElementById("err-lead_nombre");
+      const errNegocio = document.getElementById("err-lead_negocio");
+
+      btnStep1?.addEventListener("click", () => {
+        let valid = true;
+        if (!inputNombre.value.trim()) {
+          errNombre.textContent = "Por favor escribe tu nombre.";
+          inputNombre.style.borderColor = "#ef4444";
+          valid = false;
+        } else {
+          errNombre.textContent = "";
+          inputNombre.style.borderColor = "#e2e8f0";
+        }
+
+        if (!inputNegocio.value.trim()) {
+          errNegocio.textContent = "Por favor escribe el nombre de tu negocio.";
+          inputNegocio.style.borderColor = "#ef4444";
+          valid = false;
+        } else {
+          errNegocio.textContent = "";
+          inputNegocio.style.borderColor = "#e2e8f0";
+        }
+
+        if (valid) {
+          goToStep(2);
+        }
+      });
+
+      // Validaciones Paso 2
+      const btnBack2 = document.getElementById("bl-wiz-back-2");
+      const btnStep2 = document.getElementById("bl-wiz-btn-step-2");
+      const inputEmail = document.getElementById("lead_email");
+      const inputTelefono = document.getElementById("lead_telefono");
+      const errEmail = document.getElementById("err-lead_email");
+      const errTelefono = document.getElementById("err-lead_telefono");
+
+      btnBack2?.addEventListener("click", () => goToStep(1));
+
+      btnStep2?.addEventListener("click", () => {
+        let valid = true;
+        const emailVal = inputEmail.value.trim();
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailVal || !emailRe.test(emailVal)) {
+          errEmail.textContent = "Ingresa un correo electrónico válido.";
+          inputEmail.style.borderColor = "#ef4444";
+          valid = false;
+        } else {
+          errEmail.textContent = "";
+          inputEmail.style.borderColor = "#e2e8f0";
+        }
+
+        const telDigits = inputTelefono.value.replace(/\D/g, "");
+        if (!telDigits || telDigits.length < 7) {
+          errTelefono.textContent = "Ingresa un número de celular o teléfono válido (ej. 300 000 0000).";
+          inputTelefono.style.borderColor = "#ef4444";
+          valid = false;
+        } else {
+          errTelefono.textContent = "";
+          inputTelefono.style.borderColor = "#e2e8f0";
+        }
+
+        if (valid) {
+          goToStep(3);
+        }
+      });
+
+      // Selección de Chips en Paso 3
+      function initChipGroup(containerId, hiddenInputId, errorId) {
+        const container = document.getElementById(containerId);
+        const hiddenInput = document.getElementById(hiddenInputId);
+        const errEl = document.getElementById(errorId);
+        if (!container || !hiddenInput) return;
+
+        const chips = container.querySelectorAll(".bl-wiz-chip");
+        chips.forEach(chip => {
+          chip.addEventListener("click", () => {
+            chips.forEach(c => c.classList.remove("selected"));
+            chip.classList.add("selected");
+            hiddenInput.value = chip.getAttribute("data-val") || chip.textContent.trim();
+            if (errEl) errEl.textContent = "";
+          });
+        });
+      }
+
+      initChipGroup("chips-tipo-negocio", "lead_tipo_negocio", "err-lead_tipo_negocio");
+      initChipGroup("chips-profesionales", "lead_profesionales", "err-lead_profesionales");
+
+      // Botón atrás en Paso 3
+      const btnBack3 = document.getElementById("bl-wiz-back-3");
+      btnBack3?.addEventListener("click", () => goToStep(2));
+
+      // Envío final del Formulario Paso 3
+      const form = document.getElementById("bl-contact-wizard-form");
+      const btnSubmit = document.getElementById("bl-wiz-btn-submit");
+      const submitText = document.getElementById("bl-wiz-submit-text");
+      const submitSpinner = document.getElementById("bl-wiz-submit-spinner");
+      const inputTipo = document.getElementById("lead_tipo_negocio");
+      const inputProf = document.getElementById("lead_profesionales");
+      const errTipo = document.getElementById("err-lead_tipo_negocio");
+      const errProf = document.getElementById("err-lead_profesionales");
+      const chkTerminos = document.getElementById("lead_acepto_terminos");
+      const chkPrivacidad = document.getElementById("lead_acepto_privacidad");
+      const errLegal = document.getElementById("err-lead_legal");
+
+      form?.addEventListener("submit", async e => {
+        e.preventDefault();
+
+        let valid = true;
+        if (!inputTipo.value) {
+          errTipo.textContent = "Por favor selecciona el tipo de negocio.";
+          valid = false;
+        } else {
+          errTipo.textContent = "";
+        }
+
+        if (!inputProf.value) {
+          errProf.textContent = "Por favor selecciona la cantidad de profesionales.";
+          valid = false;
+        } else {
+          errProf.textContent = "";
+        }
+
+        if (!chkTerminos?.checked || !chkPrivacidad?.checked) {
+          errLegal.textContent = "Es obligatorio aceptar los Términos y la Política de Tratamiento de Datos (Ley 1581) para continuar.";
+          valid = false;
+        } else {
+          errLegal.textContent = "";
+        }
+
+        if (!valid) return;
+
+        // Estado cargando
+        btnSubmit.disabled = true;
+        if (submitText) submitText.style.display = "none";
+        if (submitSpinner) submitSpinner.style.display = "inline-block";
+
+        const payload = {
+          nombre: inputNombre.value.trim(),
+          negocio: inputNegocio.value.trim(),
+          email: inputEmail.value.trim(),
+          telefono: "+57 " + inputTelefono.value.trim(),
+          tipo_negocio: inputTipo.value,
+          profesionales: inputProf.value,
+          acepto_terminos: Boolean(chkTerminos?.checked),
+          acepto_privacidad: Boolean(chkPrivacidad?.checked),
+        };
+
+        try {
+          const resp = await fetch("/api/public/contacto", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const resData = await resp.json().catch(() => ({}));
+
+          if (resp.ok && resData.ok) {
+            // Mostrar pantalla de éxito
+            Object.keys(stepPanels).forEach(k => {
+              if (stepPanels[k]) stepPanels[k].classList.remove("active");
+            });
+            if (stepPanels.success) {
+              stepPanels.success.style.display = "block";
+              stepPanels.success.classList.add("active");
+            }
+            if (stepIdxEl) stepIdxEl.textContent = "¡Completado!";
+            if (stepNameEl) stepNameEl.textContent = "Experiencia solicitada";
+            if (barFillEl) barFillEl.style.width = "100%";
+          } else {
+            alert(resData.error || "No se pudo enviar la solicitud. Por favor intenta de nuevo.");
+            btnSubmit.disabled = false;
+            if (submitText) submitText.style.display = "inline";
+            if (submitSpinner) submitSpinner.style.display = "none";
+          }
+        } catch (err) {
+          console.error("Error al enviar formulario de contacto:", err);
+          alert("Error de conexión al enviar el formulario. Por favor verifica tu conexión a internet.");
+          btnSubmit.disabled = false;
+          if (submitText) submitText.style.display = "inline";
+          if (submitSpinner) submitSpinner.style.display = "none";
+        }
+      });
+    })();
+
+    // ===== SIMULACIÓN INTERACTIVA EN VIVO DE CHAT WHATSAPP =====
+    (function () {
+      const messagesList = document.getElementById("wa-messages-list");
+      const scrollBody = document.getElementById("wa-chat-scroll-body");
+      const statusText = document.getElementById("wa-bot-status-text");
+      const floatNotif = document.getElementById("wa-float-specialist-notif");
+
+      if (!messagesList || !scrollBody) return;
+
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+      function scrollToBottom() {
+        if (scrollBody) {
+          scrollBody.scrollTop = scrollBody.scrollHeight;
+        }
+      }
+
+      function showTypingBubble() {
+        const existing = document.getElementById("wa-typing-active");
+        if (existing) return;
+
+        if (statusText) {
+          statusText.textContent = "escribiendo...";
+          statusText.classList.add("typing");
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = "wa-typing-bubble";
+        bubble.id = "wa-typing-active";
+        bubble.innerHTML = `
+          <span class="wa-typing-dot"></span>
+          <span class="wa-typing-dot"></span>
+          <span class="wa-typing-dot"></span>
+        `;
+        messagesList.appendChild(bubble);
+        scrollToBottom();
+      }
+
+      function hideTypingBubble() {
+        const bubble = document.getElementById("wa-typing-active");
+        if (bubble) bubble.remove();
+        if (statusText) {
+          statusText.textContent = "en línea";
+          statusText.classList.remove("typing");
+        }
+      }
+
+      function addMessage(text, isClient, timeStr = "14:48") {
+        const msg = document.createElement("div");
+        msg.className = `wa-msg ${isClient ? "wa-msg-client" : "wa-msg-bot"}`;
+
+        const ticks = isClient ? `<span class="wa-ticks">✓✓</span>` : "";
+        msg.innerHTML = `
+          ${text}
+          <div class="wa-msg-time">${timeStr} ${ticks}</div>
+        `;
+        messagesList.appendChild(msg);
+        scrollToBottom();
+      }
+
+      async function runConversationLoop() {
+        while (true) {
+          // 1. Reiniciar estado
+          messagesList.innerHTML = "";
+          if (floatNotif) floatNotif.classList.remove("active");
+          if (statusText) {
+            statusText.textContent = "en línea";
+            statusText.classList.remove("typing");
+          }
+
+          await sleep(1000);
+
+          // 2. Cliente envía consulta
+          addMessage("¡Hola! Quisiera agendar corte y barba para hoy a las 3:00 PM 💈", true, "14:48");
+          await sleep(1200);
+
+          // 3. Bot escribe y responde
+          showTypingBubble();
+          await sleep(1800);
+          hideTypingBubble();
+          addMessage("¡Hola Santiago! 👋 Claro que sí. Tenemos disponibilidad hoy con:<br><br>✂️ <b>Camilo</b> — 3:00 PM<br>✂️ <b>Diego</b> — 3:30 PM<br><br>¿Cuál prefieres?", false, "14:48");
+          await sleep(2000);
+
+          // 4. Cliente elige especialista y hora
+          addMessage("Con Camilo a las 3:00 PM porfa 👍", true, "14:49");
+          await sleep(1000);
+
+          // 5. Bot escribe y confirma cita
+          showTypingBubble();
+          await sleep(1600);
+          hideTypingBubble();
+          addMessage("¡Listo, cita confirmada! ✅<br>Quedaste agendado hoy a las <b>3:00 PM con Camilo</b>. Te enviaremos un recordatorio 20 minutos antes.", false, "14:49");
+          await sleep(800);
+
+          // 6. Activa chip flotante de aviso al especialista
+          if (floatNotif) {
+            floatNotif.classList.add("active");
+          }
+
+          // 7. Pausa de lectura para el usuario
+          await sleep(6500);
+
+          // 8. Ocultar notificación antes de reiniciar
+          if (floatNotif) floatNotif.classList.remove("active");
+          await sleep(800);
+        }
+      }
+
+      // Iniciar simulación al cargar
+      runConversationLoop();
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+      <!-- ===== VISTA: SERVICIOS ===== -->
+      <section class="view" id="view-servicios">
+        <!-- SUB-VISTA 1: LISTA / CATÁLOGO DE SERVICIOS -->
+        <div id="svc-view-list">
+          <div class="svc-head-bar">
+            <h2>Servicios</h2>
+            <div class="an-view-toggle" id="svc-view-toggle">
+              <button type="button" class="an-vt-btn active" data-svc-view="lista" title="Vista de lista" aria-label="Vista de lista">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </button>
+              <button type="button" class="an-vt-btn" data-svc-view="grid" title="Vista de tarjetas" aria-label="Vista de tarjetas">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="svc-toolbar">
+            <div class="eq-search-wrap svc-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="svc-buscar" placeholder="Buscar..." autocomplete="off" />
+            </div>
+
+            <select id="svc-filtro-estado" class="eq-select">
+              <option value="todos">Todos los estados</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+
+            <div class="svc-actions-right">
+              <button type="button" class="btn-gold-eq" id="btn-nuevo-serv">
+                <span>+</span> Agregar servicio
+              </button>
+            </div>
+          </div>
+
+          <div class="eq-table-card" id="svc-table-wrap">
+            <table class="eq-table">
+              <thead>
+                <tr>
+                  <th class="sortable" id="svc-sort-nombre">Servicio <span class="sort-arrows">↑↓</span></th>
+                  <th class="sortable" id="svc-sort-cat">Categoría <span class="sort-arrows">↑↓</span></th>
+                  <th class="sortable" id="svc-sort-precio">Precio <span class="sort-arrows">↑↓</span></th>
+                  <th class="center">Estado</th>
+                  <th class="center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-servicios"></tbody>
+            </table>
+          </div>
+
+          <div class="svc-cards-grid hidden" id="svc-grid-wrap"></div>
+        </div>
+
+        <!-- SUB-VISTA 2: CREAR / EDITAR SERVICIO -->
+        <div class="hidden" id="svc-view-form">
+          <div class="svc-head-bar">
+            <div class="svc-title-back">
+              <button type="button" class="fin-back-btn" id="btn-svc-volver" aria-label="Volver a servicios">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <h2 id="svc-form-title">Crear Servicio</h2>
+            </div>
+          </div>
+
+          <form class="svc-form-container" id="form-servicio" novalidate>
+            <input type="hidden" id="sv-edit-idx" value="" />
+
+            <div class="svc-field">
+              <label for="sv-nombre">Nombre</label>
+              <input id="sv-nombre" type="text" class="svc-box-input" maxlength="60" placeholder="Nombre del servicio" autocomplete="off" />
+            </div>
+
+            <div class="svc-field">
+              <label for="sv-desc">Descripción</label>
+              <input id="sv-desc" type="text" class="svc-box-input" maxlength="140" placeholder="Descripción opcional" autocomplete="off" />
+            </div>
+
+            <div class="svc-field svc-trab-field">
+              <label>Trabajadores</label>
+              <button type="button" class="svc-box-trigger" id="sv-trab-btn">
+                <span id="sv-trab-label">Seleccionar trabajadores</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5"/></svg>
+              </button>
+            </div>
+
+            <div class="svc-field">
+              <label for="sv-duracion">Duración (minutos)</label>
+              <div class="svc-box-with-ico">
+                <input id="sv-duracion" type="number" class="svc-box-input" min="5" max="480" step="1" placeholder="Ej. 30" value="30" autocomplete="off" />
+                <span class="svc-ico-right">min</span>
+              </div>
+              <div class="svc-dur-chips" id="sv-dur-chips" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.45rem;">
+                <button type="button" class="mini-act" data-dur="15">15 min</button>
+                <button type="button" class="mini-act" data-dur="30">30 min</button>
+                <button type="button" class="mini-act" data-dur="45">45 min</button>
+                <button type="button" class="mini-act" data-dur="60">60 min</button>
+                <button type="button" class="mini-act" data-dur="90">90 min</button>
+              </div>
+            </div>
+
+            <div class="svc-field">
+              <label for="sv-precio">Precio</label>
+              <div class="svc-box-with-ico">
+                <input id="sv-precio" type="text" class="svc-box-input" inputmode="numeric" maxlength="13" placeholder="Seleccionar precio" autocomplete="off" />
+                <span class="svc-ico-right">$</span>
+              </div>
+            </div>
+
+            <div class="svc-field solo-plan-premium">
+              <label for="sv-comision">Comisión del trabajador (%)</label>
+              <div class="svc-box-with-ico">
+                <input id="sv-comision" type="number" class="svc-box-input" min="0" max="100" step="1" placeholder="Ej. 40" value="40" autocomplete="off" />
+                <span class="svc-ico-right">%</span>
+              </div>
+              <div class="svc-dur-chips" id="sv-com-chips" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.45rem;">
+                <button type="button" class="mini-act" data-com="30">30%</button>
+                <button type="button" class="mini-act" data-com="40">40%</button>
+                <button type="button" class="mini-act" data-com="50">50%</button>
+                <button type="button" class="mini-act" data-com="60">60%</button>
+                <button type="button" class="mini-act" data-com="70">70%</button>
+              </div>
+            </div>
+
+            <label class="svc-activo-row" for="sv-activo">
+              <span>Activo</span>
+              <input type="checkbox" id="sv-activo" class="fin-switch-input" checked />
+              <span class="fin-switch-ui"></span>
+            </label>
+
+            <button type="submit" class="btn-gold-eq svc-save-btn">Guardar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== MODAL: SELECCIONAR TRABAJADORES PARA EL SERVICIO ===== -->
+      <div class="modal-bg hidden" id="modal-svc-trabajadores">
+        <div class="svc-trab-modal" role="dialog" aria-modal="true" aria-labelledby="svc-trab-modal-title">
+          <h3 id="svc-trab-modal-title">Selecciona uno o más trabajadores asignados para este servicio</h3>
+
+          <div class="svc-trab-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="sv-trab-search" placeholder="Buscar..." autocomplete="off" />
+          </div>
+
+          <div class="svc-trab-cards-list" id="sv-trab-pop"></div>
+
+          <button type="button" class="svc-trab-save-btn" id="btn-sv-trab-guardar">Guardar cambios</button>
+        </div>
+      </div>

@@ -1,0 +1,82 @@
+      <!-- ===== VISTA: RESERVAS POR ENLACE ===== -->
+      <section class="view" id="view-enlaces">
+        <div class="enl-top-card">
+          <div class="enl-top-info">
+            <div class="enl-hero-badge">🔗 Enlace público de reservas</div>
+            <h2>Reservas por enlace</h2>
+            <p class="muted">Comparte tu link en Instagram o WhatsApp. Tus clientes agendan sin registrarse.</p>
+          </div>
+          <div class="enl-link-row">
+            <div class="enl-url-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input type="text" id="public-booking-url" readonly />
+            </div>
+            <button type="button" class="btn-gold-sm" id="btn-copiar-enlace">Copiar enlace</button>
+            <button type="button" class="enl-preview-btn" id="btn-abrir-enlace-pub" title="Abrir página de reservas">Abrir página ↗</button>
+            <button type="button" class="btn-gold-eq" id="btn-nueva-reserva-enlace">+ Nueva reserva</button>
+          </div>
+        </div>
+
+        <div class="enl-toolbar">
+          <div class="enl-periodo-tabs" id="enl-periodo-tabs" role="tablist" aria-label="Filtrar reservas por periodo">
+            <button type="button" class="enl-per-btn active" data-enl-per="dia">Día</button>
+            <button type="button" class="enl-per-btn" data-enl-per="semana">Semana</button>
+            <button type="button" class="enl-per-btn" data-enl-per="mes">Mes</button>
+          </div>
+
+          <div class="enl-date-nav">
+            <button type="button" class="enl-nav-btn" id="enl-prev" aria-label="Periodo anterior">‹</button>
+            <button type="button" class="enl-hoy-btn" id="enl-hoy">Hoy</button>
+            <button type="button" class="enl-nav-btn" id="enl-next" aria-label="Periodo siguiente">›</button>
+            <span class="enl-rango-label" id="enl-rango-label">Hoy</span>
+            <div class="dp-field" id="enl-fecha"></div>
+          </div>
+
+          <div class="eq-search-wrap enl-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="enl-buscar" placeholder="Buscar cliente o servicio..." autocomplete="off" />
+          </div>
+
+          <div class="eq-filter-wrap">
+            <select id="enl-filtro-estado" class="eq-select">
+              <option value="todos">Todos los estados</option>
+              <option value="agendada">Agendadas</option>
+              <option value="progreso">En progreso</option>
+              <option value="completada">Completadas</option>
+              <option value="pagada">Pagadas</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="enl-kpi-grid">
+          <div class="enl-kpi-card">
+            <small>Reservas en el periodo</small>
+            <strong id="enl-kpi-total">0</strong>
+          </div>
+          <div class="enl-kpi-card">
+            <small>Completadas / Pagadas</small>
+            <strong id="enl-kpi-comp">0</strong>
+          </div>
+          <div class="enl-kpi-card">
+            <small>Total estimado (COP)</small>
+            <strong id="enl-kpi-valor">$ 0</strong>
+          </div>
+        </div>
+
+        <div class="eq-table-card">
+          <table class="eq-table">
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Trabajador</th>
+                <th>Valor (COP)</th>
+                <th class="center">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-reservas-enlace"></tbody>
+          </table>
+        </div>
+      </section>

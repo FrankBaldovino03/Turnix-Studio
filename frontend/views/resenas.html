@@ -1,0 +1,43 @@
+      <!-- ===== VISTA: RESEÑAS ===== -->
+      <section class="view" id="view-resenas">
+        <div class="svc-head-bar">
+          <h2>Reseñas</h2>
+        </div>
+
+        <div class="fin-reg-tabs res-tabs" id="res-tabs">
+          <button type="button" class="fin-reg-tab active" data-res-tab="servicio">Servicio</button>
+          <button type="button" class="fin-reg-tab" data-res-tab="trabajador">Trabajador</button>
+        </div>
+
+        <div class="res-workers-cards-grid hidden" id="res-workers-cards-grid"></div>
+
+        <div class="res-layout" id="res-service-layout">
+          <!-- Tarjeta izquierda: Promedio y distribución por estrellas -->
+          <div class="res-summary-card">
+            <span class="res-prom-label" id="res-prom-title">Promedio</span>
+
+            <div class="res-avg-row">
+              <strong class="res-avg-num" id="res-avg-num">0.0</strong>
+              <span class="res-avg-den">/ 5</span>
+            </div>
+
+            <div class="res-stars-row" id="res-avg-stars" aria-label="Calificación promedio"></div>
+            <small class="res-count-label" id="res-total-count">0 reseñas</small>
+
+            <div class="res-bars-wrap" id="res-bars-wrap"></div>
+          </div>
+
+          <!-- Área derecha: Lista de reseñas o estado vacío -->
+          <div class="res-content-area">
+            <div class="res-empty-box" id="res-empty">
+              <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <p id="res-empty-msg">Aún no tienes reseñas.</p>
+            </div>
+
+            <div class="res-list hidden" id="res-list"></div>
+          </div>
+        </div>
+      </section>
+

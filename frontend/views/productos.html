@@ -1,0 +1,264 @@
+      <!-- ===== VISTA: PRODUCTOS ===== -->
+      <section class="view" id="view-productos">
+        <!-- SUB-VISTA 1: LISTA DE PRODUCTOS -->
+        <div id="prd-view-list">
+          <div class="svc-head-bar">
+            <h2>Productos</h2>
+          </div>
+
+          <div class="prd-toolbar">
+            <div class="eq-search-wrap prd-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="prd-buscar" placeholder="Buscar..." autocomplete="off" />
+            </div>
+
+            <select id="prd-filtro-cat" class="eq-select">
+              <option value="todas">Todas las categorías</option>
+            </select>
+
+            <select id="prd-filtro-estado" class="eq-select">
+              <option value="todos">Todos los estados</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+
+            <div class="prd-actions-right">
+              <button type="button" class="btn-gold-eq" id="btn-nuevo-prod">
+                <span>+</span> Agregar producto
+              </button>
+            </div>
+          </div>
+
+          <p class="prd-cat-warn hidden" id="prd-cat-warn">Crea primero una categoría de productos para poder registrar productos.</p>
+
+          <div class="prd-empty-box" id="prd-empty">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
+              <path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/>
+              <path d="m7.5 5.25 8 4.5"/>
+            </svg>
+            <p>Aún no hay productos registrados.</p>
+          </div>
+
+          <div class="eq-table-card hidden" id="prd-table-wrap">
+            <table class="eq-table">
+              <thead>
+                <tr>
+                  <th class="sortable" id="prd-sort-nombre">Producto <span class="sort-arrows">↑↓</span></th>
+                  <th class="sortable" id="prd-sort-cat">Categoría <span class="sort-arrows">↑↓</span></th>
+                  <th class="sortable" id="prd-sort-stock">Stock <span class="sort-arrows">↑↓</span></th>
+                  <th class="sortable" id="prd-sort-precio">Precio <span class="sort-arrows">↑↓</span></th>
+                  <th class="center">Estado</th>
+                  <th class="center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-productos"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA 2: AGREGAR / EDITAR PRODUCTO -->
+        <div class="hidden" id="prd-view-form">
+          <div class="svc-head-bar">
+            <div class="svc-title-back">
+              <button type="button" class="fin-back-btn" id="btn-prd-volver" aria-label="Volver a productos">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <h2 id="prd-form-title">Agregar producto</h2>
+            </div>
+          </div>
+
+          <form class="svc-form-container" id="form-producto" novalidate>
+            <input type="hidden" id="pr-edit-idx" value="" />
+
+            <div class="svc-field">
+              <label for="pr-nombre">Nombre</label>
+              <input id="pr-nombre" type="text" class="svc-box-input" maxlength="60" placeholder="Nombre del producto" autocomplete="off" />
+            </div>
+
+            <div class="svc-field">
+              <label for="pr-desc">Descripción</label>
+              <input id="pr-desc" type="text" class="svc-box-input" maxlength="140" placeholder="Descripción opcional" autocomplete="off" />
+            </div>
+
+            <div class="svc-field">
+              <label for="pr-cat">Categoría</label>
+              <div id="pr-cat-select-wrap">
+                <select id="pr-cat" class="eq-select"></select>
+              </div>
+              <div id="pr-cat-nueva-wrap" class="hidden">
+                <input id="pr-cat-nueva" type="text" class="svc-box-input" maxlength="45" placeholder="Nombre de la categoría (ej. Cera)" autocomplete="off" />
+                <input id="pr-cat-nueva-desc" type="text" class="svc-box-input" maxlength="100" placeholder="Descripción corta (ej. Cera para depilar, sirve para...)" autocomplete="off" />
+                <button type="button" class="svc-link-gold hidden" id="btn-pr-cat-usar-lista">← Elegir una categoría existente</button>
+              </div>
+            </div>
+
+            <div class="svc-field">
+              <label for="pr-precio">Precio de venta</label>
+              <div class="svc-box-with-ico">
+                <input id="pr-precio" type="text" class="svc-box-input" inputmode="numeric" maxlength="13" placeholder="Seleccionar precio" autocomplete="off" />
+                <span class="svc-ico-right">$</span>
+              </div>
+            </div>
+
+            <div class="svc-field">
+              <label for="pr-stock">Stock disponible</label>
+              <input id="pr-stock" type="text" class="svc-box-input" inputmode="numeric" maxlength="6" placeholder="Ej. 10" autocomplete="off" />
+            </div>
+
+            <label class="svc-activo-row" for="pr-activo">
+              <span>Activo</span>
+              <input type="checkbox" id="pr-activo" class="fin-switch-input" checked />
+              <span class="fin-switch-ui"></span>
+            </label>
+
+            <button type="submit" class="btn-gold-eq svc-save-btn">Guardar</button>
+          </form>
+        </div>
+
+        <!-- SUB-VISTA 3: VENTA DE PRODUCTOS (100% COP $) -->
+        <div class="hidden" id="prd-view-venta">
+          <div class="svc-head-bar">
+            <h2>Venta</h2>
+          </div>
+
+          <div class="fin-reg-tabs vta-tabs" id="vta-tabs">
+            <button type="button" class="fin-reg-tab active" data-vta-tab="nueva">Nueva venta</button>
+            <button type="button" class="fin-reg-tab" data-vta-tab="historial">Historial</button>
+          </div>
+
+          <!-- Panel: Nueva venta -->
+          <div id="vta-panel-nueva">
+            <div class="vta-grid">
+              <!-- Columna izquierda: Cliente y Productos -->
+              <div class="vta-col">
+                <div class="vta-sec-label">CLIENTE</div>
+                <select id="vta-cliente" class="eq-select">
+                  <option value="">Seleccionar cliente</option>
+                </select>
+
+                <div class="vta-sec-label" style="margin-top:1.25rem">PRODUCTOS</div>
+                <div class="vta-items-list" id="vta-items-list"></div>
+                <button type="button" class="vta-add-prod-btn" id="btn-vta-abrir-modal">+ Agregar producto</button>
+              </div>
+
+              <!-- Columna derecha: Resumen y Pago (en Pesos Colombianos COP $) -->
+              <div class="vta-col">
+                <div class="vta-sec-label">RESUMEN</div>
+                <div class="vta-resumen-card">
+                  <div class="vta-resumen-top">
+                    <span>Productos</span>
+                    <strong id="vta-resumen-total">$ 0</strong>
+                  </div>
+                  <small id="vta-resumen-sub">0 atribución(es) · genera 0 concepto(s) de nómina</small>
+                </div>
+
+                <div class="vta-sec-label" style="margin-top:1.25rem">PAGO</div>
+                <label class="vta-sub-label">Método de pago</label>
+                <div class="vta-metodos-row" id="vta-metodos">
+                  <button type="button" class="vta-metodo-pill active" data-vta-metodo="Efectivo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <span>Efectivo</span>
+                  </button>
+                  <button type="button" class="vta-metodo-pill" data-vta-metodo="Nequi / Daviplata">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                    <span>Nequi / Daviplata</span>
+                  </button>
+                  <button type="button" class="vta-metodo-pill" data-vta-metodo="Transferencia">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+                    <span>Transferencia</span>
+                  </button>
+                  <button type="button" class="vta-metodo-pill" data-vta-metodo="Tarjeta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                    <span>Tarjeta</span>
+                  </button>
+                  <button type="button" class="vta-metodo-pill" data-vta-metodo="Otro">
+                    <span>⋯ Otro</span>
+                  </button>
+                </div>
+
+                <label class="vta-sub-label" for="vta-ref" style="margin-top:1.1rem">Referencia bancaria (opcional)</label>
+                <input type="text" id="vta-ref" class="svc-box-input" maxlength="60" placeholder="Número de comprobante o referencia" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="vta-bottom-bar">
+              <div class="vta-bottom-left">
+                <span class="vta-bottom-label">Total a cobrar</span>
+                <strong class="vta-bottom-amount" id="vta-total-cobrar">$ 0</strong>
+                <small class="vta-bottom-hint" id="vta-hint">Selecciona un cliente.</small>
+              </div>
+              <button type="button" class="vta-reg-btn" id="btn-vta-registrar">Registrar venta</button>
+            </div>
+          </div>
+
+          <!-- Panel: Historial de ventas -->
+          <div class="hidden" id="vta-panel-historial">
+            <div class="prd-empty-box" id="vta-hist-empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <p>Aún no hay ventas registradas.</p>
+            </div>
+            <div class="eq-table-card hidden" id="vta-hist-wrap">
+              <table class="eq-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Productos</th>
+                    <th>Método de pago</th>
+                    <th>Total (COP)</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-ventas-prod"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA 4: CATEGORÍAS DE PRODUCTOS -->
+        <div class="hidden" id="prd-view-categorias">
+          <div class="svc-head-bar">
+            <h2>Categorías de productos</h2>
+          </div>
+
+          <form class="prd-cat-form" id="form-cat-prod" novalidate>
+            <input type="text" id="prd-nueva-cat-inp" class="svc-box-input" maxlength="45" placeholder="Nombre de la categoría (ej. Cera)" autocomplete="off" />
+            <input type="text" id="prd-nueva-cat-desc" class="svc-box-input" maxlength="100" placeholder="Descripción corta (ej. Cera para depilar, sirve para...)" autocomplete="off" />
+            <button type="submit" class="prd-btn-crear-cat" id="btn-crear-cat-prod">+ Crear categoría</button>
+          </form>
+
+          <div class="eq-table-card" id="prd-cats-wrap">
+            <table class="eq-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>Descripción corta</th>
+                  <th class="center">Productos asociados</th>
+                  <th class="center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-cats-prod"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MODAL: AGREGAR PRODUCTO A LA VENTA ===== -->
+      <div class="modal-bg hidden" id="modal-vta-producto">
+        <div class="vta-prod-modal" role="dialog" aria-modal="true" aria-labelledby="vta-modal-title">
+          <div class="vta-modal-head">
+            <h3 id="vta-modal-title">Agregar producto</h3>
+            <button type="button" class="icon-btn-sm" id="btn-vta-cerrar-modal" aria-label="Cerrar">✕</button>
+          </div>
+          <div class="vta-modal-body">
+            <label class="vta-sec-label" for="vta-modal-prod">PRODUCTO</label>
+            <select id="vta-modal-prod" class="eq-select">
+              <option value="">Buscar en el catálogo...</option>
+            </select>
+          </div>
+          <div class="vta-modal-foot">
+            <button type="button" class="vta-btn-cancel" id="btn-vta-cancelar-prod">Cancelar</button>
+            <button type="button" class="vta-btn-confirm" id="btn-vta-confirmar-prod">Agregar producto</button>
+          </div>
+        </div>
+      </div>

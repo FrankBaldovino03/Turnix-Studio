@@ -1,0 +1,461 @@
+/* ===== Catálogo: Servicios y Crear/Editar Servicio ===== */
+.svc-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.35rem;
+}
+
+.svc-head-bar h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.svc-title-back {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.svc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-bottom: 1.35rem;
+}
+
+.svc-search {
+  flex: 0 1 320px;
+  min-width: 200px;
+}
+
+.svc-toolbar .dd {
+  flex: 0 0 auto;
+  width: auto !important;
+}
+
+.svc-toolbar .dd-btn {
+  width: auto !important;
+  min-width: 185px;
+  height: 42px;
+  min-height: 42px;
+  border-radius: 10px;
+}
+
+.svc-actions-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.svc-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  background: rgba(201, 164, 92, 0.06);
+  color: var(--gold-bright);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.svc-btn-outline:hover {
+  background: rgba(201, 164, 92, 0.14);
+  border-color: var(--gold-bright);
+}
+
+.svc-toolbar .btn-gold-eq {
+  height: 42px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Vista de tarjetas (grid) */
+.svc-cards-grid:not(.hidden) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.svc-card-item {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.svc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.svc-card-top strong {
+  font-size: 0.96rem;
+  color: var(--cream);
+}
+
+.svc-card-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.svc-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.svc-card-price {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+/* ===== Formulario Crear / Editar Servicio ===== */
+.svc-form-container {
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.svc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  position: relative;
+}
+
+.svc-field>label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.svc-box-input,
+.svc-box-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.58rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.svc-box-input:focus,
+.svc-box-trigger:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 164, 92, 0.14);
+}
+
+.svc-box-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.svc-box-trigger svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.svc-form-container .dd,
+.svc-form-container .dd-btn {
+  width: 100% !important;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.svc-box-with-ico {
+  position: relative;
+}
+
+.svc-box-with-ico .svc-box-input {
+  padding-right: 2.3rem;
+}
+
+.svc-ico-right {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+/* Modal para seleccionar trabajadores asignados al servicio */
+.svc-trab-modal {
+  width: min(640px, 94vw);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.8rem 1.9rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.svc-trab-modal h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.svc-trab-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 46px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.svc-trab-search-box:focus-within {
+  border-color: var(--cream);
+}
+
+.svc-trab-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.svc-trab-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.svc-trab-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.svc-trab-card:hover {
+  border-color: rgba(201, 164, 92, 0.45);
+}
+
+.svc-trab-card.selected {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.1);
+}
+
+.svc-trab-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(245, 239, 230, 0.08);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.svc-trab-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svc-trab-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.svc-trab-info strong {
+  font-size: 0.96rem;
+  color: var(--cream);
+}
+
+.svc-trab-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.svc-trab-rating .star {
+  color: var(--gold-bright);
+}
+
+.svc-trab-save-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(245, 239, 230, 0.72);
+  color: #0d0e11;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.svc-trab-save-btn.has-sel,
+.svc-trab-save-btn:hover {
+  background: var(--gold);
+}
+
+/* Comisiones fijas */
+.svc-help-text {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.svc-cf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.svc-cf-empty {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0.2rem 0;
+}
+
+.svc-cf-row {
+  display: grid;
+  grid-template-columns: 1fr 165px 36px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.svc-link-gold {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: var(--gold-bright);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+
+.svc-link-gold:hover {
+  text-decoration: underline;
+}
+
+/* Servicio interno y Activo */
+.svc-interno-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+
+.svc-interno-row input {
+  accent-color: var(--gold);
+  width: 17px;
+  height: 17px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.svc-interno-row strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.svc-interno-row span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.svc-activo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.svc-save-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 960px) {
+  .svc-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .svc-actions-right {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,76 @@
+      <!-- ===== VISTA: CLIENTES ===== -->
+      <section class="view" id="view-clientes">
+        <div class="eq-page-head">
+          <h2>Clientes</h2>
+        </div>
+
+        <div class="eq-toolbar">
+          <div class="eq-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="cl-buscar" placeholder="Buscar por nombre, WhatsApp o correo..." autocomplete="off" />
+          </div>
+          <button type="button" class="btn-gold-eq" id="btn-nuevo-cli">+ Nuevo cliente</button>
+        </div>
+
+        <div class="cli-rem-banner hidden" id="cl-recordatorios-bar"></div>
+
+        <div class="eq-table-card">
+          <table class="eq-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>WhatsApp</th>
+                <th>Correo</th>
+                <th class="center">Última visita</th>
+                <th class="center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-clientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+  <div class="modal-bg hidden" id="modal-cliente">
+    <form class="modal cli-modal" id="form-cliente" novalidate>
+      <input type="hidden" id="cl-edit-idx" value="" />
+
+      <div class="cli-head-compact">
+        <h3 id="cl-modal-title">Registrar cliente</h3>
+        <button type="button" class="icon-btn-sm" data-close="modal-cliente" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="cli-body-compact">
+        <div class="cli-row-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="cl-nombre" type="text" placeholder="Nombre y apellido *" required />
+        </div>
+
+        <div class="cli-row-input">
+          <span class="cli-co-prefix">🇨🇴 +57</span>
+          <input id="cl-tel" type="tel" inputmode="numeric" maxlength="10" placeholder="Número de WhatsApp *" required />
+        </div>
+
+        <div class="cli-row-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+          <input id="cl-correo" type="email" placeholder="Correo electrónico (opcional)" />
+        </div>
+
+        <!-- Doble casilla legal obligatoria e independiente (Ley 1581 de 2012 · SIC Colombia) -->
+        <div class="cli-legal-checks" style="margin-top:0.45rem;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);display:flex;flex-direction:column;gap:0.45rem;font-size:0.78rem;line-height:1.4;">
+          <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" id="cl-chk-terminos" required style="margin-top:2px;accent-color:var(--gold);" />
+            <span>El cliente acepta los <a href="/legal#terminos" target="_blank" rel="noopener" style="color:var(--gold-bright);text-decoration:underline;font-weight:600;">Términos y Condiciones</a>. *</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" id="cl-chk-privacidad" required style="margin-top:2px;accent-color:var(--gold);" />
+            <span>El cliente autoriza el tratamiento de sus datos según la <a href="/legal#privacidad" target="_blank" rel="noopener" style="color:var(--gold-bright);text-decoration:underline;font-weight:600;">Política de Privacidad (Ley 1581 de 2012 · SIC)</a>. *</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cli-foot-compact">
+        <button type="button" class="cli-btn-cancel" data-close="modal-cliente">Cancelar</button>
+        <button type="submit" class="cli-btn-save" id="btn-guardar-cli">Guardar</button>
+      </div>
+    </form>
+  </div>

@@ -1,0 +1,236 @@
+      <!-- ===== VISTA: ANÁLISIS DE DATOS ===== -->
+      <section class="view" id="view-analisis">
+        <!-- 1. HISTÓRICO DE CITAS -->
+        <div class="an-subview" id="an-panel-historico">
+          <div class="an-head-row">
+            <h2>Histórico de citas</h2>
+            <div class="an-view-toggle" id="an-hist-view-toggle">
+              <button type="button" class="an-vt-btn active" data-hist-mode="lista" title="Vista lista" aria-label="Vista lista">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </button>
+              <button type="button" class="an-vt-btn" data-hist-mode="grid" title="Vista tarjetas" aria-label="Vista tarjetas">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="an-filters-row">
+            <div class="dp-field" id="an-hist-rango"></div>
+            <select id="an-hist-estado" class="eq-select">
+              <option value="todos">Todos los estados</option>
+              <option value="agendada">Agendada</option>
+              <option value="progreso">En proceso</option>
+              <option value="completada">Completada</option>
+              <option value="pagada">Pagada</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+            <select id="an-hist-orden" class="eq-select">
+              <option value="reciente">Más reciente</option>
+              <option value="antiguo">Más antiguo</option>
+              <option value="prioridad">Por prioridad</option>
+            </select>
+          </div>
+
+          <div id="an-hist-body"></div>
+        </div>
+
+        <!-- 2. RESUMEN DE INGRESOS -->
+        <div class="an-subview hidden" id="an-panel-ingresos">
+          <div class="an-head-row">
+            <h2>Resumen de ingresos</h2>
+          </div>
+
+          <div class="an-underline-tabs" id="an-ing-tabs">
+            <button type="button" class="an-utab active" data-ing-tab="servicio">Por servicio</button>
+            <button type="button" class="an-utab" data-ing-tab="producto">Por producto</button>
+            <button type="button" class="an-utab" data-ing-tab="empleado">Por empleado</button>
+          </div>
+
+          <p class="an-subdesc" id="an-ing-desc"></p>
+
+          <div class="an-filters-row">
+            <div class="dp-field" id="an-ing-rango"></div>
+          </div>
+
+          <div class="an-kpi-3">
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico gold">$</span><small>Total Ingresos</small></div>
+              <strong id="an-ing-total">$ 0</strong>
+            </div>
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico gold">▣</span><small id="an-ing-cant-lbl">Cantidad de Servicios</small></div>
+              <strong id="an-ing-cant">0</strong>
+            </div>
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico gold">↗</span><small>Ingreso promedio</small></div>
+              <strong id="an-ing-prom">—</strong>
+            </div>
+          </div>
+
+          <div class="an-split-2">
+            <div class="an-panel-box">
+              <div class="an-panel-head">
+                <div>
+                  <h3>Distribución de ingresos</h3>
+                  <small id="an-ing-chart-sub">Ingreso por servicio en el rango seleccionado</small>
+                </div>
+                <div class="an-chart-pills" id="an-ing-chart-type">
+                  <button type="button" class="an-cpill active" data-chart="linea">Línea</button>
+                  <button type="button" class="an-cpill" data-chart="barras">Barras</button>
+                  <button type="button" class="an-cpill" data-chart="dona">Dona</button>
+                </div>
+              </div>
+              <div class="an-chart-area" id="an-ing-chart"></div>
+            </div>
+
+            <div class="an-panel-box">
+              <div class="an-panel-head">
+                <div>
+                  <h3 id="an-ing-det-title">Detalle por servicio</h3>
+                  <small>Ordenado de mayor a menor ingreso</small>
+                </div>
+              </div>
+              <div id="an-ing-detalle" class="an-detalle-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MOVIMIENTO DE CLIENTES -->
+        <div class="an-subview hidden" id="an-panel-clientes-mov">
+          <div class="an-head-row">
+            <h2>Movimiento de clientes</h2>
+          </div>
+          <p class="an-subdesc">Cuántos clientes siguen activos, cuántos llegaron y cuántos dejaron de venir.</p>
+
+          <div class="an-filters-row">
+            <div class="an-per-pills" id="an-cm-freq">
+              <button type="button" class="an-fbtn active" data-cm-freq="semanal">Semanal</button>
+              <button type="button" class="an-fbtn" data-cm-freq="quincenal">Quincenal</button>
+              <button type="button" class="an-fbtn" data-cm-freq="mensual">Mensual</button>
+            </div>
+            <div class="dp-field" id="an-cm-rango"></div>
+            <button type="button" class="btn-gold-sm" id="an-cm-generar">Generar</button>
+            <button type="button" class="an-link-btn" id="an-cm-limpiar">Limpiar filtro</button>
+          </div>
+
+          <div class="an-kpi-3">
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico gold">☺</span><small>Clientes activos</small></div>
+              <strong id="an-cm-activos">0</strong>
+            </div>
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico green">+</span><small>Clientes nuevos</small></div>
+              <strong id="an-cm-nuevos">0</strong>
+            </div>
+            <div class="an-kpi-card">
+              <div class="an-kpi-top"><span class="an-kpi-ico red">✕</span><small>Clientes perdidos</small></div>
+              <strong id="an-cm-perdidos">0</strong>
+            </div>
+          </div>
+
+          <div class="an-split-2">
+            <div class="an-panel-box">
+              <div class="an-panel-head">
+                <div>
+                  <h3>Evolución de clientes</h3>
+                  <small>Activos, nuevos y perdidos en el rango seleccionado</small>
+                </div>
+                <div class="an-chart-pills" id="an-cm-chart-type">
+                  <button type="button" class="an-cpill active" data-cm-chart="linea">Línea</button>
+                  <button type="button" class="an-cpill" data-cm-chart="barras">Barras</button>
+                </div>
+              </div>
+              <div class="an-chart-area" id="an-cm-chart"></div>
+            </div>
+
+            <div class="an-panel-box">
+              <div class="an-panel-head">
+                <div>
+                  <h3>Detalle por período</h3>
+                  <small>Perdidos = 2+ meses sin agendar una cita</small>
+                </div>
+              </div>
+              <table class="an-mini-table">
+                <thead><tr><th>Período</th><th class="center">Activos</th><th class="center grn">Nuevos</th><th class="center red">Perdidos</th></tr></thead>
+                <tbody id="an-cm-tabla"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SERVICIOS POR COBRAR -->
+        <div class="an-subview hidden" id="an-panel-por-cobrar">
+          <div class="an-head-row">
+            <h2>Servicios por cobrar</h2>
+          </div>
+
+          <div class="an-underline-tabs" id="an-cob-tabs">
+            <button type="button" class="an-utab active" data-cob-tab="pendientes">Pendientes</button>
+            <button type="button" class="an-utab" data-cob-tab="historial">Historial</button>
+          </div>
+
+          <div id="an-cob-body"></div>
+        </div>
+
+        <!-- 5. RENTABILIDAD -->
+        <div class="an-subview hidden" id="an-panel-rentabilidad">
+          <div class="an-head-row">
+            <h2>Rentabilidad</h2>
+          </div>
+          <p class="an-subdesc">Cuánto ganó el negocio en el mes: lo que entró por cobros y por caja, menos lo que salió.</p>
+
+          <div class="an-filters-row">
+            <div class="dp-field" id="an-rent-rango"></div>
+          </div>
+
+          <div class="an-rent-hero">
+            <small>Ganancia del mes</small>
+            <strong class="an-rent-val" id="an-rent-ganancia">$ 0</strong>
+            <div class="an-rent-line"><span>Ingresos</span><span id="an-rent-ing-line">$ 0</span></div>
+            <div class="an-rent-line"><span>Gastos</span><span id="an-rent-gas-line">$ 0</span></div>
+          </div>
+
+          <div class="an-rent-2">
+            <div class="an-panel-box">
+              <div class="an-kpi-top"><span class="an-kpi-ico green">↙</span><h3>Ingresos</h3></div>
+              <div class="an-rent-line"><span>Servicios y productos</span><span id="an-rent-ing-serv">$ 0</span></div>
+              <div class="an-rent-tot"><span>Total</span><strong class="grn" id="an-rent-ing-tot">$ 0</strong></div>
+            </div>
+            <div class="an-panel-box">
+              <div class="an-kpi-top"><span class="an-kpi-ico red">↗</span><h3>Gastos</h3></div>
+              <div class="an-rent-line"><span id="an-rent-gas-desc">Sin gastos registrados en el mes.</span><span id="an-rent-gas-val">$ 0</span></div>
+              <div class="an-rent-tot"><span>Total</span><strong class="red" id="an-rent-gas-tot">$ 0</strong></div>
+            </div>
+          </div>
+
+          <div class="an-panel-box">
+            <div class="an-panel-head">
+              <div>
+                <h3>Distribución del mes</h3>
+                <small id="an-rent-chart-sub">De dónde vino la plata que entró en el mes</small>
+              </div>
+              <div class="an-rent-chart-ctrls">
+                <div class="an-chart-pills" id="an-rent-serie">
+                  <button type="button" class="an-cpill active" data-rent-serie="ingresos">Ingresos</button>
+                  <button type="button" class="an-cpill" data-rent-serie="gastos">Gastos</button>
+                  <button type="button" class="an-cpill" data-rent-serie="ganancia">Ganancia</button>
+                </div>
+                <div class="an-chart-pills" id="an-rent-chart-type">
+                  <button type="button" class="an-cpill" data-rent-chart="linea">Línea</button>
+                  <button type="button" class="an-cpill" data-rent-chart="barras">Barras</button>
+                  <button type="button" class="an-cpill active" data-rent-chart="dona">Dona</button>
+                </div>
+              </div>
+            </div>
+            <div class="an-chart-area" id="an-rent-chart"></div>
+          </div>
+
+          <div class="an-rent-footer">
+            <p class="muted">Los ingresos por servicios se toman automáticamente de tus cobros. El resto de los movimientos debes registrarlos manualmente. Resumen de gestión, no contabilidad fiscal. Todos los importes están en Pesos Colombianos (COP).</p>
+            <div class="an-rent-actions">
+              <button type="button" class="eq-btn-sec" id="btn-an-ver-movs">Ver movimientos</button>
+              <button type="button" class="btn-gold-eq" id="btn-an-nuevo-mov">Nuevo movimiento</button>
+            </div>
+          </div>
+        </div>
+      </section>

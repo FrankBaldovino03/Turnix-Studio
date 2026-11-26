@@ -1,0 +1,690 @@
+      <!-- ===== VISTA: CONFIGURACIÓN DEL NEGOCIO ===== -->
+      <section class="view" id="view-configuracion">
+        <div class="svc-head-bar">
+          <h2>Configuración</h2>
+          <span class="muted hidden" id="cfg-resumen"></span>
+        </div>
+
+        <div class="cfg-layout">
+          <!-- Menú lateral izquierdo de Configuración -->
+          <aside class="cfg-side">
+            <div class="cfg-profile-mini">
+              <div class="cfg-mini-avatar" id="cfg-side-avatar">D</div>
+              <div class="cfg-mini-info">
+                <strong id="cfg-side-name">Mi Estudio</strong>
+                <span id="cfg-side-email">correo@turnix.co</span>
+              </div>
+            </div>
+
+            <nav class="cfg-nav" id="cfg-nav">
+              <button type="button" class="cfg-nav-btn active" data-cfg-tab="perfil">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Editar perfil</span>
+              </button>
+              <button type="button" class="cfg-nav-btn" data-cfg-tab="horario">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>Horario</span>
+              </button>
+              <button type="button" class="cfg-nav-btn" data-cfg-tab="portafolio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span>Portafolio</span>
+              </button>
+              <button type="button" class="cfg-nav-btn" data-cfg-tab="enlace">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>Enlace de reservas</span>
+              </button>
+              <button type="button" class="cfg-nav-btn" data-cfg-tab="password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Cambiar contraseña</span>
+              </button>
+              <button type="button" class="cfg-nav-btn" data-cfg-tab="tema">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9Z"/></svg>
+                <span>Configurar tema</span>
+              </button>
+              <button type="button" class="cfg-nav-btn cfg-logout" id="cfg-btn-logout">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span>Cerrar sesión</span>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Área derecha de contenido de Configuración -->
+          <div class="cfg-main">
+            <!-- PANEL 1: EDITAR PERFIL -->
+            <form class="cfg-panel" id="cfg-panel-perfil" novalidate>
+              <div class="cfg-avatar-upload">
+                <div class="cfg-avatar-circle" id="cfg-avatar-preview">
+                  <svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                </div>
+                <button type="button" class="cfg-cam-btn" id="cfg-foto-btn" title="Cambiar foto del negocio" aria-label="Cambiar foto">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <input type="file" id="cfg-foto-file" accept="image/*" hidden />
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-nombre">Nombre del negocio</label>
+                <input type="text" id="cfg-nombre" class="svc-box-input" maxlength="60" placeholder="Nombre del negocio" autocomplete="off" readonly disabled style="opacity:0.72;cursor:not-allowed;" />
+                <small style="display:block;margin-top:4px;font-size:0.78rem;color:var(--text-muted);">El nombre del negocio no se puede modificar una vez creada la cuenta.</small>
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-email">Correo electrónico</label>
+                <input type="email" id="cfg-email" class="svc-box-input" maxlength="80" placeholder="correo@ejemplo.com" autocomplete="off" />
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-ciudad">Ciudad</label>
+                <div class="svc-box-with-ico">
+                  <input type="text" id="cfg-ciudad" class="svc-box-input" maxlength="60" placeholder="Ej. Sincelejo, Sucre, Colombia" autocomplete="off" />
+                  <span class="svc-ico-right">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-direccion">Dirección del local</label>
+                <input type="text" id="cfg-direccion" class="svc-box-input" maxlength="100" placeholder="Ej. Calle 20 # 15-40, Barrio Centro" autocomplete="street-address" />
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-tel">Teléfono / WhatsApp del local (+57)</label>
+                <input type="text" id="cfg-tel" class="svc-box-input" inputmode="numeric" maxlength="10" placeholder="3001234567" autocomplete="off" />
+                <div class="cfg-tel-bot-hint">
+                  <small id="cfg-wa-status-txt">WhatsApp del local exclusivo para reservas, confirmaciones, recordatorios y calificaciones.</small>
+                  <div class="cfg-wa-btns-row">
+                    <button type="button" class="cfg-tel-bot-link" id="btn-cfg-wa-connect">Conectar Bot de reservas</button>
+                    <button type="button" class="cfg-sys-bot-link" id="btn-cfg-sys-bot">Hablar con Bot del sistema</button>
+                  </div>
+                </div>
+
+                <div class="cfg-wa-qr-card hidden" id="cfg-wa-qr-card">
+                  <div class="cfg-wa-qr-head">
+                    <div>
+                      <strong id="cfg-wa-qr-title">Vincular Bot al WhatsApp de tu local</strong>
+                      <p id="cfg-wa-qr-sub">Abre WhatsApp en el celular del negocio → Dispositivos vinculados → Vincular un dispositivo y escanea este QR.</p>
+                    </div>
+                    <span class="cfg-wa-badge" id="cfg-wa-badge">Conectando...</span>
+                  </div>
+                  <div class="cfg-wa-qr-box" id="cfg-wa-qr-box">
+                    <img id="cfg-wa-qr-img" alt="Código QR WhatsApp del local" class="hidden" />
+                    <div id="cfg-wa-qr-msg" class="cfg-wa-qr-msg">Generando código QR para tu número...</div>
+                  </div>
+                  <div class="cfg-wa-qr-actions">
+                    <button type="button" class="mini-act" id="btn-cfg-wa-refresh">Generar nuevo QR</button>
+                    <button type="button" class="mini-act danger hidden" id="btn-cfg-wa-disconnect">Desvincular</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-ig">Instagram</label>
+                <div class="cfg-social-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                  <input type="text" id="cfg-ig" maxlength="80" placeholder="@usuario o enlace de Instagram" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-tiktok">Tik Tok</label>
+                <div class="cfg-social-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                  <input type="text" id="cfg-tiktok" maxlength="80" placeholder="@usuario o enlace de TikTok" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="svc-field">
+                <label for="cfg-fb">Facebook</label>
+                <div class="cfg-social-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 8h-2a2 2 0 0 0-2 2v2h3l-.5 3H11v6"/></svg>
+                  <input type="text" id="cfg-fb" maxlength="80" placeholder="Página o enlace de Facebook" autocomplete="off" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gold-eq svc-save-btn">Guardar cambios</button>
+            </form>
+
+            <!-- PANEL 2: HORARIO DEL NEGOCIO -->
+            <div class="cfg-panel hidden" id="cfg-panel-horario">
+              <div class="eq-horario-sec">
+                <h3 class="eq-sec-title">Selecciona los días de atención</h3>
+                <div class="eq-days-grid" id="cfg-dias-grid">
+                  <div class="eq-days-col">
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Lunes" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Lunes</span>
+                    </label>
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Martes" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Martes</span>
+                    </label>
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Miércoles" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Miércoles</span>
+                    </label>
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Jueves" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Jueves</span>
+                    </label>
+                  </div>
+                  <div class="eq-days-col">
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Viernes" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Viernes</span>
+                    </label>
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Sábado" checked />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Sábado</span>
+                    </label>
+                    <label class="eq-day-check">
+                      <input type="checkbox" class="eq-day-input" value="Domingo" />
+                      <span class="eq-day-box" aria-hidden="true">✓</span>
+                      <span>Domingo</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eq-horario-sec">
+                <h3 class="eq-sec-title">Selecciona el horario</h3>
+
+                <div class="eq-shift-block">
+                  <label class="eq-shift-check">
+                    <input type="checkbox" id="cfg-turno-manana" checked />
+                    <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                    <span>Turno mañana</span>
+                  </label>
+                  <div class="eq-shift-times" id="cfg-manana-times">
+                    <div class="eq-time-group">
+                      <span>Inicio</span>
+                      <div class="eq-time-stepper">
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="h:1" aria-label="Subir hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-ini-h">9</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="h:-1" aria-label="Bajar hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="m:15" aria-label="Subir minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-ini-m">00</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="m:-15" aria-label="Bajar minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="p:1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-ini-p">AM</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaIni" data-step="p:-1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="eq-time-group">
+                      <span>Fin</span>
+                      <div class="eq-time-stepper">
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="h:1" aria-label="Subir hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-fin-h">12</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="h:-1" aria-label="Bajar hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="m:15" aria-label="Subir minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-fin-m">00</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="m:-15" aria-label="Bajar minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="p:1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tm-fin-p">PM</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="mananaFin" data-step="p:-1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eq-shift-block">
+                  <label class="eq-shift-check">
+                    <input type="checkbox" id="cfg-turno-tarde" checked />
+                    <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                    <span>Turno tarde</span>
+                  </label>
+                  <div class="eq-shift-times" id="cfg-tarde-times">
+                    <div class="eq-time-group">
+                      <span>Inicio</span>
+                      <div class="eq-time-stepper">
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="h:1" aria-label="Subir hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-ini-h">12</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="h:-1" aria-label="Bajar hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="m:15" aria-label="Subir minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-ini-m">00</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="m:-15" aria-label="Bajar minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="p:1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-ini-p">PM</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeIni" data-step="p:-1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="eq-time-group">
+                      <span>Fin</span>
+                      <div class="eq-time-stepper">
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="h:1" aria-label="Subir hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-fin-h">6</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="h:-1" aria-label="Bajar hora">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="m:15" aria-label="Subir minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-fin-m">00</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="m:-15" aria-label="Bajar minutos">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                        <div class="eq-step-col">
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="p:1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                          </button>
+                          <div class="eq-step-val" id="cfg-tt-fin-p">PM</div>
+                          <button type="button" class="eq-step-arr" data-cfg-picker="tardeFin" data-step="p:-1" aria-label="Cambiar AM/PM">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cfg-hor-extra-actions">
+                <button type="button" class="cfg-hor-outline-btn" id="btn-cfg-add-excepcion">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+                  <span>Añadir excepción</span>
+                </button>
+                <button type="button" class="cfg-hor-outline-btn" id="btn-cfg-add-nolab">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                  <span>Añadir no laborable</span>
+                </button>
+              </div>
+
+              <div class="cfg-hor-especiales-list" id="cfg-hor-especiales-list"></div>
+
+              <button type="button" class="btn-gold-eq svc-save-btn" id="btn-cfg-guardar-horario">Guardar horario</button>
+            </div>
+
+            <!-- PANEL 3: PORTAFOLIO -->
+            <div class="cfg-panel hidden" id="cfg-panel-portafolio">
+              <h3 class="cfg-port-title">Portafolio</h3>
+              <p class="cfg-port-sub" id="cfg-port-sub">Muestra fotos de tu trabajo y tu local. Estas imágenes serán visibles para tus clientes. (0/8)</p>
+              <input type="file" id="cfg-port-file" accept="image/*" hidden />
+              <div class="cfg-port-grid" id="cfg-port-grid"></div>
+            </div>
+
+            <!-- PANEL 4: ENLACE DE RESERVAS -->
+            <div class="cfg-panel hidden" id="cfg-panel-enlace">
+              <div class="cfg-enl-card">
+                <div class="cfg-enl-head">
+                  <span class="cfg-enl-ico">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </span>
+                  <div>
+                    <strong>Enlace de reservas</strong>
+                    <p>Compártelo en tu Instagram, WhatsApp o donde quieras. Tus clientes pueden reservar sin descargar la app: solo piden su nombre, correo y WhatsApp.</p>
+                  </div>
+                </div>
+
+                <input type="text" id="cfg-enlace-url" class="svc-box-input cfg-enl-url-inp" readonly />
+
+                <label class="cfg-opt-row cfg-enl-chk-row" for="cfg-enl-mostrar-precio">
+                  <input type="checkbox" id="cfg-enl-mostrar-precio" checked />
+                  <div>
+                    <strong>Mostrar precio</strong>
+                    <span>Tus clientes verán el precio de cada servicio.</span>
+                  </div>
+                </label>
+
+                <div class="cfg-enl-actions">
+                  <button type="button" class="cfg-enl-btn-gold" id="btn-cfg-copiar-enlace">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span>Copiar</span>
+                  </button>
+                  <button type="button" class="cfg-enl-btn-outline" id="btn-cfg-compartir-enlace">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <span>Compartir</span>
+                  </button>
+                  <button type="button" class="cfg-enl-btn-wa" id="btn-cfg-wa-enlace">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.83-4.21-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.44.27-.29.59-.37.79-.37.2 0 .4.01.57.01.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+                    <span>WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cfg-enl-card">
+                <h4 class="cfg-enl-subtitle">Cómo se confirman las reservas</h4>
+                <p class="cfg-enl-subdesc">Aplica a todas las citas que lleguen por tu enlace y por los enlaces de tus profesionales.</p>
+
+                <div class="cfg-radio-list" id="cfg-enl-confirm-mode">
+                  <button type="button" class="cfg-radio-card active" data-conf-mode="libre">
+                    <span class="cfg-radio-ico">⚡</span>
+                    <div class="cfg-radio-info">
+                      <strong>Libre</strong>
+                      <span>La cita queda confirmada apenas el cliente reserva.</span>
+                    </div>
+                    <span class="cfg-radio-dot"></span>
+                  </button>
+                </div>
+
+                <button type="button" class="btn-gold-eq svc-save-btn" id="btn-cfg-guardar-enlace" style="margin-top:1.15rem">Guardar</button>
+              </div>
+            </div>
+
+            <!-- PANEL 5: CAMBIAR CONTRASEÑA -->
+            <form class="cfg-panel hidden" id="cfg-panel-password" novalidate>
+              <h3 class="cfg-sec-title">Cambiar contraseña</h3>
+              <div class="svc-field">
+                <label for="cfg-pass-actual">Contraseña actual</label>
+                <input type="password" id="cfg-pass-actual" class="svc-box-input" placeholder="••••••••" />
+              </div>
+              <div class="svc-field">
+                <label for="cfg-pass-nueva">Nueva contraseña</label>
+                <input type="password" id="cfg-pass-nueva" class="svc-box-input" placeholder="Mínimo 6 caracteres" />
+              </div>
+              <div class="svc-field">
+                <label for="cfg-pass-confirm">Confirmar nueva contraseña</label>
+                <input type="password" id="cfg-pass-confirm" class="svc-box-input" placeholder="Repite la nueva contraseña" />
+              </div>
+              <button type="submit" class="btn-gold-eq svc-save-btn">Actualizar contraseña</button>
+            </form>
+
+            <!-- PANEL 6: CONFIGURAR TEMA -->
+            <div class="cfg-panel hidden" id="cfg-panel-tema">
+              <div>
+                <h3 class="cfg-tema-heading">Apariencia</h3>
+                <p class="cfg-tema-sub" id="cfg-apariencia-sub">Modo oscuro (automático)</p>
+                <div class="cfg-apar-grid" id="cfg-apariencia-btns">
+                  <button type="button" class="cfg-apar-btn active" data-apariencia="auto">Automático</button>
+                  <button type="button" class="cfg-apar-btn" data-apariencia="claro">Claro</button>
+                  <button type="button" class="cfg-apar-btn" data-apariencia="oscuro">Oscuro</button>
+                </div>
+              </div>
+
+              <div style="margin-top:0.85rem">
+                <h3 class="cfg-tema-heading" style="margin-bottom:0.85rem">Color del tema</h3>
+                <div class="cfg-color-list" id="cfg-colores-list">
+                  <button type="button" class="cfg-color-card active" data-color-tema="purple">
+                    <span class="cfg-swatch-pair"><i style="background:#5b61b9"></i><i style="background:#9fa4f6"></i></span>
+                    <strong>Purple</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+
+                  <button type="button" class="cfg-color-card" data-color-tema="clyps">
+                    <span class="cfg-swatch-pair"><i style="background:#141c2b"></i><i style="background:#d4ac54"></i></span>
+                    <strong>Turnix</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+
+                  <button type="button" class="cfg-color-card" data-color-tema="beige">
+                    <span class="cfg-swatch-pair"><i style="background:#a8734b"></i><i style="background:#cfa379"></i></span>
+                    <strong>Beige</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+
+                  <button type="button" class="cfg-color-card" data-color-tema="pink">
+                    <span class="cfg-swatch-pair"><i style="background:#b84b74"></i><i style="background:#ea85a6"></i></span>
+                    <strong>Pink</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+
+                  <button type="button" class="cfg-color-card" data-color-tema="mint">
+                    <span class="cfg-swatch-pair"><i style="background:#318f7a"></i><i style="background:#5fd1b3"></i></span>
+                    <strong>Mint</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+
+                  <button type="button" class="cfg-color-card" data-color-tema="babyblue">
+                    <span class="cfg-swatch-pair"><i style="background:#3f78b5"></i><i style="background:#6fb2f0"></i></span>
+                    <strong>Baby Blue</strong>
+                    <span class="cfg-color-ck">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 7: CUMPLIMIENTO LEGAL SIC (Ley 1581 de 2012 · Evidencia Trazable de Consentimientos) -->
+            <div class="cfg-panel hidden" id="cfg-panel-legal">
+              <div class="cfg-enl-card" style="margin-bottom:1.1rem;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+                  <div>
+                    <h3 class="cfg-sec-title" style="margin:0;">Registro Trazable de Consentimientos (SIC Colombia)</h3>
+                    <p style="margin:0.25rem 0 0;font-size:0.84rem;color:var(--text-soft);">
+                      Evidencia probatoria exigida por la <strong>Superintendencia de Industria y Comercio (SIC)</strong> conforme a la <strong>Ley 1581 de 2012</strong> y el <strong>Decreto 1377 de 2013</strong> (Cuándo, Cómo, Versión, IP y Hash SHA-256).
+                    </p>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a href="/legal" target="_blank" rel="noopener" class="cfg-enl-btn-outline" style="text-decoration:none;padding:0.5rem 0.9rem;font-size:0.82rem;">Ver Documentos Legales</a>
+                    <button type="button" class="cfg-enl-btn-gold" id="btn-cfg-exportar-sic" style="padding:0.5rem 0.9rem;font-size:0.82rem;">Exportar CSV para la SIC</button>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.9rem;font-size:0.78rem;">
+                  <a href="/legal#terminos" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold-bright);text-decoration:none;font-weight:600;">📄 Términos y Condiciones (v1.0-2026-CO)</a>
+                  <a href="/legal#privacidad" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold-bright);text-decoration:none;font-weight:600;">🛡️ Política de Privacidad Habeas Data (v1.0-2026-CO)</a>
+                  <a href="/legal#cookies" target="_blank" rel="noopener" style="padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold-bright);text-decoration:none;font-weight:600;">🍪 Política de Cookies (v1.0-2026-CO)</a>
+                </div>
+
+                <div class="eq-table-card" style="max-height:380px;overflow:auto;">
+                  <table class="eq-table" style="font-size:0.8rem;">
+                    <thead>
+                      <tr>
+                        <th>Fecha y Hora (Colombia)</th>
+                        <th>Titular / Identificador</th>
+                        <th>Rol / Formulario</th>
+                        <th>Cómo aceptó (T&amp;C + Privacidad)</th>
+                        <th>IP / Hash Evidencia SHA-256</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cfg-legal-audit-tbody">
+                      <tr><td colspan="5" class="muted" style="text-align:center;padding:1.5rem;">Cargando bitácora auditable...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal: Añadir excepción de horario -->
+      <div class="modal-bg light-backdrop hidden" id="modal-cfg-excepcion">
+        <div class="cfg-hor-modal">
+          <div class="cfg-hor-modal-head">
+            <button type="button" class="cfg-hor-back" data-close="modal-cfg-excepcion" aria-label="Volver">←</button>
+            <h3>Añadir excepción</h3>
+          </div>
+          <div class="cfg-hor-modal-grid">
+            <div class="cfg-hor-cal-col">
+              <div class="cfg-hor-cal-card">
+                <div class="cfg-hor-cal-nav">
+                  <button type="button" id="exc-cal-prev" aria-label="Mes anterior">‹</button>
+                  <strong id="exc-cal-title">Noviembre 2026</strong>
+                  <button type="button" id="exc-cal-next" aria-label="Mes siguiente">›</button>
+                </div>
+                <div class="cfg-hor-cal-week"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+                <div class="cfg-hor-cal-days" id="exc-cal-days"></div>
+              </div>
+              <small class="cfg-hor-hint">Toca varios días para seleccionarlos. Toca de nuevo para quitarlos.</small>
+            </div>
+
+            <div class="cfg-hor-side-col">
+              <h4 class="cfg-hor-sec-title">Selecciona el horario</h4>
+              <div class="eq-shift-block">
+                <label class="eq-shift-check">
+                  <input type="checkbox" id="exc-turno-manana" checked />
+                  <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                  <span>Turno mañana</span>
+                </label>
+                <div class="eq-shift-times" id="exc-manana-times">
+                  <div class="eq-time-group">
+                    <span>Inicio</span>
+                    <div class="eq-time-stepper">
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="h:1">▲</button><div class="eq-step-val" id="exc-tm-ini-h">8</div><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="h:-1">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="m:15">▲</button><div class="eq-step-val" id="exc-tm-ini-m">00</div><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="m:-15">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="p:1">▲</button><div class="eq-step-val" id="exc-tm-ini-p">AM</div><button type="button" class="eq-step-arr" data-exc-picker="mananaIni" data-step="p:-1">▼</button></div>
+                    </div>
+                  </div>
+                  <div class="eq-time-group">
+                    <span>Fin</span>
+                    <div class="eq-time-stepper">
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="h:1">▲</button><div class="eq-step-val" id="exc-tm-fin-h">12</div><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="h:-1">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="m:15">▲</button><div class="eq-step-val" id="exc-tm-fin-m">00</div><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="m:-15">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="p:1">▲</button><div class="eq-step-val" id="exc-tm-fin-p">PM</div><button type="button" class="eq-step-arr" data-exc-picker="mananaFin" data-step="p:-1">▼</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eq-shift-block">
+                <label class="eq-shift-check">
+                  <input type="checkbox" id="exc-turno-tarde" checked />
+                  <span class="eq-shift-circle" aria-hidden="true">✓</span>
+                  <span>Turno tarde</span>
+                </label>
+                <div class="eq-shift-times" id="exc-tarde-times">
+                  <div class="eq-time-group">
+                    <span>Inicio</span>
+                    <div class="eq-time-stepper">
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="h:1">▲</button><div class="eq-step-val" id="exc-tt-ini-h">2</div><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="h:-1">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="m:15">▲</button><div class="eq-step-val" id="exc-tt-ini-m">00</div><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="m:-15">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="p:1">▲</button><div class="eq-step-val" id="exc-tt-ini-p">PM</div><button type="button" class="eq-step-arr" data-exc-picker="tardeIni" data-step="p:-1">▼</button></div>
+                    </div>
+                  </div>
+                  <div class="eq-time-group">
+                    <span>Fin</span>
+                    <div class="eq-time-stepper">
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="h:1">▲</button><div class="eq-step-val" id="exc-tt-fin-h">6</div><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="h:-1">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="m:15">▲</button><div class="eq-step-val" id="exc-tt-fin-m">00</div><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="m:-15">▼</button></div>
+                      <div class="eq-step-col"><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="p:1">▲</button><div class="eq-step-val" id="exc-tt-fin-p">PM</div><button type="button" class="eq-step-arr" data-exc-picker="tardeFin" data-step="p:-1">▼</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-hor-modal-foot-grid">
+            <div>
+              <strong class="cfg-hor-sub-lbl">O aplica por día de la semana (todos los meses)</strong>
+              <div class="cfg-exc-days-pills" id="exc-days-pills">
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Lunes">Lun</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Martes">Mar</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Miércoles">Mié</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Jueves">Jue</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Viernes">Vie</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Sábado">Sáb</button>
+                <button type="button" class="cfg-exc-day-pill" data-exc-dow="Domingo">Dom</button>
+              </div>
+              <strong class="cfg-hor-sub-lbl" style="margin-top:0.75rem;">Repetir excepción (opcional)</strong>
+              <label class="cfg-hor-chk-row"><input type="checkbox" name="exc-rep" value="semanal" /><span>Semanal (mismo día de la semana)</span></label>
+              <label class="cfg-hor-chk-row"><input type="checkbox" name="exc-rep" value="mensual" /><span>Mensual (mismo día cada mes)</span></label>
+              <label class="cfg-hor-chk-row"><input type="checkbox" name="exc-rep" value="anual" /><span>Anual (mismo día y mes cada año)</span></label>
+            </div>
+            <div>
+              <strong class="cfg-hor-sub-lbl">Motivo (opcional)</strong>
+              <textarea id="exc-motivo" class="cfg-hor-textarea" rows="3" placeholder="Ej. Sábados solo en la mañana, inventario, etc."></textarea>
+            </div>
+          </div>
+
+          <button type="button" class="btn-gold-eq cfg-hor-save-btn" id="btn-exc-guardar">Guardar</button>
+        </div>
+      </div>
+
+      <!-- Modal: Añadir días no laborables -->
+      <div class="modal-bg light-backdrop hidden" id="modal-cfg-nolab">
+        <div class="cfg-hor-modal">
+          <div class="cfg-hor-modal-head">
+            <button type="button" class="cfg-hor-back" data-close="modal-cfg-nolab" aria-label="Volver">←</button>
+            <h3>Añadir días no laborables</h3>
+          </div>
+          <div class="cfg-hor-modal-grid">
+            <div class="cfg-hor-cal-col">
+              <div class="cfg-hor-cal-card">
+                <div class="cfg-hor-cal-nav">
+                  <button type="button" id="nolab-cal-prev" aria-label="Mes anterior">‹</button>
+                  <strong id="nolab-cal-title">Noviembre 2026</strong>
+                  <button type="button" id="nolab-cal-next" aria-label="Mes siguiente">›</button>
+                </div>
+                <div class="cfg-hor-cal-week"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+                <div class="cfg-hor-cal-days" id="nolab-cal-days"></div>
+              </div>
+              <small class="cfg-hor-hint">Toca varios días para seleccionarlos. Toca de nuevo para quitarlos.</small>
+            </div>
+
+            <div class="cfg-hor-side-col">
+              <div class="cfg-hor-sel-summary" id="nolab-sel-summary">Ningún día seleccionado</div>
+              <label class="cfg-hor-box-chk">
+                <input type="checkbox" id="nolab-chk-marcar" checked />
+                <span><strong>Marcar como no laborable.</strong></span>
+              </label>
+              <label class="cfg-hor-chk-row"><input type="checkbox" name="nolab-rep" value="anual" /><span>Marcar anual (mismo día y mes cada año).</span></label>
+              <label class="cfg-hor-chk-row"><input type="checkbox" name="nolab-rep" value="mensual" /><span>Marcar mensual (mismo día cada mes).</span></label>
+            </div>
+          </div>
+
+          <div style="margin-top:0.85rem;">
+            <strong class="cfg-hor-sub-lbl">Motivo (opcional)</strong>
+            <textarea id="nolab-motivo" class="cfg-hor-textarea" rows="2" placeholder="Ej. Feriado nacional, mantenimiento, etc."></textarea>
+          </div>
+
+          <button type="button" class="btn-gold-eq cfg-hor-save-btn" id="btn-nolab-guardar">Guardar</button>
+        </div>
+      </div>

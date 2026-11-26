@@ -1,0 +1,29 @@
+# Secretos y entorno
+.env
+backend/.env
+whatsapp-bot/.env
+!.env.example
+!backend/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# Datos locales y sesiones de WhatsApp
+backend/data/
+whatsapp-bot/node_modules/
+whatsapp-bot/auth_info/
+whatsapp-bot/auth_negocio_*/
+whatsapp-bot/sessions/
+whatsapp-bot/.wwebjs_auth/
+whatsapp-bot/.wwebjs_cache/
+
+# Editor y sistema
+.vscode/
+.DS_Store
+Thumbs.db

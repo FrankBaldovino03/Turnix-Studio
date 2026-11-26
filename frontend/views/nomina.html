@@ -1,0 +1,155 @@
+      <!-- ===== VISTA: NÓMINA (COP - Pesos Colombianos) ===== -->
+      <section class="view" id="view-nomina">
+        <!-- Subvista 1: Resumen de configuración, Periodo Actual e Historial -->
+        <div id="nomina-lista-view">
+          <div class="nomina-page-head">
+            <h2>Nómina</h2>
+          </div>
+
+          <div class="nomina-config-card">
+            <div class="nomina-cfg-row">
+              <div class="nomina-cfg-left">
+                <div class="nomina-cfg-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="16" cy="16" r="2.2"/></svg>
+                </div>
+                <div>
+                  <strong>Frecuencia de pago</strong>
+                  <p>Define cuándo se abre cada periodo automáticamente</p>
+                </div>
+              </div>
+              <div class="nomina-freq-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <select id="nomina-freq-select" aria-label="Frecuencia de pago">
+                  <option value="Quincenal">Quincenal</option>
+                  <option value="Semanal">Semanal</option>
+                  <option value="Mensual">Mensual</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="nomina-cfg-note">
+              <span>ⓘ</span>
+              <span>El cambio aplica al próximo periodo. El periodo actual no se modifica.</span>
+            </div>
+
+            <div class="nomina-cfg-divider"></div>
+
+            <div class="nomina-cfg-row">
+              <div>
+                <strong>¿Te equivocaste al activarla?</strong>
+                <p>Aún no hay pagos registrados: puedes borrarla y configurarla de cero. No afecta citas ni cobros.</p>
+              </div>
+              <button type="button" class="btn-revertir" id="btn-revertir-nomina">↺ Revertir</button>
+            </div>
+          </div>
+
+          <div class="nomina-sec-label" id="nomina-periodo-header">PERIODO ACTUAL · QUINCENAL</div>
+          <div class="nomina-periodo-card" id="nomina-periodo-card" role="button" tabindex="0" title="Haz clic para abrir el detalle del periodo">
+            <div class="nomina-per-left">
+              <div class="nomina-per-title-row">
+                <strong id="nomina-periodo-rango">12 nov – 26 nov 2026</strong>
+                <span class="nomina-badge-abierto" id="nomina-periodo-estado">Abierto</span>
+              </div>
+              <span class="nomina-per-sub" id="nomina-periodo-sub">0 servicios · acumulando en vivo</span>
+            </div>
+            <div class="nomina-per-right">
+              <strong id="nomina-periodo-neto">$ 0</strong>
+              <small>neto</small>
+            </div>
+          </div>
+
+          <div class="nomina-sec-label">HISTORIAL</div>
+          <div id="nomina-historial-list" class="nomina-historial-list">
+            <div class="nomina-historial-empty">Aún no hay periodos cerrados en el historial.</div>
+          </div>
+        </div>
+
+        <!-- Subvista 2: Detalle del Periodo -->
+        <div id="nomina-detalle-view" class="hidden">
+          <div class="nomina-det-top">
+            <div class="nomina-det-left">
+              <button type="button" class="nomina-back-btn" id="btn-nomina-volver">‹ Periodos</button>
+              <div class="nomina-per-title-row">
+                <h2 id="nomina-det-rango">12 nov – 26 nov 2026</h2>
+                <span class="nomina-badge-abierto">Abierto</span>
+              </div>
+              <p class="nomina-det-sub" id="nomina-det-sub">12 nov – 26 nov · 0 empleados · 0 servicios</p>
+            </div>
+            <button type="button" class="btn-concepto-manual" id="btn-concepto-manual">+ Concepto manual</button>
+          </div>
+
+          <div class="nomina-kpi-grid">
+            <div class="nomina-kpi-card">
+              <span>Neto a pagar</span>
+              <strong id="nom-kpi-neto">$ 0</strong>
+            </div>
+            <div class="nomina-kpi-card">
+              <span>Devengado</span>
+              <strong id="nom-kpi-devengado">$ 0</strong>
+            </div>
+            <div class="nomina-kpi-card">
+              <span>Deducciones</span>
+              <strong id="nom-kpi-deducciones">$ 0</strong>
+            </div>
+            <div class="nomina-kpi-card">
+              <span>Saldo pendiente</span>
+              <strong id="nom-kpi-saldo">$ 0</strong>
+            </div>
+          </div>
+
+          <div class="nomina-emp-card">
+            <table class="nomina-emp-table">
+              <thead>
+                <tr>
+                  <th>EMPLEADO</th>
+                  <th class="num">SERVICIOS</th>
+                  <th class="num">TOTAL SERVICIOS</th>
+                  <th class="num">COMISIÓN (%)</th>
+                  <th class="num">NETO / SALDO</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-nomina"></tbody>
+            </table>
+          </div>
+
+          <div class="nomina-sec-label" style="margin-top:1.1rem;">DESGLOSE DE COMISIONES POR SERVICIO REALIZADO</div>
+          <div class="nomina-emp-card">
+            <table class="nomina-emp-table">
+              <thead>
+                <tr>
+                  <th>FECHA · CLIENTE</th>
+                  <th>EMPLEADO</th>
+                  <th>SERVICIO</th>
+                  <th class="num">VALOR SERVICIO</th>
+                  <th class="num">% COMISIÓN</th>
+                  <th class="num">SALDO COMISIÓN</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-nomina-desglose"></tbody>
+            </table>
+          </div>
+
+          <button type="button" class="btn-cerrar-periodo" id="btn-cerrar-periodo">Cerrar y revisar</button>
+        </div>
+      </section>
+
+  <div class="modal-bg hidden" id="modal-concepto-nomina">
+    <form class="modal" id="form-concepto-nomina">
+      <div class="modal-head"><h3>Agregar concepto manual (COP)</h3><button type="button" class="icon-btn-sm" data-close="modal-concepto-nomina">✕</button></div>
+      <label>Empleado</label>
+      <select id="cn-empleado" required></select>
+      <label>Tipo de concepto</label>
+      <select id="cn-tipo" required>
+        <option value="devengado">Bonificación / Devengado (+)</option>
+        <option value="deduccion">Deducción / Adelanto (-)</option>
+      </select>
+      <label>Descripción</label>
+      <input id="cn-desc" required placeholder="Ej. Bono puntualidad o vale adelantado">
+      <label>Valor en Pesos Colombianos (COP $)</label>
+      <input id="cn-valor" type="number" min="1000" step="500" required placeholder="20000">
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" data-close="modal-concepto-nomina">Cancelar</button>
+        <button type="submit" class="btn-gold-sm">Guardar concepto</button>
+      </div>
+    </form>
+  </div>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar cita · Turnix</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=20261126a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant+Garamond:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/pages/reservar.css?v=20261126b">
+</head>
+
+<body>
+  <div class="pub-wave-banner">
+    <div class="pub-wave-inner">
+      <span>Bienvenido/a a las reservas online de</span>
+      <span style="display:inline-flex;align-items:center;gap:9px;" aria-label="Turnix Studio">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:30px;height:30px;display:block;flex:none;color:var(--pub-bright, #38bdf8);">
+          <path d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z" fill="currentColor"/>
+          <rect x="6" y="42" width="16" height="16" rx="1.5" fill="currentColor" opacity="0.82"/>
+        </svg>
+        <span style="display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.025em;line-height:0.96;color:#ffffff;">Turnix</span>
+          <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:14px;letter-spacing:0.04em;color:var(--pub-bright, #7dd3fc);margin-top:1px;">Studio</span>
+        </span>
+      </span>
+    </div>
+    <svg class="pub-wave-svg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,78 C320,8 920,105 1440,22 L1440,90 L0,90 Z"></path>
+    </svg>
+  </div>
+
+  <div class="pub-shell">
+    <!-- Cabecera del estudio -->
+    <header class="pub-hero" id="pub-hero">
+      <div class="pub-logo" id="pub-logo">T</div>
+      <div class="pub-biz-info">
+        <span class="pub-badge" id="pub-vertical">Estudio</span>
+        <h1 id="pub-nombre">Cargando negocio...</h1>
+        <p class="pub-meta" id="pub-meta"></p>
+        <div class="pub-stats-row" id="pub-stats-row"></div>
+        <div class="pub-social" id="pub-social"></div>
+      </div>
+    </header>
+
+    <!-- Buscador y círculos de categorías (como referencia) -->
+    <section class="pub-discover" id="pub-discover">
+      <h2 class="pub-discover-title">Elige o busca el servicio que deseas reservar</h2>
+      <div class="pub-search-pill">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="pub-svc-search" placeholder="Buscar servicio por nombre" autocomplete="off" />
+      </div>
+      <div class="pub-cat-circles" id="pub-cat-circles"></div>
+      <h3 class="pub-cat-active-title" id="pub-cat-active-title">Todos los servicios</h3>
+    </section>
+
+    <!-- Portafolio del negocio -->
+    <section class="pub-portfolio hidden" id="pub-portfolio">
+      <div class="pub-port-head">
+        <h2>Nuestro trabajo</h2>
+        <span>Galería del estudio</span>
+      </div>
+      <div class="pub-port-grid" id="pub-port-grid"></div>
+    </section>
+
+    <!-- Tarjeta principal en 2 pasos -->
+    <main class="pub-card" id="pub-booking-card">
+      <div class="pub-notice hidden" id="pub-blocked">
+        <h2>Reservas temporalmente no disponibles</h2>
+        <p>Este negocio está actualizando su plan. Intenta comunicarte directamente por WhatsApp.</p>
+      </div>
+
+      <!-- Barra de progreso 2 pasos -->
+      <div class="pub-stepper" id="pub-stepper">
+        <div class="pub-step-pill active" id="pub-pill-1">
+          <span>1</span>
+          <div>
+            <small>Paso 1</small>
+            <strong>Servicio y horario</strong>
+          </div>
+        </div>
+        <div class="pub-step-line" id="pub-step-line"></div>
+        <div class="pub-step-pill" id="pub-pill-2">
+          <span>2</span>
+          <div>
+            <small>Paso 2</small>
+            <strong>Tus datos</strong>
+          </div>
+        </div>
+      </div>
+
+      <form id="pub-form" novalidate>
+        <!-- ===== PARTE 1: SERVICIO, PROFESIONAL, FECHA Y HORA ===== -->
+        <div class="pub-pane" id="pub-pane-1">
+          <div class="pub-section">
+            <div class="pub-sec-title">
+              <h3>1. Elige el servicio</h3>
+              <span>Selecciona el servicio que deseas agendar</span>
+            </div>
+            <div class="pub-services-grid" id="pub-services-grid"></div>
+          </div>
+
+          <div class="pub-section">
+            <div class="pub-sec-title">
+              <h3>2. Elige el profesional</h3>
+              <span>Todos los especialistas disponibles</span>
+            </div>
+            <div class="pub-workers-row" id="pub-workers-row"></div>
+          </div>
+
+          <div class="pub-section">
+            <div class="pub-sec-title">
+              <h3>3. Fecha y hora disponible</h3>
+              <span>Elige el día y la hora de tu cita</span>
+            </div>
+            <div class="pub-datetime-grid">
+              <div class="pub-date-col">
+                <div class="pub-date-col-head">
+                  <strong>Elige una fecha</strong>
+                  <button type="button" class="pub-cal-toggle" id="pub-cal-toggle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <span id="pub-cal-toggle-txt">Ver calendario completo</span>
+                  </button>
+                </div>
+
+                <!-- Vista por días (30 días) -->
+                <div id="pub-days-view">
+                  <div class="pub-month-tag" id="pub-days-month-tag">Nov 2026</div>
+                  <div class="pub-days-grid" id="pub-days-grid"></div>
+                </div>
+
+                <!-- Vista calendario mensual -->
+                <div class="hidden" id="pub-month-view">
+                  <div class="pub-month-nav">
+                    <strong id="pub-cal-month-label">noviembre 2026</strong>
+                    <div>
+                      <button type="button" class="pub-mnav-btn" id="pub-cal-prev" aria-label="Mes anterior">‹</button>
+                      <button type="button" class="pub-mnav-btn" id="pub-cal-next" aria-label="Mes siguiente">›</button>
+                    </div>
+                  </div>
+                  <div class="pub-cal-weekdays">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                  </div>
+                  <div class="pub-cal-days" id="pub-cal-days"></div>
+                </div>
+              </div>
+
+              <div class="pub-hours-col">
+                <strong class="pub-hours-title">Lista de horarios disponibles:</strong>
+                <div class="pub-hours-grid" id="pub-hours-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="pub-error hidden" id="pub-error-1"></p>
+
+          <div class="pub-nav-foot">
+            <div class="pub-mini-sel">
+              <small>Tu selección</small>
+              <strong id="pub-sum-text">Selecciona un servicio, fecha y hora</strong>
+            </div>
+            <button type="button" class="pub-next-btn" id="pub-btn-next">Siguiente →</button>
+          </div>
+        </div>
+
+        <!-- ===== PARTE 2: DATOS DEL CLIENTE (SIN REGISTRO) Y CONFIRMACIÓN ===== -->
+        <div class="pub-pane hidden" id="pub-pane-2">
+          <div class="pub-chosen-banner" id="pub-chosen-banner">
+            <div>
+              <small>Cita seleccionada</small>
+              <strong id="pub-chosen-summary">—</strong>
+            </div>
+            <button type="button" class="pub-change-btn" id="pub-btn-change">Cambiar</button>
+          </div>
+
+          <div class="pub-section">
+            <div class="pub-sec-title">
+              <h3>Tus datos para confirmar</h3>
+              <span>No necesitas crear cuenta ni contraseña</span>
+            </div>
+            <div class="pub-client-grid">
+              <div class="pub-field">
+                <label for="pub-cli-nombre">Nombre y apellido *</label>
+                <input type="text" id="pub-cli-nombre" placeholder="Ej. Laura Gómez" autocomplete="name" required />
+              </div>
+              <div class="pub-field">
+                <label for="pub-cli-tel">WhatsApp (+57) *</label>
+                <div class="pub-phone-wrap">
+                  <span>🇨🇴 +57</span>
+                  <input type="tel" id="pub-cli-tel" inputmode="numeric" maxlength="10" placeholder="3001234567" required />
+                </div>
+              </div>
+              <div class="pub-field pub-field-full">
+                <label for="pub-cli-correo">Correo electrónico (opcional)</label>
+                <input type="email" id="pub-cli-correo" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+              </div>
+
+              <!-- Doble casilla legal obligatoria e independiente (Ley 1581 de 2012 · SIC Colombia) -->
+              <div class="pub-field pub-field-full" style="margin-top:0.5rem;padding:0.85rem 1rem;border-radius:12px;border:1px solid rgba(99,102,241,0.25);background:rgba(99,102,241,0.06);display:flex;flex-direction:column;gap:0.6rem;font-size:0.84rem;">
+                <label style="display:flex;align-items:flex-start;gap:0.6rem;cursor:pointer;font-weight:500;">
+                  <input type="checkbox" id="pub-chk-terminos" required style="width:17px;height:17px;margin-top:2px;accent-color:#6366f1;" />
+                  <span>Acepto los <a href="/legal#terminos" target="_blank" rel="noopener" style="color:#6366f1;font-weight:700;text-decoration:underline;">Términos y Condiciones de Uso</a> del servicio de reservas. *</span>
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:0.6rem;cursor:pointer;font-weight:500;">
+                  <input type="checkbox" id="pub-chk-privacidad" required style="width:17px;height:17px;margin-top:2px;accent-color:#6366f1;" />
+                  <span>Autorizo de manera previa, expresa e informada el tratamiento de mis datos personales para gestionar mi cita y enviarme recordatorios conforme a la <a href="/legal#privacidad" target="_blank" rel="noopener" style="color:#6366f1;font-weight:700;text-decoration:underline;">Política de Privacidad (Ley 1581 de 2012 · SIC)</a> y <a href="/legal#cookies" target="_blank" rel="noopener" style="color:#6366f1;font-weight:700;text-decoration:underline;">Política de Cookies</a>. *</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p class="pub-error hidden" id="pub-error-2"></p>
+
+          <div class="pub-nav-foot">
+            <button type="button" class="pub-back-btn" id="pub-btn-back">← Atrás</button>
+            <button type="submit" class="pub-submit-btn" id="pub-submit-btn">Confirmar reserva ✓</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Confirmación final -->
+      <div class="pub-success hidden" id="pub-success">
+        <div class="pub-success-ico">✓</div>
+        <h2>¡Reserva confirmada!</h2>
+        <p id="pub-success-sub">Tu cita quedó agendada sin necesidad de crear cuenta.</p>
+        <div class="pub-success-box" id="pub-success-box"></div>
+        <button type="button" class="pub-again-btn" id="pub-btn-otra">Hacer otra reserva</button>
+      </div>
+    </main>
+
+    <footer class="pub-foot">
+      <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
+        Agenda en línea impulsada por
+        <span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:18px;height:18px;display:block;flex:none;color:var(--pub-gold, #11667a);">
+            <path d="M24 6 H56 V24 H27.5 L51 47.5 L38.5 60 L11.5 33 C7.8 29.3 6 24.8 6 20 C6 12.2 12.2 6 20 6 Z" fill="currentColor"/>
+            <rect x="6" y="42" width="16" height="16" rx="1.5" fill="currentColor" opacity="0.82"/>
+          </svg>
+          <strong style="font-family:'Bricolage Grotesque',sans-serif;">Turnix</strong>
+          <em style="font-family:'Instrument Serif',Georgia,serif;font-size:13px;color:var(--pub-gold, #11667a);">Studio</em>
+        </span>
+        · <a href="/legal#terminos" style="color:inherit;text-decoration:underline;">Términos</a>
+        · <a href="/legal#privacidad" style="color:inherit;text-decoration:underline;">Privacidad (Ley 1581)</a>
+        · <a href="/legal#cookies" style="color:inherit;text-decoration:underline;">Cookies</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="/static/js/core/legalConsent.js?v=20261125a"></script>
+  <script src="/static/js/api/httpClient.js"></script>
+  <script src="/static/js/api/bookingApi.js"></script>
+  <script src="/static/js/pages/reservar.js?v=20261125a"></script>
+</body>
+
+</html>
