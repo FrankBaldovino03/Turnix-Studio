@@ -8,7 +8,7 @@ import hashlib
 import json
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from config.db import get_db
 from config.settings import DATA_PATH
 
@@ -169,4 +169,67 @@ def listar_consentimientos_legales(id_establecimiento: str = "", negocio_nombre:
             filtrados.append(r)
 
     return filtrados[:limite]
+
+
+def listar_todos_consentimientos_dueno(limite: int = 1000) -> list[dict]:
+    """
+    Devuelve TODOS los consentimientos legales del sistema (Supabase + respaldo local)
+    exclusivamente para el dueño del software (auditoría SIC Ley 1581).
+    """
+    por_id: dict[str, dict] = {}
+
+    # 1. Leer primero desde Supabase (fuente principal en producción)
+    try:
+        db = get_db()
+        res = (
+            db.table("consentimientos_legales")
+            .select("*")
+            .order("fecha_hora_utc", desc=True)
+            .limit(limite)
+            .execute()
+        )
+        for row in (res.data or []):
+            cid = str(row.get("id_consentimiento") or "")
+            extra = row.get("datos_adicionales") if isinstance(row.get("datos_adicionales"), dict) else {}
+            ts_utc = str(row.get("fecha_hora_utc") or "")
+            ts_col = str(extra.get("fecha_hora_colombia") or "")
+            if not ts_col and ts_utc:
+                try:
+                    dt_u = datetime.fromisoformat(ts_utc.replace("Z", "+00:00"))
+                    ts_col = (dt_u - timedelta(hours=5)).strftime("%Y-%m-%d %H:%M:%S")
+                except Exception:
+                    ts_col = ts_utc[:19].replace("T", " ")
+            por_id[cid or f"sb-{len(por_id)}"] = {
+                "id_consentimiento": cid,
+                "negocio_nombre": str(extra.get("negocio_nombre") or "Turnix"),
+                "titular_nombre": str(row.get("titular_nombre") or "Usuario"),
+                "titular_identificador": str(row.get("titular_identificador") or ""),
+                "rol_titular": str(row.get("rol_titular") or "usuario"),
+                "formulario_origen": str(row.get("formulario_origen") or "formulario_web"),
+                "acepto_terminos": bool(row.get("acepto_terminos")),
+                "acepto_privacidad": bool(row.get("acepto_privacidad")),
+                "acepto_cookies": bool(row.get("acepto_cookies")),
+                "version_terminos": str(row.get("version_terminos") or VERSION_TERMINOS),
+                "version_privacidad": str(row.get("version_privacidad") or VERSION_PRIVACIDAD),
+                "version_cookies": str(row.get("version_cookies") or VERSION_COOKIES),
+                "ip_origen": str(row.get("ip_origen") or ""),
+                "user_agent": str(row.get("user_agent") or ""),
+                "url_origen": str(row.get("url_origen") or ""),
+                "metodo_aceptacion": str(row.get("metodo_aceptacion") or ""),
+                "hash_evidencia": str(row.get("hash_evidencia") or ""),
+                "fecha_hora_utc": ts_utc,
+                "fecha_hora_colombia": ts_col,
+            }
+    except Exception as e:
+        print(f"[Legal Owner] Aviso consultando Supabase: {e}")
+
+    # 2. Fusionar con respaldo local (por si hubo registros antes de persistir en Supabase)
+    for r in _cargar_auditoria_local():
+        cid = str(r.get("id_consentimiento") or "")
+        if cid and cid not in por_id:
+            por_id[cid] = r
+
+    items = list(por_id.values())
+    items.sort(key=lambda x: str(x.get("fecha_hora_utc") or x.get("fecha_hora_colombia") or ""), reverse=True)
+    return items[:limite]
 

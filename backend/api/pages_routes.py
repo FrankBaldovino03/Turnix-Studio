@@ -52,6 +52,12 @@ def legal_page():
     return _serve_page("legal.html")
 
 
+@pages_bp.get("/auditoria-legal")
+def owner_legal_audit_page():
+    """Pantalla privada exclusiva para el dueño del software (auditoría de Términos y Privacidad)."""
+    return _serve_page("auditoria_legal.html")
+
+
 @pages_bp.post("/api/public/contacto")
 def registrar_lead_contacto():
     """
