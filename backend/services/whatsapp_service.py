@@ -1472,6 +1472,23 @@ def _calcular_comision_cita(cita: dict, servicios: list) -> float:
     return precio * (pct / 100.0)
 
 
+def _quitar_saludo_inicial(texto: str) -> str:
+    """Elimina saludos repetitivos ('¡Hola!', 'Buenos días', etc.) al inicio de respuestas en curso."""
+    if not texto:
+        return ""
+    limpio = re.sub(
+        r"^(?:👋\s*)?(?:¡?\s*hola\b|buenos\s+d[ií]as\b|buenas\s+tardes\b|buenas\s+noches\b|buen\s+d[ií]a\b|saludos\b)[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\*]*(?:(?:soy\s+\*?turnix\s+asistente\*?[.!\s,-]*))?",
+        "",
+        texto.strip(),
+        flags=re.IGNORECASE,
+    ).strip()
+    if not limpio:
+        return texto.strip()
+    if limpio[0].islower():
+        limpio = limpio[0].upper() + limpio[1:]
+    return limpio
+
+
 def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
     """Respaldo inteligente con Gemini API (HTTPS 443) para responder cualquier pregunta libre con datos reales del negocio."""
     try:
@@ -1488,6 +1505,7 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
     instrucciones = (
         "Eres Turnix Asistente, el bot oficial de WhatsApp de Turnix (software de gestión para barberías, salones, estéticas y spas en Colombia). "
         "Responde siempre en español, de forma clara, amable y concisa (formato WhatsApp con *negritas*, sin tablas Markdown). "
+        "REGLA ESTRICTA DE CONVERSACIÓN: NO saludes al inicio de tus respuestas (no digas 'Hola', '¡Hola!', 'Buenos días', 'Buenas tardes', 'Buenas noches' ni 'Bienvenido/a'); el saludo es únicamente para la bienvenida inicial, así que ve directo a la respuesta. "
         "Usa pesos colombianos ($ COP). "
         "Tienes el resumen en tiempo real del negocio en JSON; si te preguntan datos del negocio usa SOLO esos datos reales sin inventar cifras. "
         "Si te hacen una pregunta general de cómo usar Turnix o cualquier otra consulta general, respóndela con precisión y utilidad. "
@@ -1526,18 +1544,19 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
                 return None
             parts = ((cands[0].get("content") or {}).get("parts")) or []
             texto = "".join(p.get("text", "") for p in parts).strip()
-            return texto or None
+            return _quitar_saludo_inicial(texto) if texto else None
     except Exception as e:
         print(f"[Turnix IA Fallback] Error Gemini: {e}")
         return None
 
 
-def responder_asistente_turnix(pregunta: str, estado: dict | None) -> str:
+def responder_asistente_turnix(pregunta: str, estado: dict | None, ya_saludado: bool = False) -> str:
     q = _norm(pregunta)
     q = re.sub(r"^(?:hey|ei|hay|oye|hola)\s+turnix\s*", "", q).strip()
     if not q:
+        pref = "" if ya_saludado else "¡Hola! "
         return (
-            "¡Hola! Soy *Turnix Asistente*. Pregúntame lo que necesites sobre tu negocio:\n"
+            f"{pref}Soy *Turnix Asistente*. Pregúntame lo que necesites sobre tu negocio:\n"
             "• Reservas de hoy, mañana o la semana\n"
             "• Ingresos, gastos, ventas y cierre de caja\n"
             "• Nómina y comisiones del equipo\n"
@@ -1575,12 +1594,14 @@ def responder_asistente_turnix(pregunta: str, estado: dict | None) -> str:
     cfg = st.get("configuracion") or {}
     sus = st.get("suscripcion") or {}
 
-    # 1. Saludos / Soporte con menú numerado en WhatsApp
+    # 1. Saludos / Soporte con menú numerado en WhatsApp (el saludo solo aplica en la bienvenida)
+    es_saludo_inicial = bool(re.match(r"^(hola|buenos dias|buenas tardes|buenas noches|hey)\b", q))
     if re.search(r"\b(soporte|necesito ayuda con mi cuenta|ayuda tecnica|problema|falla|no funciona)\b", q) or re.match(
         r"^(hola|buenos dias|buenas tardes|buenas noches|hey|menu|ayuda|que puedes hacer|opciones)\b", q
     ):
+        saludo_txt = "¡Hola! Estás en " if (es_saludo_inicial and not ya_saludado) else "Estás en "
         return (
-            f"¡Hola! Estás en *Soporte Turnix* para *{negocio}*.\n"
+            f"{saludo_txt}*Soporte Turnix* para *{negocio}*.\n"
             "Responde con el *número* de la pregunta que desees:\n\n"
             "*1.* ¿Cómo agendo una cita?\n"
             "*2.* ¿Cómo cobro o cierro caja?\n"

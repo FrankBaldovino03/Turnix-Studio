@@ -98,6 +98,7 @@ def whatsapp_ask():
     tel = data.get("telefono", "") or data.get("from", "")
     negocio_tel = data.get("negocioTel", "")
     modo_cliente = bool(data.get("modoCliente"))
+    ya_saludado = bool(data.get("yaSaludado"))
     mensaje = data.get("mensaje", "")
     resp_encuesta = procesar_respuesta_encuesta(tel, mensaje)
     if resp_encuesta:
@@ -106,7 +107,7 @@ def whatsapp_ask():
     if modo_cliente:
         respuesta = responder_bot_cliente_local(mensaje, estado)
     else:
-        respuesta = responder_asistente_turnix(mensaje, estado)
+        respuesta = responder_asistente_turnix(mensaje, estado, ya_saludado=ya_saludado)
     return jsonify(ok=True, authorized=True, telefono=normalizar_telefono_co(tel), reply=respuesta)
 
 

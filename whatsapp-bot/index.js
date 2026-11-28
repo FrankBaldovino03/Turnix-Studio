@@ -857,7 +857,7 @@ function extraerIntencionNatural(texto, servicios, especialistas, hoyISO) {
   return res;
 }
 
-function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitenteJid = "") {
+function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitenteJid = "", yaSaludado = false) {
   const db = leerEstadoJson();
   const estado = (db.by_phone || {})[negocioTel] || db.latest;
   if (!estado || !estado.store) return null;
@@ -880,19 +880,20 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
 
   const cliConocido = buscarClienteRegistrado(st, remitenteNum, jid);
   const saludoNombre = cliConocido?.nombre ? ` *${cliConocido.nombre}*` : "";
-  const menuPrincipal = () =>
-    `👋 ¡Hola${saludoNombre}! Bienvenido/a a *${neg}*.\n\n` +
-    "¿En qué podemos ayudarte hoy? _(Responde con el número)_\n\n" +
+  const menuPrincipal = (omitirSaludo = yaSaludado) =>
+    (omitirSaludo
+      ? `📋 *Menú principal · ${neg}*\n\n¿En qué más podemos ayudarte? _(Responde con el número)_\n\n`
+      : `👋 ¡Hola${saludoNombre}! Bienvenido/a a *${neg}*.\n\n¿En qué podemos ayudarte hoy? _(Responde con el número)_\n\n`) +
     "*1.* 📅 Agendar una cita\n" +
     "*2.* ✨ Ver servicios y precios\n" +
     "*3.* 🕒 Consultar horarios\n" +
     "*4.* 📍 Ver ubicación\n" +
     "*5.* 🔄 Gestionar o cancelar mi cita";
 
-  // Permitir volver al menú principal en cualquier momento
+  // Permitir volver al menú principal en cualquier momento (sin repetir el saludo)
   if (/^(menu|inicio|salir|reiniciar)$/.test(q)) {
     bookingFlows.delete(flowKey);
-    return menuPrincipal();
+    return menuPrincipal(true);
   }
 
   // Cancelar flujo en curso
@@ -1509,13 +1510,17 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
 
         // 2. Si es el WhatsApp propio del local (Bot de Reservas): SOLO atiende reservas, servicios, horarios, dirección y agendamiento
         if (esSesionNegocio) {
-          const replyCli = responderClienteLocalDirecto(negocioTel, remitente, texto, jid);
+          const yaSaludadoNeg = conversacionesActivas.has(jid);
+          const replyCli = responderClienteLocalDirecto(negocioTel, remitente, texto, jid, yaSaludadoNeg);
           if (replyCli) {
             const sent = await sock.sendMessage(jid, { text: replyCli });
             if (sent?.key?.id) {
               botSentIds.add(sent.key.id);
               setTimeout(() => botSentIds.delete(sent.key.id), 30000);
             }
+            // Registrar conversación activa por 15 min para no repetir el saludo en mensajes siguientes
+            if (conversacionesActivas.has(jid)) clearTimeout(conversacionesActivas.get(jid));
+            conversacionesActivas.set(jid, setTimeout(() => conversacionesActivas.delete(jid), TIMEOUT_CIERRE_MS));
             cancelarFollowUp(jid);
           }
           continue;
@@ -1523,6 +1528,7 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
 
         // 3. Si es el Bot del sistema Turnix (+57 3015454159): responde cualquier consulta administrativa, soporte, finanzas, inventario, etc.
         try {
+          const yaSaludadoSys = conversacionesActivas.has(jid);
           const res = await fetch(`${TURNIX_API_URL}/api/whatsapp/ask`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1531,6 +1537,7 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
               telefono: remitente,
               negocioTel: "",
               modoCliente: false,
+              yaSaludado: yaSaludadoSys,
               mensaje: texto,
             }),
           });
