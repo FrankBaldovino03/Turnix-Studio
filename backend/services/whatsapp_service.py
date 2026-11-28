@@ -994,56 +994,91 @@ def obtener_sesiones_bot() -> dict:
         return sessions
 
 
+def _responder_cliente_con_gemini(pregunta: str, contexto_local: dict) -> str | None:
+    """Usa Gemini para responder preguntas libres de clientes sobre un negocio específico (servicios, precios, horarios, ubicación)."""
+    try:
+        reload_env()
+    except Exception:
+        pass
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    modelo = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+
+    instrucciones = (
+        "Eres el asistente virtual de WhatsApp del negocio indicado en el JSON. "
+        "Responde en español, amable, natural y breve (formato WhatsApp con *negritas*, sin tablas Markdown). "
+        "REGLA ESTRICTA: NO saludes al inicio de tu respuesta (no digas 'Hola', '¡Hola!', 'Buenos días', 'Buenas tardes', 'Buenas noches' ni 'Bienvenido/a'); ve directo a responder. "
+        "Usa ÚNICAMENTE los datos reales del negocio en el JSON (servicios, precios en COP $, especialistas, horarios y dirección). No inventes precios ni servicios que no estén en el JSON. "
+        "Al final, si aplica, recuérdale brevemente que puede responder *1* para agendar una cita aquí mismo o *Menú* para ver las opciones."
+    )
+
+    body = json.dumps({
+        "system_instruction": {"parts": [{"text": instrucciones}]},
+        "contents": [{
+            "role": "user",
+            "parts": [{
+                "text": f"Datos del negocio (JSON):\n{json.dumps(contexto_local, ensure_ascii=False)}\n\nMensaje del cliente:\n{pregunta}"
+            }],
+        }],
+        "generationConfig": {"temperature": 0.35, "maxOutputTokens": 350},
+    }).encode("utf-8")
+
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            cands = data.get("candidates") or []
+            if not cands:
+                return None
+            parts = ((cands[0].get("content") or {}).get("parts")) or []
+            texto = "".join(p.get("text", "") for p in parts).strip()
+            return _quitar_saludo_inicial(texto) if texto else None
+    except Exception as e:
+        print(f"[Turnix IA Cliente] Error Gemini: {e}")
+        return None
+
+
 def responder_bot_cliente_local(mensaje: str, estado: dict | None) -> str:
-    """Responde automáticamente a los clientes que escriben al WhatsApp del local (horarios, servicios, precios, dirección y link de reservas)."""
+    """Responde automáticamente a los clientes que escriben al WhatsApp del local (horarios, servicios, precios, dirección e IA Gemini)."""
     if not estado or not estado.get("store"):
-        return "¡Hola! Gracias por escribirnos. En un momento te atenderemos."
+        return "Gracias por escribirnos. En un momento te atenderemos."
     q = _norm(mensaje)
     st = estado["store"]
     usr = estado.get("user") or {}
     cfg = st.get("configuracion") or {}
     neg = usr.get("nombre") or "Nuestro Estudio"
     slug = _slugify(neg)
-    link_reservas = f"http://127.0.0.1:5000/reservar/{slug}"
+    base_url = os.getenv("TURNIX_PUBLIC_URL", "").strip().rstrip("/") or "https://turnix-studio-production.up.railway.app"
+    link_reservas = f"{base_url}/reservar/{slug}"
     ubicacion = ", ".join(x for x in [usr.get("direccion"), usr.get("ciudad")] if x) or "Consulta nuestra ubicación"
     servicios = [s for s in (st.get("servicios") or []) if s.get("activo", True) is not False and s.get("nombre")]
+    especialistas = [e for e in (st.get("especialistas") or []) if e.get("activo", True) is not False and e.get("nombre")]
     dias = ", ".join(cfg.get("diasAtencion") or ["Lunes a Sábado"])
     horario = f"{cfg.get('horaAbre', '09:00 AM')} a {cfg.get('horaCierra', '06:00 PM')}"
 
-    if re.search(r"\b(servicio|servicios|precio|precios|catalogo|cuanto cuesta|cuanto vale|tarifa|corte)\b", q) or q == "1":
-        if not servicios:
-            return f"En *{neg}* estamos actualizando nuestro catálogo. Agenda tu cita aquí:\n👉 {link_reservas}"
-        lista = "\n".join(f"• *{s.get('nombre')}*: {_money(s.get('precio'))} ({s.get('duracion') or 45} min)" for s in servicios[:10])
-        return (
-            f"✨ *Servicios de {neg}:*\n\n"
-            f"{lista}\n\n"
-            f"📅 *Reserva tu cita en línea aquí:*\n👉 {link_reservas}"
-        )
-
-    if re.search(r"\b(horario|horarios|hora|abren|cierran|abierto|dias|atencion)\b", q) or q == "2":
-        return (
-            f"🕒 *Horario de atención de {neg}:*\n"
-            f"• *Días:* {dias}\n"
-            f"• *Horario:* {horario}\n"
-            f"• *Dirección:* {ubicacion}\n\n"
-            f"📅 *Agenda tu cita aquí:*\n👉 {link_reservas}"
-        )
-
-    if re.search(r"\b(direccion|ubicacion|donde quedan|donde estan|llegar|local)\b", q) or q == "3":
-        return (
-            f"📍 *Ubicación de {neg}:*\n"
-            f"{ubicacion}\n\n"
-            f"🕒 *Horario:* {dias} ({horario})\n"
-            f"📅 *Reserva tu cita aquí:*\n👉 {link_reservas}"
-        )
+    contexto_local = {
+        "negocio": neg,
+        "categoria": usr.get("vertical") or "",
+        "ubicacion": ubicacion,
+        "diasAtencion": dias,
+        "horario": horario,
+        "linkReservas": link_reservas,
+        "especialistas": [e.get("nombre") for e in especialistas[:12]],
+        "servicios": [
+            {"nombre": s.get("nombre"), "precioCOP": s.get("precio"), "duracionMin": s.get("duracion") or 45}
+            for s in servicios[:20]
+        ],
+    }
+    resp_ia = _responder_cliente_con_gemini(mensaje, contexto_local)
+    if resp_ia:
+        return resp_ia
 
     return (
-        f"👋 ¡Hola! Bienvenido/a al WhatsApp oficial de *{neg}*.\n\n"
-        f"📅 *Para agendar tu cita en línea sin filas entra aquí:*\n👉 {link_reservas}\n\n"
-        "También puedes responder con un número:\n"
-        "*1.* Ver servicios y precios\n"
-        "*2.* Horario de atención\n"
-        "*3.* Dirección del local"
+        f"En *{neg}* puedes responder *1* para agendar una cita, *2* para ver servicios y precios, "
+        f"*3* para consultar horarios o *Menú* para ver todas las opciones."
     )
 
 
@@ -1503,17 +1538,23 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
 
     instrucciones = (
-        "Eres Turnix Asistente, el bot oficial de WhatsApp de Turnix (software de gestión para barberías, salones, estéticas y spas en Colombia). "
-        "Responde siempre en español, de forma clara, amable y concisa (formato WhatsApp con *negritas*, sin tablas Markdown). "
+        "Eres Turnix Asistente, el asistente oficial con IA de *Turnix Studio* (software todo en uno para barberías, salones de belleza, estudios de uñas, estéticas y spas en Colombia). "
+        "Tu misión es entender y responder con claridad CUALQUIER pregunta sobre cómo usar el sistema Turnix Studio, sus módulos, planes, configuración o los datos reales del negocio del usuario. "
+        "Responde siempre en español, de forma natural, útil, amable y concisa (formato WhatsApp con *negritas* y viñetas simples, sin tablas Markdown). "
         "REGLA ESTRICTA DE CONVERSACIÓN: NO saludes al inicio de tus respuestas (no digas 'Hola', '¡Hola!', 'Buenos días', 'Buenas tardes', 'Buenas noches' ni 'Bienvenido/a'); el saludo es únicamente para la bienvenida inicial, así que ve directo a la respuesta. "
         "Usa pesos colombianos ($ COP). "
-        "Tienes el resumen en tiempo real del negocio en JSON; si te preguntan datos del negocio usa SOLO esos datos reales sin inventar cifras. "
-        "Si te hacen una pregunta general de cómo usar Turnix o cualquier otra consulta general, respóndela con precisión y utilidad. "
-        "Recuerda estas reglas de Turnix: "
-        "- Cierre de caja: se abre con el saldo acumulado de días anteriores, separa Nequi/Transferencias del efectivo esperado, exige nota si falta efectivo, notifica 10 min antes del cierre, bloquea cerrar sesión sin cerrar caja, queda en $ 0 al cerrarse y no se revierte. "
-        "- Ganancias del local (Finanzas → Ganancias del local): muestra Día, Semana, Mes y Año calculando Ingresos totales - Comisiones de especialistas - Gastos del local. "
-        "- Recordatorios de clientes: cada 15 días; el cliente puede responder 1 por WhatsApp para agendar ahí mismo. "
-        "- Registro y recuperación de clave: envío de código de 6 dígitos al correo."
+        "Si el JSON trae datos reales del negocio, úsalos con exactitud sin inventar cifras. Si el usuario aún no tiene un negocio sincronizado, responde normalmente sobre cómo funciona Turnix Studio y cómo empezar gratis. "
+        "Conocimiento completo de Turnix Studio:\n"
+        "- *Prueba gratis y Planes*: 15 días gratis sin tarjeta de crédito; Plan Premium con activación por Nequi desde el módulo *Suscripción*.\n"
+        "- *Agenda y Tablero Kanban*: gestiona citas en 5 estados (Agendadas, En progreso, Completadas, Pagadas, Canceladas) + vista Calendario por especialista, citas de cortesía y creación rápida.\n"
+        "- *Enlace público de reservas* (`/reservar/nombre-del-negocio`): los clientes reservan 24/7 sin crear cuenta eligiendo servicio, especialista, fecha y hora disponible; reciben confirmación por correo y WhatsApp.\n"
+        "- *Bot de WhatsApp del local*: se conecta escaneando un QR en *Configuración → Editar perfil → Conectar Bot de reservas*; atiende reservas 24/7, cancelaciones, servicios, horarios, ubicación, recordatorios 20 min antes y re-agendamiento automático cada 15 días.\n"
+        "- *Nómina y Comisiones*: calcula automáticamente la comisión por servicio de cada especialista, soporta periodos de pago, bonos/descuentos e historial.\n"
+        "- *Equipo y Portal del Especialista* (`/trabajador`): cada especialista tiene su propio acceso para ver sus citas del día, notificaciones de hoy, horario, ganancias acumuladas, perfil y tema visual.\n"
+        "- *Finanzas y Cierre de Caja*: registra ingresos, gastos y ventas de productos; el cierre de caja arranca con el saldo acumulado, separa Nequi/Transferencias del efectivo, pide nota si falta efectivo, avisa 10 min antes del cierre, bloquea cerrar sesión sin cerrar caja y no se revierte. En *Finanzas → Ganancias del local* se ve Día/Semana/Mes/Año (Ingresos - Comisiones - Gastos).\n"
+        "- *Productos e Inventario*: gestión de categorías, stock, alertas de stock bajo y registro de ventas.\n"
+        "- *Clientes y Reseñas*: historial, recordatorios cada 15 días y encuestas automáticas de 1 a 5 estrellas.\n"
+        "- *Configuración y Seguridad*: horarios, portafolio, temas y modo claro/oscuro, verificación de cuenta y recuperación de contraseña por código de 6 dígitos al correo, nombre del negocio inmutable tras crear la cuenta y cumplimiento de Ley 1581 de 2012 (SIC Colombia)."
     )
 
     body = json.dumps({
@@ -1526,7 +1567,7 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
         }],
         "generationConfig": {
             "temperature": 0.4,
-            "maxOutputTokens": 450,
+            "maxOutputTokens": 600,
         },
     }).encode("utf-8")
 
@@ -1565,6 +1606,12 @@ def responder_asistente_turnix(pregunta: str, estado: dict | None, ya_saludado: 
         )
 
     if not estado or not estado.get("store"):
+        resp_ia_general = _responder_con_gemini(
+            pregunta,
+            {"estadoCuenta": "sin_negocio_vinculado", "nota": "Responde sobre el sistema Turnix Studio o guía al usuario para vincular su número en Configuración → Editar perfil."},
+        )
+        if resp_ia_general:
+            return resp_ia_general
         return (
             "Aún no tengo datos sincronizados de tu negocio. "
             "Abre Turnix en tu navegador, guarda tu número en *Configuración → Editar perfil* y vuelve a escribirme."

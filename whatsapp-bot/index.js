@@ -1271,11 +1271,8 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
     return menuPrincipal();
   }
 
-  // Mensaje de respaldo para texto no reconocido
-  return (
-    "🤔 No logré procesar ese mensaje _(actualmente solo puedo leer texto)_.\n" +
-    "Por favor, selecciona una de las opciones disponibles o escribe *Menú* para volver al inicio."
-  );
+  // Devolver null para que Gemini IA responda preguntas libres con los datos reales del negocio
+  return null;
 }
 
 async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = false) {
@@ -1508,10 +1505,31 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
           continue;
         }
 
-        // 2. Si es el WhatsApp propio del local (Bot de Reservas): SOLO atiende reservas, servicios, horarios, dirección y agendamiento
+        // 2. Si es el WhatsApp propio del local (Bot de Reservas): atiende flujos de reserva + respaldo inteligente con Gemini IA
         if (esSesionNegocio) {
           const yaSaludadoNeg = conversacionesActivas.has(jid);
-          const replyCli = responderClienteLocalDirecto(negocioTel, remitente, texto, jid, yaSaludadoNeg);
+          let replyCli = responderClienteLocalDirecto(negocioTel, remitente, texto, jid, yaSaludadoNeg);
+          if (!replyCli) {
+            try {
+              const resCli = await fetch(`${TURNIX_API_URL}/api/whatsapp/ask`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  from: remitente,
+                  telefono: remitente,
+                  negocioTel,
+                  modoCliente: true,
+                  yaSaludado: yaSaludadoNeg,
+                  mensaje: texto,
+                }),
+              });
+              const dataCli = await resCli.json();
+              replyCli = dataCli?.reply || null;
+            } catch (_) {}
+          }
+          if (!replyCli) {
+            replyCli = "Por favor, selecciona una de las opciones disponibles o escribe *Menú* para ver todas las opciones.";
+          }
           if (replyCli) {
             const sent = await sock.sendMessage(jid, { text: replyCli });
             if (sent?.key?.id) {
