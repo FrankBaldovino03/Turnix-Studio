@@ -9,7 +9,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 IS_VERCEL = bool(os.getenv("VERCEL"))
-DATA_PATH = (Path("/tmp/turnix_data") if IS_VERCEL else (BACKEND_DIR / "data")) / "assistant_state.json"
+_CUSTOM_DATA_DIR = os.getenv("TURNIX_DATA_DIR", "").strip()
+DATA_DIR = Path(_CUSTOM_DATA_DIR) if _CUSTOM_DATA_DIR else (Path("/tmp/turnix_data") if IS_VERCEL else (BACKEND_DIR / "data"))
+DATA_PATH = DATA_DIR / "assistant_state.json"
 ENV_PATH = BACKEND_DIR / ".env"
 
 

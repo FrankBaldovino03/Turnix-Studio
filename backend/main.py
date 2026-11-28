@@ -48,4 +48,6 @@ def _loop_recordatorios_correo():
 
 if __name__ == "__main__":
     threading.Thread(target=_loop_recordatorios_correo, daemon=True).start()
-    app.run(host="127.0.0.1", debug=False, use_reloader=False, threaded=True, port=5000)
+    port = int(os.getenv("PORT", "5000"))
+    host = os.getenv("HOST", "0.0.0.0" if os.getenv("PORT") else "127.0.0.1")
+    app.run(host=host, debug=False, use_reloader=False, threaded=True, port=port)

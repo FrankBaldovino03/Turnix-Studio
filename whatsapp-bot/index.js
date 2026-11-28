@@ -17,11 +17,18 @@ process.on("uncaughtException", err => {
   console.error("Aviso Baileys (uncaughtException):", err?.message || err);
 });
 
-const TURNIX_API_URL = process.env.TURNIX_API_URL || "http://127.0.0.1:5000";
-const STATE_JSON_PATH = path.join(__dirname, "..", "backend", "data", "assistant_state.json");
-const DEFAULT_AUTH_DIR = path.join(__dirname, "auth_info");
-const SESSIONS_ROOT = path.join(__dirname, "sessions");
-const QR_PNG_PATH = process.env.QR_PNG_PATH || path.join(__dirname, "qr_whatsapp.png");
+const TURNIX_API_URL = process.env.TURNIX_API_URL || `http://127.0.0.1:${process.env.PORT || 5000}`;
+const CUSTOM_DATA_DIR = (process.env.TURNIX_DATA_DIR || "").trim();
+const STATE_JSON_PATH = CUSTOM_DATA_DIR
+  ? path.join(CUSTOM_DATA_DIR, "assistant_state.json")
+  : path.join(__dirname, "..", "backend", "data", "assistant_state.json");
+const DEFAULT_AUTH_DIR = CUSTOM_DATA_DIR
+  ? path.join(CUSTOM_DATA_DIR, "whatsapp", "auth_info")
+  : path.join(__dirname, "auth_info");
+const SESSIONS_ROOT = CUSTOM_DATA_DIR
+  ? path.join(CUSTOM_DATA_DIR, "whatsapp", "sessions")
+  : path.join(__dirname, "sessions");
+const QR_PNG_PATH = process.env.QR_PNG_PATH || (CUSTOM_DATA_DIR ? path.join(CUSTOM_DATA_DIR, "whatsapp", "qr_whatsapp.png") : path.join(__dirname, "qr_whatsapp.png"));
 const TIMEOUT_CIERRE_MS = 15 * 60 * 1000; // 15 minutos
 const TIMEOUT_RESOLVI_DUDA_MS = 30 * 1000; // 30 segundos
 
