@@ -1148,30 +1148,80 @@ def enviar_correo_recordatorio(
     ubicacion: str,
 ) -> tuple[bool, str]:
     smtp_user, smtp_pass, smtp_host, smtp_port = _cargar_smtp_env()
-    if not smtp_user or not smtp_pass:
-        print(f"[Correo Recordatorio] SMTP_USER / SMTP_PASS no configurados en backend/.env (destino: {destino_email})")
-        return False, "SMTP no configurado"
-
-    hora_ini = _fmt_hora12(cita.get("hora", ""))
-    msg = EmailMessage()
-    msg["Subject"] = f"🔔 Recordatorio: Tu cita en {negocio_nombre} es en 20 minutos"
-    msg["From"] = f"{negocio_nombre} · Turnix <{smtp_user}>"
-    msg["To"] = destino_email
-    msg.set_content(
+    hora_ini = _fmt_hora12_upper(cita.get("hora", ""))
+    asunto = f"🔔 Recordatorio: Tu cita en {negocio_nombre} es en 20 minutos"
+    text_body = (
         f"Hola {cliente_nombre},\n\n"
         f"Te recordamos que tu cita de {cita.get('servicio')} con {cita.get('especialista')} "
         f"en {negocio_nombre} comienza en 20 minutos ({hora_ini}).\n"
         f"Dirección: {ubicacion}\n\n"
         "⏰ Recuerda estar 15 minutos antes en el local para atenderte a tiempo. ¡Te esperamos!"
     )
+    html_body = f"""
+    <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:520px;margin:0 auto;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff;color:#0f172a;">
+      <div style="background:linear-gradient(100deg,#16a8c7,#267bc7,#4353b3);color:#ffffff;padding:22px;text-align:center;">
+        <div style="font-size:13px;opacity:0.9;margin-bottom:4px;">RECORDATORIO DE CITA</div>
+        <h2 style="margin:0;font-size:21px;">{negocio_nombre}</h2>
+      </div>
+      <div style="padding:24px;">
+        <p style="margin:0 0 14px;font-size:15px;">Hola <strong>{cliente_nombre}</strong>, te recordamos que tu cita comienza en <strong>20 minutos</strong>:</p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;font-size:14px;line-height:1.7;">
+          <div><strong>Servicio:</strong> {cita.get('servicio')}</div>
+          <div><strong>Especialista:</strong> {cita.get('especialista')}</div>
+          <div><strong>Hora:</strong> {hora_ini}</div>
+          <div><strong>Dirección:</strong> {ubicacion}</div>
+        </div>
+        <p style="margin:16px 0 0;font-size:13px;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;">
+          ⏰ Recuerda llegar <strong>15 minutos antes</strong> para atenderte a tiempo. ¡Te esperamos!
+        </p>
+      </div>
+    </div>
+    """
+
+    # 1. Google Apps Script HTTPS (puerto 443, funciona en Railway)
+    if os.getenv("MAIL_WEBHOOK_URL", "").strip():
+        ok_w, det_w = _enviar_via_apps_script_https(
+            destino_email, asunto, html_body, text_body, from_name=f"{negocio_nombre} · Turnix"
+        )
+        if ok_w:
+            print(f"[Correo Recordatorio] Enviado vía Apps Script a {destino_email}")
+            return True, "Recordatorio enviado"
+        print(f"[Correo Recordatorio] Apps Script falló: {det_w}")
+
+    # 2. Brevo API HTTPS (puerto 443)
+    if os.getenv("BREVO_API_KEY", "").strip():
+        ok_b, det_b = _enviar_via_brevo_https(destino_email, asunto, html_body, text_body, smtp_user)
+        if ok_b:
+            print(f"[Correo Recordatorio] Enviado vía Brevo a {destino_email}")
+            return True, "Recordatorio enviado"
+        print(f"[Correo Recordatorio] Brevo falló: {det_b}")
+
+    # 3. Respaldo SMTP directo (587 / 465)
+    if not smtp_user or not smtp_pass:
+        print(f"[Correo Recordatorio] Sin transporte configurado para {destino_email}")
+        return False, "SMTP no configurado"
+
+    msg = EmailMessage()
+    msg["Subject"] = asunto
+    msg["From"] = f"{negocio_nombre} · Turnix <{smtp_user}>"
+    msg["To"] = destino_email
+    msg.set_content(text_body)
+    msg.add_alternative(html_body, subtype="html")
     try:
-        with smtplib.SMTP(smtp_host, smtp_port, timeout=12) as server:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
             server.starttls()
             server.login(smtp_user, smtp_pass)
             server.send_message(msg)
         return True, "Recordatorio enviado"
-    except Exception as e:
-        return False, str(e)
+    except Exception as e1:
+        try:
+            with smtplib.SMTP_SSL(smtp_host, 465, timeout=10) as server:
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+            return True, "Recordatorio enviado"
+        except Exception as e2:
+            print(f"[Correo Recordatorio] Error SMTP ({destino_email}): {e1} / {e2}")
+            return False, str(e1)
 
 
 def enviar_correo_confirmacion(
@@ -1183,64 +1233,90 @@ def enviar_correo_confirmacion(
     codigo: str,
 ) -> tuple[bool, str]:
     smtp_user, smtp_pass, smtp_host, smtp_port = _cargar_smtp_env()
-    if not smtp_user or not smtp_pass:
-        print(f"[Correo Confirmación] SMTP_USER / SMTP_PASS no configurados en backend/.env (destino: {destino_email})")
-        return False, "SMTP_USER / SMTP_PASS no configurados en .env"
 
-    hora_ini = _fmt_hora12(cita.get("hora", ""))
-    hora_fin = _fmt_hora12(cita.get("horaFin", ""))
+    hora_ini = _fmt_hora12_upper(cita.get("hora", ""))
+    fecha_bonita = _fmt_dia_fecha_es(cita.get("fecha", ""))
     precio_txt = _money(cita.get("precio", 0))
+    asunto = f"✅ Tu cita en {negocio_nombre} está confirmada ({codigo})"
 
-    msg = EmailMessage()
-    msg["Subject"] = f"Reserva confirmada en {negocio_nombre} ({codigo})"
-    msg["From"] = f"{negocio_nombre} · Turnix <{smtp_user}>"
-    msg["To"] = destino_email
-    msg.set_content(
-        f"Hola {cliente_nombre},\n\n"
-        f"Tu reserva en {negocio_nombre} ha sido confirmada.\n"
-        f"Código: {codigo}\n"
-        f"Servicio: {cita.get('servicio')} ({precio_txt})\n"
-        f"Profesional: {cita.get('especialista')}\n"
-        f"Fecha: {cita.get('fecha')}\n"
-        f"Horario: {hora_ini} - {hora_fin}\n"
-        f"Dirección: {ubicacion}\n\n"
-        "⏰ Importante: Por favor recuerda llegar 15 minutos antes de tu hora agendada. "
-        "Te enviaremos un recordatorio 20 minutos antes de tu cita.\n\n"
+    text_body = (
+        f"Hola {cliente_nombre}, ¡tu cita en {negocio_nombre} está confirmada!\n\n"
+        f"Servicio: {cita.get('servicio')} ({precio_txt} COP)\n"
+        f"Especialista: {cita.get('especialista')}\n"
+        f"Fecha y Hora: {fecha_bonita} · {hora_ini}\n"
+        f"Ubicación: {ubicacion}\n"
+        f"Código de reserva: {codigo}\n\n"
+        "⏰ Te sugerimos llegar 15 minutos antes. Recibirás un recordatorio automático 20 minutos antes de tu cita.\n\n"
         "¡Te esperamos!"
     )
-    msg.add_alternative(
-        f"""
-        <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:520px;margin:0 auto;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff;color:#0f172a;">
-          <div style="background:linear-gradient(100deg,#16a8c7,#267bc7,#4353b3);color:#ffffff;padding:24px;text-align:center;">
-            <div style="font-size:13px;opacity:0.9;margin-bottom:4px;">RESERVA CONFIRMADA · {codigo}</div>
-            <h2 style="margin:0;font-size:22px;">{negocio_nombre}</h2>
-          </div>
-          <div style="padding:24px;">
-            <p style="margin:0 0 16px;font-size:15px;">Hola <strong>{cliente_nombre}</strong>, tu cita quedó agendada con éxito:</p>
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;font-size:14px;line-height:1.7;">
-              <div><strong>Servicio:</strong> {cita.get('servicio')} ({precio_txt})</div>
-              <div><strong>Profesional:</strong> {cita.get('especialista')}</div>
-              <div><strong>Fecha:</strong> {cita.get('fecha')}</div>
-              <div><strong>Horario:</strong> {hora_ini} – {hora_fin}</div>
-              <div><strong>Dirección:</strong> {ubicacion}</div>
-            </div>
-            <div style="margin-top:14px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:13px;color:#1e40af;">
-              ⏰ <strong>Importante:</strong> Por favor recuerda estar <strong>15 minutos antes</strong> de tu hora agendada. Te enviaremos un recordatorio automático 20 minutos antes de tu cita.
-            </div>
-            <p style="margin:18px 0 0;font-size:13px;color:#64748b;text-align:center;">¡Te esperamos! · Agenda impulsada por Turnix</p>
-          </div>
+    html_body = f"""
+    <div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;max-width:520px;margin:0 auto;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#ffffff;color:#0f172a;">
+      <div style="background:linear-gradient(100deg,#16a8c7,#267bc7,#4353b3);color:#ffffff;padding:24px;text-align:center;">
+        <div style="font-size:13px;opacity:0.9;margin-bottom:4px;">RESERVA CONFIRMADA · {codigo}</div>
+        <h2 style="margin:0;font-size:22px;">{negocio_nombre}</h2>
+      </div>
+      <div style="padding:24px;">
+        <p style="margin:0 0 16px;font-size:15px;">✅ <strong>{cliente_nombre}</strong>, ¡tu cita está confirmada!</p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;font-size:14px;line-height:1.7;">
+          <div><strong>Servicio:</strong> {cita.get('servicio')} ({precio_txt} COP)</div>
+          <div><strong>Especialista:</strong> {cita.get('especialista')}</div>
+          <div><strong>Fecha y Hora:</strong> {fecha_bonita} · {hora_ini}</div>
+          <div><strong>Ubicación:</strong> {ubicacion}</div>
         </div>
-        """,
-        subtype="html",
-    )
+        <div style="margin-top:14px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:13px;color:#1e40af;">
+          ⏰ <strong>Importante:</strong> Te sugerimos llegar <strong>15 minutos antes</strong>. Recibirás un recordatorio automático 20 minutos antes de tu cita.
+        </div>
+        <p style="margin:18px 0 0;font-size:13px;color:#64748b;text-align:center;">¡Te esperamos! · Agenda impulsada por Turnix</p>
+      </div>
+    </div>
+    """
+
+    # 1. Google Apps Script HTTPS (puerto 443, funciona en Railway)
+    if os.getenv("MAIL_WEBHOOK_URL", "").strip():
+        ok_w, det_w = _enviar_via_apps_script_https(
+            destino_email, asunto, html_body, text_body, from_name=f"{negocio_nombre} · Turnix"
+        )
+        if ok_w:
+            print(f"[Correo Confirmación] Enviado vía Apps Script a {destino_email}")
+            return True, "Correo enviado vía HTTPS"
+        print(f"[Correo Confirmación] Apps Script falló ({destino_email}): {det_w}")
+
+    # 2. Brevo API HTTPS (puerto 443)
+    if os.getenv("BREVO_API_KEY", "").strip():
+        ok_b, det_b = _enviar_via_brevo_https(destino_email, asunto, html_body, text_body, smtp_user)
+        if ok_b:
+            print(f"[Correo Confirmación] Enviado vía Brevo a {destino_email}")
+            return True, "Correo enviado vía Brevo"
+        print(f"[Correo Confirmación] Brevo falló ({destino_email}): {det_b}")
+
+    # 3. Respaldo SMTP directo (587 / 465)
+    if not smtp_user or not smtp_pass:
+        print(f"[Correo Confirmación] Sin transporte configurado (destino: {destino_email})")
+        return False, "SMTP_USER / SMTP_PASS no configurados en .env"
+
+    msg = EmailMessage()
+    msg["Subject"] = asunto
+    msg["From"] = f"{negocio_nombre} · Turnix <{smtp_user}>"
+    msg["To"] = destino_email
+    msg.set_content(text_body)
+    msg.add_alternative(html_body, subtype="html")
     try:
-        with smtplib.SMTP(smtp_host, smtp_port, timeout=12) as server:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
             server.starttls()
             server.login(smtp_user, smtp_pass)
             server.send_message(msg)
+        print(f"[Correo Confirmación] Enviado vía SMTP 587 a {destino_email}")
         return True, "Correo enviado"
-    except Exception as e:
-        return False, str(e)
+    except Exception as e1:
+        try:
+            with smtplib.SMTP_SSL(smtp_host, 465, timeout=10) as server:
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+            print(f"[Correo Confirmación] Enviado vía SMTP 465 a {destino_email}")
+            return True, "Correo enviado"
+        except Exception as e2:
+            print(f"[Correo Confirmación] Error SMTP ({destino_email}): {e1} / {e2}")
+            return False, str(e1)
 
 
 def _enviar_via_apps_script_https(
