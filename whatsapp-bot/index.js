@@ -496,7 +496,23 @@ function calcularHorariosDisponibles(st, fechaISO, espNombre, durSvc, desdeMinFi
   const citas = [...(st.citas || []), ...(st.publicQueue || [])];
   const slots = [];
 
-  for (let m = iniMin; m + dur <= finMin; m += 30) {
+  // Candidatos cada 15 min + horas exactas en las que termina cada cita del día (ej. 8:45, 9:35, 10:00)
+  const candidatosSet = new Set();
+  for (let m = iniMin; m + dur <= finMin; m += 15) {
+    candidatosSet.add(m);
+  }
+  citas.forEach(c => {
+    if (!c || c.fecha !== fechaISO || c.estado === "cancelada") return;
+    const hf = String(c.horaFin || "").slice(0, 5);
+    if (hf.includes(":")) {
+      const [hh, mm] = hf.split(":").map(Number);
+      const finC = (hh || 0) * 60 + (mm || 0);
+      if (finC >= iniMin && finC + dur <= finMin) candidatosSet.add(finC);
+    }
+  });
+  const candidatos = [...candidatosSet].sort((a, b) => a - b);
+
+  for (const m of candidatos) {
     if (esHoy && m <= col.horaMin) continue;
     if (desdeMinFiltro !== null && m < desdeMinFiltro) continue;
 

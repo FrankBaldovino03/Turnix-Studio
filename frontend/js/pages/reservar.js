@@ -349,7 +349,19 @@
     const listaEsps = pubData.especialistas || [];
     const disponibles = [];
     if (negAbierto) {
-      for (let m = iniMin; m + durSvc <= finMin; m += 30) {
+      // Construir horarios candidatos cada 15 min + horas exactas de finalización de citas existentes (ej. 8:45, 9:35, 10:00)
+      const candidatosSet = new Set();
+      for (let m = iniMin; m + durSvc <= finMin; m += 15) {
+        candidatosSet.add(m);
+      }
+      ocupadasDia.forEach(o => {
+        if (o.fin >= iniMin && o.fin + durSvc <= finMin) {
+          candidatosSet.add(o.fin);
+        }
+      });
+      const candidatos = [...candidatosSet].sort((a, b) => a - b);
+
+      for (const m of candidatos) {
         if (esHoy && m <= minAhora) continue;
         if (turnosNegocioDia) {
           const trN = turnosNegocioDia;
