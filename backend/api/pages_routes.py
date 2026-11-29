@@ -10,7 +10,11 @@ pages_bp = Blueprint("pages", __name__)
 
 def _serve_page(filename: str):
     static_dir = current_app.static_folder or str(FRONTEND_DIR)
-    return send_from_directory(static_dir, filename)
+    resp = send_from_directory(static_dir, filename)
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    resp.headers["Pragma"] = "no-cache"
+    resp.headers["Expires"] = "0"
+    return resp
 
 
 @pages_bp.get("/")

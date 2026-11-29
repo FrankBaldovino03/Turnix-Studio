@@ -163,7 +163,6 @@
         return true;
       });
 
-    if (!selServicio) selServicio = list[0];
     $("pub-services-grid").innerHTML = filtrados.length
       ? filtrados.map(({ s, origIdx }) => `
         <button type="button" class="pub-svc-card ${selServicio?.nombre === s.nombre ? "active" : ""}" data-svc-idx="${origIdx}">
