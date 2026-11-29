@@ -761,16 +761,10 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
           const horarioTxt = `${fmtHora12(nuevaCita.hora)} – ${fmtHora12(nuevaCita.horaFin)}`;
           const telCliFmt = tel10 ? `+57 ${tel10}` : "No registrado";
           const msgEsp =
-            `📅 *¡Nueva reserva agendada contigo en ${neg}!*\n` +
-            `Código: *${codigo}*\n\n` +
-            `Hola *${espObj.nombre || nuevaCita.especialista}*, tienes una nueva cita asignada:\n` +
+            `📅 *Nueva cita*\n` +
             `• *Cliente:* ${nuevaCita.cliente}\n` +
-            `• *WhatsApp cliente:* ${telCliFmt}\n` +
-            `• *Servicio:* ${nuevaCita.servicio} (${moneyCop(precio)})\n` +
-            `• *Fecha:* ${nuevaCita.fecha}\n` +
-            `• *Horario:* ${horarioTxt}\n` +
-            `• *Canal:* Bot de WhatsApp\n\n` +
-            `✨ _Notificación exclusiva de tus reservas en Turnix._`;
+            `• *Servicio:* ${nuevaCita.servicio}\n` +
+            `• *Hora:* ${fmtHora12Upper(nuevaCita.hora)}`;
           db.whatsapp_outbox = Array.isArray(db.whatsapp_outbox) ? db.whatsapp_outbox : [];
           db.whatsapp_outbox.push({
             id: `esp-notif-${id}`,

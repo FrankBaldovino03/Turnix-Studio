@@ -173,26 +173,12 @@ def _encolar_notificacion_especialista_cita(
     origen_map = {"enlace": "Reserva en línea", "whatsapp": "Bot de WhatsApp", "local": "Agenda del local"}
     origen_txt = origen_map.get(str(cita.get("origen") or "").lower(), "Agenda Turnix")
 
-    lineas = [
-        f"📅 *¡Nueva reserva agendada contigo en {neg_nombre}!*",
-    ]
-    if cod_txt:
-        lineas.append(f"Código: *{cod_txt}*")
-    lineas.extend([
-        "",
-        f"Hola *{nom_esp}*, tienes una nueva cita asignada:",
-        f"• *Cliente:* {cliente_nom}",
-        f"• *WhatsApp cliente:* {tel_cli_fmt}",
-        f"• *Servicio:* {serv_nom} ({_money(precio_val)})",
-        f"• *Fecha:* {fecha_c}",
-        f"• *Horario:* {horario_txt}",
-        f"• *Canal:* {origen_txt}",
-    ])
-    notas_c = str(cita.get("notas") or "").strip()
-    if notas_c:
-        lineas.append(f"• *Notas:* {notas_c}")
-    lineas.append("\n✨ _Notificación exclusiva de tus reservas en Turnix._")
-    mensaje_esp = "\n".join(lineas)
+    mensaje_esp = (
+        f"📅 *Nueva cita*\n"
+        f"• *Cliente:* {cliente_nom}\n"
+        f"• *Servicio:* {serv_nom}\n"
+        f"• *Hora:* {hora_ini_12}"
+    )
 
     num_wa_esp = f"57{tel_esp_10}"
     db.setdefault("whatsapp_outbox", []).append({
