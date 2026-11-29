@@ -1628,9 +1628,12 @@ def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False)
         "- *Plan Básico ($ 40.000 COP/mes)*: ideal para independientes o negocios de *1 a 2 trabajadores*.\n"
         "- *Plan Premium ($ 59.900 COP/mes)*: ideal para negocios con *3 o más trabajadores* (trabajadores ilimitados, Bot de WhatsApp 24/7 en el propio número del negocio, nómina y comisiones automáticas, portal propio para cada trabajador, cierre de caja, inventario y recordatorios de 15 días).\n"
         "REGLAS DE VENTA:\n"
-        "1. Si el cliente te dice su tipo de negocio y número de trabajadores (ej. 'barbería con 3 trabajadores'), recomiéndale de una vez el plan que mejor le conviene (*Plan Básico* si son 1-2 trabajadores o *Plan Premium* si son 3 o más) con su precio exacto en COP, dile que empieza con *15 días totalmente gratis* sin tarjeta y dale 3 beneficios concretos aplicados a su negocio.\n"
-        f"2. Invítalo a activar sus 15 días gratis en 2 minutos aquí: {link_registro}\n"
-        "3. Cierra siempre con una pregunta corta de cierre para mantenerlo enganchado (ej. '¿Te ayudo a crear tu cuenta de prueba ahora mismo para que hoy mismo quedes recibiendo reservas?')."
+        "1. Siempre presenta *ambos planes* adaptados al tipo de establecimiento del cliente (barbería, salón, uñas o spa), indicando claramente cuál le conviene más según cuántos *trabajadores* tenga:\n"
+        "   • *Plan Básico ($ 40.000 COP/mes)*: para establecimientos de 1 a 2 trabajadores.\n"
+        "   • *Plan Premium ($ 59.900 COP/mes)*: para establecimientos con 3 o más trabajadores (o cualquier negocio que quiera Bot de WhatsApp 24/7 en su propio número, nómina automática y trabajadores ilimitados).\n"
+        "2. Destaca siempre que en cualquiera de los dos planes empieza con *15 días 100% GRATIS* sin tarjeta de crédito y sin permanencia.\n"
+        f"3. Invítalo a activar sus 15 días gratis en 2 minutos aquí: {link_registro}\n"
+        "4. Cierra siempre con una pregunta corta de cierre para mantenerlo enganchado (ej. '¿Cuál de los dos planes se ajusta mejor a tu negocio? Si quieres te ayudo a activar tus 15 días gratis ahora mismo 😊')."
     )
 
     body = json.dumps({
@@ -1677,9 +1680,11 @@ def _mensaje_bienvenida_comercial(ya_saludado: bool = False) -> str:
         "📅 *Reservas online 24/7* sin que tus clientes creen cuenta.\n"
         "🤖 *Bot de WhatsApp en tu propio número* que agenda, recuerda citas y recupera clientes cada 15 días.\n"
         "💸 *Nómina, comisiones y cierre de caja* calculados al instante.\n\n"
-        "🎁 Empiezas con *15 días totalmente GRATIS* (sin tarjeta de crédito) y luego eliges el plan ideal desde *$ 40.000 COP/mes*:\n"
-        f"👉 {link_registro}\n\n"
-        "Cuéntame, ¿qué tipo de negocio tienes y cuántos trabajadores manejas? Así te recomiendo el mejor plan y te muestro cómo Turnix Studio te ahorra horas cada semana 😊"
+        "Tenemos *2 planes* según el tamaño de tu establecimiento *(ambos inician con 15 días 100% GRATIS sin tarjeta)*:\n"
+        "⭐ *Plan Básico ($ 40.000 COP/mes)*: ideal para independientes o locales de *1 a 2 trabajadores*.\n"
+        "🚀 *Plan Premium ($ 59.900 COP/mes)*: ideal para locales con *3 o más trabajadores* (trabajadores ilimitados, Bot de WhatsApp 24/7, nómina y cierre de caja completo).\n\n"
+        f"🎁 Activa tus *15 días gratis* aquí:\n👉 {link_registro}\n\n"
+        "Cuéntame, ¿qué tipo de establecimiento tienes y cuántos trabajadores manejas? Así te digo cuál de los dos planes se ajusta mejor a tu negocio 😊"
     )
 
 
