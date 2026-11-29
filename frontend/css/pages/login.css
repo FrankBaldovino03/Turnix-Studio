@@ -941,6 +941,11 @@ html, body {
   color: #dc2626;
 }
 
+.pw-match-badge[hidden],
+.pw-strength-box[hidden] {
+  display: none !important;
+}
+
 /* Casillas legales en Registro */
 .legal-consent-box {
   margin: 14px 0 18px;
