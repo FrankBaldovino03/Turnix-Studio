@@ -1023,7 +1023,11 @@ def _responder_cliente_con_gemini(pregunta: str, contexto_local: dict) -> str | 
                 "text": f"Datos del negocio (JSON):\n{json.dumps(contexto_local, ensure_ascii=False)}\n\nMensaje del cliente:\n{pregunta}"
             }],
         }],
-        "generationConfig": {"temperature": 0.35, "maxOutputTokens": 350},
+        "generationConfig": {
+            "temperature": 0.35,
+            "maxOutputTokens": 700,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }).encode("utf-8")
 
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
@@ -1567,7 +1571,8 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
         }],
         "generationConfig": {
             "temperature": 0.4,
-            "maxOutputTokens": 600,
+            "maxOutputTokens": 900,
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }).encode("utf-8")
 
@@ -1604,7 +1609,7 @@ def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False)
     modelo = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
     base_url = os.getenv("TURNIX_PUBLIC_URL", "").strip().rstrip("/") or "https://turnix-studio-production.up.railway.app"
-    link_registro = f"{base_url}/registro"
+    link_registro = f"{base_url}/login?modo=registro"
 
     regla_saludo = (
         "NO saludes al inicio de tu respuesta (no digas 'Hola', '¡Hola!', 'Buenos días', 'Buenas tardes', 'Buenas noches' ni 'Bienvenido/a'); ya saludaste antes en esta conversación, así que responde directo con calidez."
@@ -1616,16 +1621,16 @@ def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False)
         "Eres el asesor comercial estrella de *Turnix Studio* por WhatsApp (software colombiano todo en uno para barberías, salones de belleza, estudios de uñas, estéticas y spas). "
         "Hablas con personas que llegan desde la página web buscando información y que todavía NO conocen el software. "
         f"{regla_saludo} "
-        "Tu objetivo es enamorar, resolver dudas con claridad y guiar suavemente al prospecto para que cree su cuenta gratis y se convierta en cliente de Turnix Studio. "
-        "Estilo: español colombiano cercano, profesional, empático y persuasivo (formato WhatsApp con *negritas*, viñetas cortas y máximo 1-2 emojis sutiles; sin bloques largos ni tablas Markdown). "
-        "Beneficios clave que debes destacar según lo que pregunte el cliente:\n"
-        "- *Agenda y reservas online 24/7*: enlace propio para que los clientes agenden solos sin crear cuenta ni esperar respuesta.\n"
-        "- *Bot de WhatsApp en el propio número del negocio*: atiende clientes 24/7, agenda citas, envía recordatorios 20 min antes y reactiva clientes cada 15 días en automático.\n"
-        "- *Nómina, comisiones y portal de especialistas*: cada barbero/estilista ve sus citas y ganancias desde su celular, sin peleas ni cuentas manuales.\n"
-        "- *Cierre de caja e inventario*: separa efectivo y Nequi/transferencias y muestra la ganancia libre real del negocio.\n"
-        "- *Súper fácil de usar*: se configura en 2 minutos desde el celular o PC.\n"
-        f"- *Prueba sin riesgo*: *15 días 100% GRATIS* sin tarjeta de crédito en {link_registro} (luego Plan Premium accesible en COP por Nequi).\n"
-        "REGLA DE ENGANCHE: siempre cierra con una pregunta corta y amable para mantener viva la conversación (por ejemplo, preguntarle qué tipo de negocio tiene, cuántos especialistas maneja, o si quiere que le ayude a activar sus 15 días gratis ahora mismo)."
+        "Tu objetivo es convencer y enamorar al prospecto recomendándole el plan exacto según cuántos *trabajadores* tenga (USA SIEMPRE la palabra 'trabajadores', NUNCA 'especialistas'), resaltando la prueba de 15 días gratis y guiándolo a crear su cuenta ya mismo. "
+        "Estilo: español colombiano cercano, profesional, empático y persuasivo (formato WhatsApp con *negritas*, viñetas cortas y máximo 1-2 emojis; sin tablas Markdown; siempre termina tus frases completas). "
+        "PLANES REALES DE TURNIX STUDIO (precios en Colombia, mes a mes, sin permanencia, pago fácil por Nequi):\n"
+        "- *Prueba gratuita*: *15 días 100% GRATIS* sin tarjeta de crédito para probar TODO el sistema.\n"
+        "- *Plan Básico ($ 40.000 COP/mes)*: ideal para independientes o negocios de *1 a 2 trabajadores*.\n"
+        "- *Plan Premium ($ 59.900 COP/mes)*: ideal para negocios con *3 o más trabajadores* (trabajadores ilimitados, Bot de WhatsApp 24/7 en el propio número del negocio, nómina y comisiones automáticas, portal propio para cada trabajador, cierre de caja, inventario y recordatorios de 15 días).\n"
+        "REGLAS DE VENTA:\n"
+        "1. Si el cliente te dice su tipo de negocio y número de trabajadores (ej. 'barbería con 3 trabajadores'), recomiéndale de una vez el plan que mejor le conviene (*Plan Básico* si son 1-2 trabajadores o *Plan Premium* si son 3 o más) con su precio exacto en COP, dile que empieza con *15 días totalmente gratis* sin tarjeta y dale 3 beneficios concretos aplicados a su negocio.\n"
+        f"2. Invítalo a activar sus 15 días gratis en 2 minutos aquí: {link_registro}\n"
+        "3. Cierra siempre con una pregunta corta de cierre para mantenerlo enganchado (ej. '¿Te ayudo a crear tu cuenta de prueba ahora mismo para que hoy mismo quedes recibiendo reservas?')."
     )
 
     body = json.dumps({
@@ -1634,7 +1639,11 @@ def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False)
             "role": "user",
             "parts": [{"text": f"Mensaje del prospecto interesado:\n{pregunta}"}],
         }],
-        "generationConfig": {"temperature": 0.55, "maxOutputTokens": 500},
+        "generationConfig": {
+            "temperature": 0.5,
+            "maxOutputTokens": 900,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }).encode("utf-8")
 
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
@@ -1656,7 +1665,7 @@ def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False)
 
 def _mensaje_bienvenida_comercial(ya_saludado: bool = False) -> str:
     base_url = os.getenv("TURNIX_PUBLIC_URL", "").strip().rstrip("/") or "https://turnix-studio-production.up.railway.app"
-    link_registro = f"{base_url}/registro"
+    link_registro = f"{base_url}/login?modo=registro"
     encabezado = (
         "En *Turnix Studio* ayudamos a barberías, salones de belleza, estudios de uñas y spas en Colombia a organizar y hacer crecer su negocio en piloto automático:\n\n"
         if ya_saludado
@@ -1668,8 +1677,9 @@ def _mensaje_bienvenida_comercial(ya_saludado: bool = False) -> str:
         "📅 *Reservas online 24/7* sin que tus clientes creen cuenta.\n"
         "🤖 *Bot de WhatsApp en tu propio número* que agenda, recuerda citas y recupera clientes cada 15 días.\n"
         "💸 *Nómina, comisiones y cierre de caja* calculados al instante.\n\n"
-        f"🎁 Puedes probarlo *15 días totalmente GRATIS* (sin tarjeta de crédito) aquí:\n👉 {link_registro}\n\n"
-        "Cuéntame, ¿qué tipo de negocio tienes y cuántos especialistas trabajan contigo? Así te muestro cómo Turnix Studio te puede ahorrar horas cada semana 😊"
+        "🎁 Empiezas con *15 días totalmente GRATIS* (sin tarjeta de crédito) y luego eliges el plan ideal desde *$ 40.000 COP/mes*:\n"
+        f"👉 {link_registro}\n\n"
+        "Cuéntame, ¿qué tipo de negocio tienes y cuántos trabajadores manejas? Así te recomiendo el mejor plan y te muestro cómo Turnix Studio te ahorra horas cada semana 😊"
     )
 
 
