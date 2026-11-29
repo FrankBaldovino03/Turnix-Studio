@@ -93,6 +93,13 @@
               <input id="sv-desc" type="text" class="svc-box-input" maxlength="140" placeholder="Descripción opcional" autocomplete="off" />
             </div>
 
+            <div class="svc-field">
+              <label for="sv-categoria">Categoría</label>
+              <input id="sv-categoria" type="text" class="svc-box-input" maxlength="50" placeholder="Ej. Cortes, Barba, Combos, Uñas, Spa..." autocomplete="off" list="sv-cat-datalist" />
+              <datalist id="sv-cat-datalist"></datalist>
+              <div class="svc-dur-chips" id="sv-cat-chips" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.45rem;"></div>
+            </div>
+
             <div class="svc-field svc-trab-field">
               <label>Trabajadores</label>
               <button type="button" class="svc-box-trigger" id="sv-trab-btn">

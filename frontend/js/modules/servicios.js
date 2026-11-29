@@ -195,6 +195,34 @@ function renderPopTrabajadoresSvc() {
   }).join("");
 }
 
+function obtenerCategoriasServiciosGuardadas() {
+  store.categoriasServicios ||= [];
+  const mapa = new Map();
+  const agregar = raw => {
+    const clean = String(raw || "").trim();
+    if (!clean || clean.toLowerCase() === "general") return;
+    const k = clean.toLowerCase();
+    if (!mapa.has(k)) mapa.set(k, clean);
+  };
+  (store.categoriasServicios || []).forEach(agregar);
+  (store.servicios || []).forEach(s => agregar(s.categoria));
+  return [...mapa.values()];
+}
+
+function renderCategoriasServiciosChips() {
+  const chipsEl = $("sv-cat-chips");
+  const listEl = $("sv-cat-datalist");
+  const cats = obtenerCategoriasServiciosGuardadas();
+  if (listEl) {
+    listEl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}"></option>`).join("");
+  }
+  if (chipsEl) {
+    chipsEl.innerHTML = cats.length
+      ? cats.map(c => `<button type="button" class="mini-act" data-sv-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")
+      : `<small class="muted" style="font-size:0.75rem;">Escribe una categoría nueva y se guardará automáticamente para futuros servicios.</small>`;
+  }
+}
+
 function abrirFormServicio(idx = null) {
   const editando = idx !== null && store.servicios[idx];
   $("sv-edit-idx").value = editando ? String(idx) : "";
@@ -205,6 +233,10 @@ function abrirFormServicio(idx = null) {
   renderPreviewFotoServicio();
   $("sv-nombre").value = s ? s.nombre || "" : "";
   $("sv-desc").value = s ? s.descripcion || "" : "";
+  if ($("sv-categoria")) {
+    $("sv-categoria").value = s && s.categoria && s.categoria !== "General" ? s.categoria : "";
+  }
+  renderCategoriasServiciosChips();
 
   svcTrabSeleccionados = s && Array.isArray(s.especialistas) && s.especialistas.length
     ? [...s.especialistas]
@@ -339,8 +371,12 @@ TurnixInits.push(() => {
     }
   });
 
-  // Formateo de precio COP, comisión y botones rápidos de duración
+  // Formateo de precio COP, comisión, categorías guardadas y botones rápidos de duración
   $("sv-precio").addEventListener("input", e => formatearMiles(e.target));
+  $("sv-cat-chips")?.addEventListener("click", e => {
+    const btn = e.target.closest("[data-sv-cat]");
+    if (btn && $("sv-categoria")) $("sv-categoria").value = btn.dataset.svCat;
+  });
   $("sv-dur-chips")?.addEventListener("click", e => {
     const btn = e.target.closest("[data-dur]");
     if (btn) $("sv-duracion").value = btn.dataset.dur;
@@ -355,6 +391,8 @@ TurnixInits.push(() => {
     e.preventDefault();
     const nombre = $("sv-nombre").value.trim();
     const descripcion = $("sv-desc").value.trim();
+    const categoriaInput = ($("sv-categoria")?.value || "").trim();
+    const categoria = categoriaInput || "General";
     const duracion = Math.max(5, Math.min(480, Number($("sv-duracion").value || 30)));
     const precio = leerMiles($("sv-precio"));
     const comision = Math.max(0, Math.min(100, Number($("sv-comision")?.value ?? 40)));
@@ -373,6 +411,15 @@ TurnixInits.push(() => {
       return toast("Ingresa el precio del servicio en pesos colombianos (COP)");
     }
 
+    // Guardar automáticamente la categoría escrita para reutilizarla en futuros servicios
+    if (categoriaInput && categoriaInput.toLowerCase() !== "general") {
+      store.categoriasServicios ||= [];
+      const existeCat = store.categoriasServicios.some(
+        c => String(c || "").trim().toLowerCase() === categoriaInput.toLowerCase()
+      );
+      if (!existeCat) store.categoriasServicios.push(categoriaInput);
+    }
+
     const editIdxStr = $("sv-edit-idx").value;
     const prev = editIdxStr !== "" ? store.servicios[Number(editIdxStr)] : null;
     const datos = {
@@ -380,7 +427,7 @@ TurnixInits.push(() => {
       nombre,
       descripcion,
       foto: svcFotoActual || "",
-      categoria: prev?.categoria || "General",
+      categoria,
       duracion,
       precio,
       comision,
