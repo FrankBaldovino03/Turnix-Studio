@@ -866,7 +866,8 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
   const cfg = st.configuracion || {};
   const neg = usr.nombre || "Nuestro Estudio";
   const slug = normalizarTxt(neg).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "mi-estudio";
-  const linkReservas = `http://127.0.0.1:5000/reservar/${slug}`;
+  const publicBase = (process.env.TURNIX_PUBLIC_URL || "https://turnix-studio-production.up.railway.app").replace(/\/+$/, "");
+  const linkReservas = `${publicBase}/reservar/${slug}`;
   const ubicacion = [usr.direccion, usr.ciudad].filter(Boolean).join(", ") || "Consulta nuestra ubicación";
   const servicios = (st.servicios || []).filter(s => s && s.activo !== false && s.nombre);
   const especialistas = (st.especialistas || []).filter(e => e && e.activo !== false && e.nombre);
@@ -1379,6 +1380,7 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
           if (esSesionNegocio) {
             reportarEstadoSesion(sessionKey, "qr", qrDataUrl);
           } else {
+            reportarEstadoSesion("default", "qr", qrDataUrl);
             await QRCode.toFile(QR_PNG_PATH, qr, { width: 360, margin: 2 });
           }
         } catch (_) {}
@@ -1396,6 +1398,8 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
         console.log(`[${sessionKey}] Bot de WhatsApp conectado en el número +${miNumero || sessionKey}`);
         if (esSesionNegocio) {
           reportarEstadoSesion(sessionKey, "connected", "", miNumero);
+        } else {
+          reportarEstadoSesion("default", "connected", "", miNumero);
         }
         if (miNumero && !activeSockets.has(miNumero)) {
           activeSockets.set(miNumero, instanceInfo);
@@ -1408,9 +1412,7 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
         console.log(`[${sessionKey}] Conexión cerrada (code=${code}, loggedOut=${loggedOut})`);
         if (loggedOut) {
           await instanceInfo.cerrar(true);
-          if (esSesionNegocio) {
-            reportarEstadoSesion(sessionKey, "disconnected", "");
-          }
+          reportarEstadoSesion(esSesionNegocio ? sessionKey : "default", "disconnected", "");
         } else {
           // Solo eliminar si esta instancia sigue siendo la activa, y reconectar con un único temporizador
           if (activeSockets.get(sessionKey) === instanceInfo) {

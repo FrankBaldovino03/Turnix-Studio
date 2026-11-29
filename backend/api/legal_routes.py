@@ -10,6 +10,7 @@ from config.security import (
     sanitizar_texto,
     verificar_rate_limit,
 )
+from services.state_service import obtener_sesiones_bot
 from services.legal_service import (
     VERSION_COOKIES,
     VERSION_PRIVACIDAD,
@@ -135,3 +136,17 @@ def api_owner_listar_consentimientos():
         total=len(items),
         items=items,
     )
+
+
+@legal_bp.get("/api/owner/whatsapp/status")
+def api_owner_whatsapp_status():
+    """Entrega al dueño del software el estado y código QR escaneable del Bot de WhatsApp del sistema en la nube."""
+    sesion = obtener_sesion_request()
+    if not sesion:
+        return jsonify(ok=False, error="Acceso restringido al dueño del software."), 401
+    if sesion.get("rol") != "owner":
+        return jsonify(ok=False, error="No autorizado."), 403
+
+    sessions = obtener_sesiones_bot()
+    bot_default = sessions.get("default") or {}
+    return jsonify(ok=True, bot=bot_default)
