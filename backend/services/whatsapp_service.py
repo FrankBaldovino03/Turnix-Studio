@@ -1064,12 +1064,71 @@ def responder_bot_cliente_local(mensaje: str, estado: dict | None) -> str:
     dias = ", ".join(cfg.get("diasAtencion") or ["Lunes a Sábado"])
     horario = f"{cfg.get('horaAbre', '09:00 AM')} a {cfg.get('horaCierra', '06:00 PM')}"
 
+    # Calcular horas libres reales de HOY (hora Colombia UTC-5) considerando citas de web, móvil y WhatsApp
+    ahora_col = datetime.utcnow() - timedelta(hours=5)
+    hoy_col_iso = ahora_col.date().isoformat()
+    ahora_min = ahora_col.hour * 60 + ahora_col.minute
+    citas_all = [c for c in ((st.get("citas") or []) + (st.get("publicQueue") or [])) if isinstance(c, dict)]
+    citas_hoy_act = [c for c in citas_all if c.get("fecha") == hoy_col_iso and c.get("estado") != "cancelada"]
+
+    def _parse_12_min(txt: str, def_h: int) -> int:
+        m = re.match(r"^\s*(\d{1,2}):(\d{2})\s*(AM|PM)?\s*$", str(txt or ""), flags=re.IGNORECASE)
+        if not m:
+            return def_h * 60
+        h, mn = int(m.group(1)), int(m.group(2))
+        p = (m.group(3) or "").upper()
+        if p == "PM" and h < 12:
+            h += 12
+        if p == "AM" and h == 12:
+            h = 0
+        return h * 60 + mn
+
+    ini_m = _parse_12_min(cfg.get("horaAbre", "09:00 AM"), 9)
+    fin_m = max(ini_m + 60, _parse_12_min(cfg.get("horaCierra", "06:00 PM"), 18))
+    esps_noms = [e.get("nombre") for e in especialistas] or ["Equipo"]
+    horas_libres_hoy = []
+    for m_slot in range(ini_m, fin_m - 29, 30):
+        if m_slot <= ahora_min:
+            continue
+        hhmm_s = f"{m_slot // 60:02d}:{m_slot % 60:02d}"
+        s_ini, s_fin = m_slot, m_slot + 30
+        hay_esp_libre = False
+        for enom in esps_noms:
+            en_norm = _norm(enom)
+            choca = False
+            for ct in citas_hoy_act:
+                ct_esp = _norm(ct.get("especialista") or "")
+                if len(esps_noms) > 1 and ct_esp and ct_esp != en_norm:
+                    continue
+                ct_h = str(ct.get("hora") or "00:00")[:5]
+                if ":" not in ct_h:
+                    continue
+                ch_h, ch_m = map(int, ct_h.split(":"))
+                c_ini = ch_h * 60 + ch_m
+                ct_hf = str(ct.get("horaFin") or "")[:5]
+                if ":" in ct_hf:
+                    fh, fm = map(int, ct_hf.split(":"))
+                    c_fin = fh * 60 + fm
+                else:
+                    c_fin = c_ini + 30
+                if s_ini < c_fin and c_ini < s_fin:
+                    choca = True
+                    break
+            if not choca:
+                hay_esp_libre = True
+                break
+        if hay_esp_libre:
+            horas_libres_hoy.append(_fmt_hora12(hhmm_s))
+
     contexto_local = {
         "negocio": neg,
         "categoria": usr.get("vertical") or "",
         "ubicacion": ubicacion,
         "diasAtencion": dias,
         "horario": horario,
+        "fechaHoyColombia": hoy_col_iso,
+        "horaActualColombia": _fmt_hora12(ahora_col.strftime("%H:%M")),
+        "horasLibresHoy": horas_libres_hoy[:18],
         "linkReservas": link_reservas,
         "especialistas": [e.get("nombre") for e in especialistas[:12]],
         "servicios": [

@@ -493,7 +493,7 @@ function calcularHorariosDisponibles(st, fechaISO, espNombre, durSvc, desdeMinFi
     ? especialistas.find(e => normalizarTxt(e.nombre) === normalizarTxt(espNombre))
     : null;
 
-  const citas = st.citas || [];
+  const citas = [...(st.citas || []), ...(st.publicQueue || [])];
   const slots = [];
 
   for (let m = iniMin; m + dur <= finMin; m += 30) {
@@ -669,8 +669,9 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
     if (prev) prev.estado = "cancelada";
   }
 
-  // Doble verificación de disponibilidad justo antes de guardar
-  if (hayChoqueCitaWhatsapp(st.citas || [], flow.fecha, espElegido, flow.hora, horaFin)) {
+  // Doble verificación de disponibilidad justo antes de guardar (incluye citas de web, móvil y WhatsApp)
+  const todasCitasCheck = [...(st.citas || []), ...(st.publicQueue || [])];
+  if (hayChoqueCitaWhatsapp(todasCitasCheck, flow.fecha, espElegido, flow.hora, horaFin)) {
     return { ocupado: true };
   }
 
