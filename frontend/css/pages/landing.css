@@ -4222,7 +4222,7 @@ section[id] {
 html,
 body.turnix-landing {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (max-width: 640px) {
