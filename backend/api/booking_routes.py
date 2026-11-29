@@ -108,11 +108,6 @@ def public_booking_create(slug):
     if not verificar_rate_limit("public_booking_create", max_reqs=12, ventana_sec=300.0):
         return jsonify(ok=False, error="Has realizado demasiadas solicitudes seguidas. Intenta nuevamente en unos minutos."), 429
     raw = request.get_json(silent=True) or {}
-    if not raw.get("aceptoTerminos") or not raw.get("aceptoPrivacidad"):
-        return jsonify(
-            ok=False,
-            error="Debes aceptar los Términos y Condiciones y la Política de Tratamiento de Datos Personales (Ley 1581 de 2012) para confirmar tu reserva.",
-        ), 400
     data = {
         **raw,
         "cliente": sanitizar_texto(raw.get("cliente") or raw.get("nombre"), max_len=120),

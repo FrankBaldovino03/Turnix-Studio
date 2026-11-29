@@ -662,17 +662,6 @@
       return err2.classList.remove("hidden");
     }
 
-    const chkTerminos = $("pub-chk-terminos")?.checked;
-    const chkPrivacidad = $("pub-chk-privacidad")?.checked;
-    if (!chkTerminos) {
-      err2.textContent = "Debes aceptar los Términos y Condiciones de Uso para confirmar tu reserva.";
-      return err2.classList.remove("hidden");
-    }
-    if (!chkPrivacidad) {
-      err2.textContent = "Debes autorizar el tratamiento de tus datos personales según la Política de Privacidad (Ley 1581 de 2012).";
-      return err2.classList.remove("hidden");
-    }
-
     $("pub-submit-btn").disabled = true;
     try {
       const res = await fetch(`/api/public/booking/${encodeURIComponent(slug)}`, {
