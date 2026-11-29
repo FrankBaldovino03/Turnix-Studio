@@ -77,7 +77,10 @@ def auth_registro_supabase():
         pass
 
     token = crear_token_sesion("admin", id_est=est_id_new)
-    resp = jsonify(ok=True, user=res)
+    body = {"ok": True, "user": res}
+    if request.headers.get("X-Turnix-Client", "").strip().lower() == "mobile":
+        body["token"] = token
+    resp = jsonify(body)
     return adjuntar_cookie_sesion(resp, token)
 
 
@@ -101,12 +104,17 @@ def auth_login_supabase():
     f_admin = DB_POOL.submit(autenticar_establecimiento_db, ident, pw)
     f_trab = DB_POOL.submit(autenticar_trabajador_db, ident, pw)
 
+    es_mobile = request.headers.get("X-Turnix-Client", "").strip().lower() == "mobile"
+
     ok_admin, res_admin = f_admin.result()
     if ok_admin and isinstance(res_admin, dict):
         limpiar_fallos_login(ident)
         est_id = str((res_admin.get("user") or {}).get("id_establecimiento") or "")
         token = crear_token_sesion("admin", id_est=est_id)
-        resp = jsonify(ok=True, rol="admin", user=res_admin.get("user"), store=res_admin.get("store"))
+        body_admin = {"ok": True, "rol": "admin", "user": res_admin.get("user"), "store": res_admin.get("store")}
+        if es_mobile:
+            body_admin["token"] = token
+        resp = jsonify(body_admin)
         return adjuntar_cookie_sesion(resp, token)
 
     ok_trab, res_trab = f_trab.result()
@@ -118,7 +126,10 @@ def auth_login_supabase():
             id_est=str(tr.get("id_establecimiento") or ""),
             id_esp=str(tr.get("id_especialista") or ""),
         )
-        resp = jsonify({"ok": True, "rol": "trabajador", **res_trab})
+        body_trab = {"ok": True, "rol": "trabajador", **res_trab}
+        if es_mobile:
+            body_trab["token"] = token
+        resp = jsonify(body_trab)
         return adjuntar_cookie_sesion(resp, token)
 
     registrar_fallo_login(ident)
@@ -152,7 +163,10 @@ def auth_login_trabajador():
         id_est=str(tr.get("id_establecimiento") or ""),
         id_esp=str(tr.get("id_especialista") or ""),
     )
-    resp = jsonify({"ok": True, **res})
+    body_t = {"ok": True, **res}
+    if request.headers.get("X-Turnix-Client", "").strip().lower() == "mobile":
+        body_t["token"] = token
+    resp = jsonify(body_t)
     return adjuntar_cookie_sesion(resp, token)
 
 
