@@ -7,6 +7,7 @@ import re
 import threading
 import time
 import unicodedata
+import uuid
 from datetime import datetime, timedelta, timezone
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -375,17 +376,25 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
                 db.table("establecimientos").update(est_payload).eq("id_establecimiento", est_id).execute()
                 prev_h["est"] = h_est
 
-            # --- Especialistas ---
+            # --- Especialistas (upsert seguro con UUID uniforme en todas las filas para evitar PGRST102 y pérdida de datos) ---
             raw_esps = store_data.get("especialistas") or []
             h_esps = _hash_obj(raw_esps)
             esp_map = dict(id_maps.get("esp") or {})
             if prev_h.get("esps") != h_esps or (raw_esps and not esp_map):
-                db.table("especialistas").delete().eq("id_establecimiento", est_id).execute()
                 esp_rows = []
+                ids_vigentes = set()
                 for e in raw_esps:
                     if not e.get("nombre"):
                         continue
+                    eid_prev = str(e.get("id") or "").strip()
+                    eid_val = (
+                        eid_prev
+                        if re.match(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", eid_prev)
+                        else str(uuid.uuid4())
+                    )
+                    ids_vigentes.add(eid_val)
                     row_esp = {
+                        "id_especialista": eid_val,
                         "id_establecimiento": est_id,
                         "nombre": str(e.get("nombre")),
                         "usuario": str(e.get("usuario") or "").strip(),
@@ -400,15 +409,18 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
                         "calificacion_promedio": float(e.get("calificacion") or 0.0),
                         "activo": e.get("activo", True) is not False,
                     }
-                    eid_prev = str(e.get("id") or "").strip()
-                    if re.match(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", eid_prev):
-                        row_esp["id_especialista"] = eid_prev
                     esp_rows.append(row_esp)
                 esp_map = {}
                 if esp_rows:
-                    res_e = db.table("especialistas").insert(esp_rows).execute()
+                    res_e = db.table("especialistas").upsert(esp_rows, on_conflict="id_especialista").execute()
                     for r in (res_e.data or []):
                         esp_map[_norm(r["nombre"])] = r["id_especialista"]
+                # Eliminar solo especialistas que fueron quitados del equipo
+                existentes_e = db.table("especialistas").select("id_especialista").eq("id_establecimiento", est_id).execute().data or []
+                for ex in existentes_e:
+                    ex_id = str(ex.get("id_especialista") or "")
+                    if ex_id and ex_id not in ids_vigentes:
+                        db.table("especialistas").delete().eq("id_especialista", ex_id).execute()
                 id_maps["esp"] = esp_map
                 prev_h["esps"] = h_esps
 
@@ -715,7 +727,7 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
                         "id_especialista": esp_map.get(_norm(rs.get("trabajador") or "")),
                         "tipo": str(rs.get("tipo") or "servicio"),
                         "cliente_nombre": str(rs.get("cliente") or "Cliente"),
-                        "objetivo": str(rs.get("objetivo") or nombre),
+                        "objetivo": str(rs.get("objetivo") or est.get("nombre") or "Turnix"),
                         "estrellas": stars,
                         "comentario": str(rs.get("comentario") or ""),
                         "fecha": _safe_date(rs.get("fecha"), hoy_iso),
