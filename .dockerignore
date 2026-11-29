@@ -1,7 +1,6 @@
 .git
 .gitignore
 .vscode
-mobile/
 backend/.env
 backend/data/
 whatsapp-bot/node_modules/

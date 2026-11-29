@@ -22,3 +22,4 @@ fi
 # Iniciar servidor Flask principal en primer plano
 echo "[Turnix Cloud] Iniciando servidor Turnix en ${HOST}:${PORT}..."
 exec python /app/backend/main.py
+
