@@ -1699,6 +1699,21 @@ def responder_asistente_turnix(pregunta: str, estado: dict | None, ya_saludado: 
             "• Clientes y recordatorios de 15 días"
         )
 
+    # Confirmación de cierre tras "¿Resolví tu duda?" (aplica tanto para prospectos como para clientes registrados)
+    if re.match(r"^(?:si+|claro|sip|yes|resuelto|ya quedo|ya|todo claro|perfecto|listo)(?:\s+(?:muchas\s+)?gracias)?$", q) or q in ("gracias", "muchas gracias"):
+        return (
+            "¡Qué alegría haber resuelto tu duda! 😊 En *Turnix Studio* siempre estamos felices de acompañarte para que tu negocio crezca. "
+            "Cuando necesites cualquier otra ayuda, aquí estaremos para ti. ¡Te deseamos un excelente día! ✨"
+        )
+
+    if re.match(r"^(?:no+|todavia no|aun no|no entendi|no resuelto)$", q) or re.search(
+        r"\b(hablar con (?:un )?asesor|hablar con (?:un )?agente|quiero un asesor|necesito un asesor|asesor humano)\b", q
+    ):
+        return (
+            "Entiendo perfectamente, no te preocupes 😊. En breve *un asesor humano de Turnix Studio se pondrá en contacto contigo* por este mismo chat para ayudarte personalmente con todo lo que necesites.\n\n"
+            "Gracias por tu paciencia, ¡enseguida te atendemos!"
+        )
+
     # Si viene desde el botón de WhatsApp de la Landing Page ("asesoría personalizada sobre el software")
     es_lead_landing = bool(re.search(r"\b(asesoria personalizada|conocer el software|informacion del software|quiero probar turnix|como funciona turnix)\b", q))
     if es_lead_landing:

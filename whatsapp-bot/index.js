@@ -1577,7 +1577,9 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
               replyLow.includes("escríbeme con toda confianza") ||
               replyLow.includes("escribeme con toda confianza") ||
               replyLow.includes("contacto con un agente de soporte") ||
-              /^(?:si|sii|sí|claro|sip|yes|resuelto|ya quedo|ya quedó|ya|gracias|muchas gracias|excelente|perfecto|listo)$/i.test(limpio);
+              replyLow.includes("asesor humano de turnix") ||
+              replyLow.includes("enseguida te atendemos") ||
+              /^(?:si+|sí+|claro|sip|yes|resuelto|ya quedo|ya quedó|ya|gracias|muchas gracias|excelente|perfecto|listo|no+|todavia no|todavía no|aun no|aún no)$/i.test(limpio);
 
             if (esCierreConversacion) {
               // Dar por terminada la conversación: cancelar todos los timers y no enviar nada más hasta que vuelvan a escribir
