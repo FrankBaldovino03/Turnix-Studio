@@ -163,22 +163,17 @@ def _encolar_notificacion_especialista_cita(
     if (key_id and key_id in sent_set) or fp_esp in sent_set:
         return False
 
-    hora_ini_12 = _fmt_hora12(hora_c)
-    hora_fin_c = str(cita.get("horaFin") or "").strip()[:5]
-    hora_fin_12 = _fmt_hora12(hora_fin_c) if hora_fin_c else ""
-    horario_txt = f"{hora_ini_12} – {hora_fin_12}" if hora_fin_12 else hora_ini_12
-    precio_val = float(cita.get("precio") or 0)
-    cod_txt = codigo_reserva or str(cita.get("codigoReserva") or (f"TX-{cid[-5:]}" if cid else "")).strip()
-    tel_cli_raw = re.sub(r"\D", "", str(cita.get("telefono") or ""))[-10:]
-    tel_cli_fmt = f"+57 {tel_cli_raw}" if len(tel_cli_raw) == 10 else "No registrado"
-    origen_map = {"enlace": "Reserva en línea", "whatsapp": "Bot de WhatsApp", "local": "Agenda del local"}
-    origen_txt = origen_map.get(str(cita.get("origen") or "").lower(), "Agenda Turnix")
+    hora_ini_12_upper = _fmt_hora12_upper(hora_c)
+    fecha_bonita = _fmt_dia_fecha_es(fecha_c)
+    local_nom = str(neg_nombre or "Nuestro Estudio").strip()
 
     mensaje_esp = (
-        f"📅 *Nueva cita*\n"
+        f"📅 *Nueva cita agendada contigo en {local_nom}*\n\n"
+        f"Hola *{nom_esp}*, tienes una nueva cita asignada:\n"
         f"• *Cliente:* {cliente_nom}\n"
         f"• *Servicio:* {serv_nom}\n"
-        f"• *Hora:* {hora_ini_12}"
+        f"• *Fecha:* {fecha_bonita}\n"
+        f"• *Hora:* {hora_ini_12_upper}"
     )
 
     num_wa_esp = f"57{tel_esp_10}"

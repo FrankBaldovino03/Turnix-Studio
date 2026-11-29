@@ -774,12 +774,13 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
         const keyId = `esp-id:${espNorm}:${id}`;
         const fpEsp = `esp:${espNorm}|${nuevaCita.fecha}|${String(nuevaCita.hora || "").slice(0, 5)}|${normalizarTxt(nuevaCita.cliente)}|${normalizarTxt(nuevaCita.servicio)}`;
         if (!db.whatsapp_esp_notif_sent.includes(keyId) && !db.whatsapp_esp_notif_sent.includes(fpEsp)) {
-          const horarioTxt = `${fmtHora12(nuevaCita.hora)} – ${fmtHora12(nuevaCita.horaFin)}`;
-          const telCliFmt = tel10 ? `+57 ${tel10}` : "No registrado";
+          const espNombreReal = espObj.nombre || nuevaCita.especialista;
           const msgEsp =
-            `📅 *Nueva cita*\n` +
+            `📅 *Nueva cita agendada contigo en ${neg}*\n\n` +
+            `Hola *${espNombreReal}*, tienes una nueva cita asignada:\n` +
             `• *Cliente:* ${nuevaCita.cliente}\n` +
             `• *Servicio:* ${nuevaCita.servicio}\n` +
+            `• *Fecha:* ${fmtDiaYFecha(nuevaCita.fecha)}\n` +
             `• *Hora:* ${fmtHora12Upper(nuevaCita.hora)}`;
           db.whatsapp_outbox = Array.isArray(db.whatsapp_outbox) ? db.whatsapp_outbox : [];
           db.whatsapp_outbox.push({
