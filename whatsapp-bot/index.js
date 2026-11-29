@@ -1557,6 +1557,7 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
             body: JSON.stringify({
               from: remitente,
               telefono: remitente,
+              chatId: jid,
               negocioTel: "",
               modoCliente: false,
               yaSaludado: yaSaludadoSys,

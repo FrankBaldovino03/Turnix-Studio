@@ -1690,6 +1690,7 @@ def _mensaje_bienvenida_comercial(ya_saludado: bool = False) -> str:
 
 
 _MODO_SOPORTE_ACTIVO: dict[str, dict] = {}
+_MODO_ASISTENTE_LOCAL: dict[str, dict] = {}
 
 _RESPUESTAS_SOPORTE_RAPIDAS = {
     "1": "Para agendar una cita ve a *Agenda*, pulsa *+ Agendar cita* o haz clic en cualquier espacio del calendario, elige el servicio, trabajador y cliente.",
@@ -1726,11 +1727,15 @@ def responder_asistente_turnix(
     q = _norm(pregunta)
     q = re.sub(r"^(?:hey|ei|hay|oye|hola)\s+turnix\s*", "", q).strip()
     ahora_ts = time.time()
-    rem_key = str(remitente_id or "").strip()
-    soporte_prev = _MODO_SOPORTE_ACTIVO.get(rem_key) if rem_key else None
+    rem_key = str(remitente_id or "").strip() or "_anon"
+    soporte_prev = _MODO_SOPORTE_ACTIVO.get(rem_key)
     if soporte_prev and float(soporte_prev.get("expira", 0)) < ahora_ts:
         _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
         soporte_prev = None
+    asist_prev = _MODO_ASISTENTE_LOCAL.get(rem_key)
+    if asist_prev and float(asist_prev.get("expira", 0)) < ahora_ts:
+        _MODO_ASISTENTE_LOCAL.pop(rem_key, None)
+        asist_prev = None
 
     if not q:
         if not estado or not estado.get("store"):
@@ -1747,8 +1752,8 @@ def responder_asistente_turnix(
 
     # Confirmación de cierre tras "¿Resolví tu duda?" (aplica tanto para soporte como para prospectos)
     if re.match(r"^(?:si+|claro|sip|yes|resuelto|ya quedo|ya|todo claro|perfecto|listo)(?:\s+(?:muchas\s+)?gracias)?$", q) or q in ("gracias", "muchas gracias"):
-        if rem_key:
-            _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_ASISTENTE_LOCAL.pop(rem_key, None)
         return (
             "¡Qué alegría haber resuelto tu duda! 😊 En *Turnix Studio* siempre estamos felices de acompañarte para que tu negocio crezca. "
             "Cuando necesites cualquier otra ayuda, aquí estaremos para ti. ¡Te deseamos un excelente día! ✨"
@@ -1757,21 +1762,54 @@ def responder_asistente_turnix(
     if re.match(r"^(?:no+|todavia no|aun no|no entendi|no resuelto)$", q) or re.search(
         r"\b(hablar con (?:un )?asesor|hablar con (?:un )?agente|quiero un asesor|necesito un asesor|asesor humano)\b", q
     ):
-        if rem_key:
-            _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_ASISTENTE_LOCAL.pop(rem_key, None)
         return (
             "Entiendo perfectamente, no te preocupes 😊. En breve *un asesor humano de Turnix Studio se pondrá en contacto contigo* por este mismo chat para ayudarte personalmente con todo lo que necesites.\n\n"
             "Gracias por tu paciencia, ¡enseguida te atendemos!"
         )
 
-    # Si escriben desde el botón de SOPORTE del sistema (ya tienen cuenta): saludar al local y resolver dudas (NUNCA ofrecer planes)
+    # A) Botón "Hablar con Bot del sistema" desde el panel ("Hola Bot Turnix, quiero consultar información de <Negocio>")
+    m_bot_local = re.search(r"consultar\s+informacion\s+de\s+(.+)", q)
+    if m_bot_local or re.search(r"\bhola\s+bot\s+turnix\b", q):
+        neg_raw = ""
+        m_raw = re.search(r"consultar\s+informaci[oó]n\s+de\s+([^\.\!\?\n]+)", pregunta or "", flags=re.IGNORECASE)
+        if m_raw:
+            neg_raw = m_raw.group(1).strip()
+        elif estado and isinstance(estado.get("user"), dict):
+            neg_raw = str(estado["user"].get("nombre") or "").strip()
+        if not estado and neg_raw:
+            estado = obtener_estado_por_slug(neg_raw)
+        neg_final = neg_raw or (str((estado or {}).get("user", {}).get("nombre") or "").strip()) or "tu negocio"
+        _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_ASISTENTE_LOCAL[rem_key] = {"negocio": neg_final, "expira": ahora_ts + 900}
+        saludo_asist = f"👋 ¡Hola *{neg_final}*! " if not ya_saludado else ""
+        return (
+            f"{saludo_asist}Soy tu *Asistente de Turnix Studio* para *{neg_final}* 🤖\n\n"
+            "Pregúntame lo que necesites consultar de tu negocio en tiempo real:\n"
+            "• *Reservas* de hoy, mañana o la semana\n"
+            "• *Ingresos, gastos, ganancias y cierre de caja*\n"
+            "• *Nómina y comisiones* de tus trabajadores\n"
+            "• *Productos* y alertas de stock bajo\n"
+            "• *Clientes* y recordatorios de 15 días\n\n"
+            "¿Qué dato de tu local deseas consultar ahora?"
+        )
+
+    # Si ya está en sesión activa de Asistente del Local, cargar automáticamente el estado de ese negocio
+    if asist_prev and (not estado or not estado.get("store")):
+        _MODO_ASISTENTE_LOCAL[rem_key]["expira"] = ahora_ts + 900
+        neg_asist = str(asist_prev.get("negocio") or "").strip()
+        if neg_asist:
+            estado = obtener_estado_por_slug(neg_asist)
+
+    # B) Si escriben desde el botón de SOPORTE del sistema (ya tienen cuenta): saludar al local y resolver dudas (NUNCA ofrecer planes)
     es_solicitud_soporte = bool(
         re.search(r"\b(soporte turnix|necesito ayuda con mi cuenta|soporte|ayuda tecnica|problema con mi cuenta|falla|no funciona)\b", q)
     )
     if es_solicitud_soporte:
         neg_sop = _extraer_negocio_de_mensaje_soporte(pregunta, estado)
-        if rem_key:
-            _MODO_SOPORTE_ACTIVO[rem_key] = {"negocio": neg_sop, "expira": ahora_ts + 900}
+        _MODO_ASISTENTE_LOCAL.pop(rem_key, None)
+        _MODO_SOPORTE_ACTIVO[rem_key] = {"negocio": neg_sop, "expira": ahora_ts + 900}
         saludo_local = f"👋 ¡Hola *{neg_sop}*! " if (neg_sop and not ya_saludado) else ("👋 ¡Hola! " if not ya_saludado else "")
         titulo_local = f" para *{neg_sop}*" if neg_sop else ""
         return (
@@ -1786,9 +1824,11 @@ def responder_asistente_turnix(
             "*7.* ¿Cómo cambio entre Modo Claro y Oscuro?"
         )
 
-    # Si el usuario está en una conversación activa de Soporte (aunque escriba desde otro celular sin estado vinculado)
-    if soporte_prev and (not estado or not estado.get("store")):
+    # C) Si el usuario está en una conversación activa de Soporte, responder SIEMPRE en modo soporte (NUNCA ventas)
+    if soporte_prev:
         _MODO_SOPORTE_ACTIVO[rem_key]["expira"] = ahora_ts + 900
+        if q in ("otra", "otro", "otra duda", "otra pregunta", "otra consulta", "ninguna de esas"):
+            return "Claro, cuéntame exactamente cuál es tu duda o inconveniente con el sistema y te ayudo paso a paso a resolverlo."
         m_op_sop = re.match(r"^(?:opcion\s*)?([1-7])$", q)
         if m_op_sop and m_op_sop.group(1) in _RESPUESTAS_SOPORTE_RAPIDAS:
             return _RESPUESTAS_SOPORTE_RAPIDAS[m_op_sop.group(1)]
@@ -1798,22 +1838,42 @@ def responder_asistente_turnix(
             {
                 "modo": "soporte_tecnico_cliente_activo",
                 "negocio": neg_sop,
-                "instruccionExtra": "Este usuario YA ES CLIENTE de Turnix Studio y está pidiendo soporte técnico. NO le vendas ni le ofrezcas planes; resuelve su duda de forma directa, clara y paso a paso.",
+                "instruccionExtra": "Este usuario YA ES CLIENTE de Turnix Studio y está pidiendo soporte técnico. NUNCA le vendas ni le ofrezcas planes; resuelve su duda de forma directa, clara y paso a paso.",
             },
         )
         if resp_sop_ia:
             return resp_sop_ia
         return (
-            f"Con gusto te ayudo en *{neg_sop}*. Cuéntame un poco más de detalle sobre lo que necesitas hacer en Turnix Studio "
+            f"Con gusto te ayudo en *{neg_sop}*. Cuéntame qué necesitas hacer en Turnix Studio "
             "o escribe un número del *1* al *7* para ver las guías rápidas."
         )
 
-    # Si viene desde el botón de WhatsApp de la Landing Page ("asesoría personalizada sobre el software")
+    # D) Si viene explícitamente desde el botón de WhatsApp de la Landing Page ("asesoría personalizada sobre el software")
     es_lead_landing = bool(re.search(r"\b(asesoria personalizada|conocer el software|informacion del software|quiero probar turnix|como funciona turnix)\b", q))
     if es_lead_landing:
+        _MODO_SOPORTE_ACTIVO.pop(rem_key, None)
+        _MODO_ASISTENTE_LOCAL.pop(rem_key, None)
         return _mensaje_bienvenida_comercial(ya_saludado=ya_saludado)
 
-    # Si el remitente aún NO tiene un negocio vinculado y NO viene de soporte, atenderlo como prospecto comercial
+    # E) Si está en modo Asistente del Local pero aún no se sincronizaron datos al servidor
+    if asist_prev and (not estado or not estado.get("store")):
+        neg_asist = str(asist_prev.get("negocio") or "tu negocio")
+        resp_asist_ia = _responder_con_gemini(
+            pregunta,
+            {
+                "modo": "asistente_negocio_sin_sync",
+                "negocio": neg_asist,
+                "instruccionExtra": "El usuario es dueño de un negocio ya registrado y consulta como asistente del local. NO le vendas planes; respóndele sobre el sistema o indícale que abra el panel de Turnix para sincronizar sus datos en vivo.",
+            },
+        )
+        if resp_asist_ia:
+            return resp_asist_ia
+        return (
+            f"Aún no recibo la sincronización en vivo de *{neg_asist}*. "
+            "Abre tu panel de Turnix Studio un momento para sincronizar tus datos y vuelve a consultarme."
+        )
+
+    # F) Si el remitente aún NO tiene negocio vinculado y NO está en Soporte/Asistente -> Prospecto comercial
     if not estado or not estado.get("store"):
         if not ya_saludado and re.match(r"^(hola|buenos dias|buenas tardes|buenas noches|hey|saludos|info|informacion)\b", q):
             return _mensaje_bienvenida_comercial(ya_saludado=False)

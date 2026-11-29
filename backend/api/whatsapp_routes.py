@@ -96,6 +96,7 @@ def whatsapp_ask():
     """Responde una pregunta para el número de WhatsApp del local."""
     data = request.get_json(silent=True) or {}
     tel = data.get("telefono", "") or data.get("from", "")
+    chat_id = str(data.get("chatId") or "").strip()
     negocio_tel = data.get("negocioTel", "")
     modo_cliente = bool(data.get("modoCliente"))
     ya_saludado = bool(data.get("yaSaludado"))
@@ -111,7 +112,7 @@ def whatsapp_ask():
             mensaje,
             estado,
             ya_saludado=ya_saludado,
-            remitente_id=normalizar_telefono_co(tel) or str(tel or "").strip(),
+            remitente_id=chat_id or normalizar_telefono_co(tel) or str(tel or "").strip(),
         )
     return jsonify(ok=True, authorized=True, telefono=normalizar_telefono_co(tel), reply=respuesta)
 
