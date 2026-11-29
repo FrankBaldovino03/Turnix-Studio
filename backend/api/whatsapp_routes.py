@@ -21,7 +21,10 @@ whatsapp_bp = Blueprint("whatsapp", __name__)
 
 
 def _es_bot_local() -> bool:
-    return cliente_ip() in ("127.0.0.1", "::1", "localhost")
+    """Solo permite acceso directo por loopback real del mismo contenedor/host (nunca vía proxy o X-Forwarded-For)."""
+    if request.headers.get("X-Forwarded-For") or request.headers.get("Forwarded"):
+        return False
+    return (request.remote_addr or "").strip() in ("127.0.0.1", "::1")
 
 
 @whatsapp_bp.get("/api/whatsapp/outbox")

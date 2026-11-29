@@ -112,7 +112,7 @@ def api_owner_legal_login():
 @legal_bp.post("/api/owner/legal/logout")
 def api_owner_legal_logout():
     resp = jsonify(ok=True)
-    resp.delete_cookie("turnix_sid", path="/")
+    resp.delete_cookie("turnix_session", path="/")
     return resp
 
 

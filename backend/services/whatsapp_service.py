@@ -569,8 +569,10 @@ def _slugify(nombre: str) -> str:
 
 
 def obtener_estado_por_slug(slug: str = "") -> dict | None:
-    db = cargar_estados()
     objetivo = _slugify(slug)
+    if not objetivo:
+        return None
+    db = cargar_estados()
     coincidencias = []
     for item in (db.get("by_phone") or {}).values():
         nom = (item.get("user") or {}).get("nombre", "")
@@ -579,7 +581,7 @@ def obtener_estado_por_slug(slug: str = "") -> dict | None:
     if coincidencias:
         coincidencias.sort(key=lambda x: str(x.get("updated_at") or ""), reverse=True)
         return coincidencias[0]
-    return db.get("latest")
+    return None
 
 
 def _sumar_minutos_hhmm(hhmm: str, mins: int) -> str:
@@ -1637,7 +1639,7 @@ def _dias_entre(desde_iso: str, hasta_iso: str) -> int:
     try:
         d1 = datetime.fromisoformat(desde_iso).date()
         d2 = datetime.fromisoformat(hasta_iso).date()
-        return max(0, (d2 - d1).days)
+        return (d2 - d1).days
     except Exception:
         return 0
 

@@ -111,8 +111,8 @@ def adjuntar_cookie_sesion(resp: Response, token: str) -> Response:
 
 
 def cliente_ip() -> str:
-    xf = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-    return xf or request.remote_addr or "127.0.0.1"
+    """Devuelve la IP real del cliente calculada de forma segura por WSGI/ProxyFix (sin confiar en X-Forwarded-For crudo)."""
+    return (request.remote_addr or "127.0.0.1").strip()
 
 
 def verificar_bloqueo_login(identificador: str) -> tuple[bool, int]:

@@ -1,6 +1,7 @@
 """Rutas de páginas HTML principales (landing, login, dashboard, portal trabajador, enlace público) y contacto."""
 import re
 from flask import Blueprint, current_app, jsonify, request, send_from_directory
+from config.security import cliente_ip, sanitizar_texto, verificar_rate_limit
 from config.settings import FRONTEND_DIR
 from services.legal_service import registrar_consentimiento_legal
 from services.mail_service import enviar_correo_lead_contacto
@@ -69,13 +70,19 @@ def registrar_lead_contacto():
     y envía la notificación por correo directamente a sqxsolutionstech@gmail.com,
     además de registrar la trazabilidad de consentimiento legal según Ley 1581 / SIC.
     """
+    if not verificar_rate_limit("public_contacto", max_reqs=10, ventana_sec=300.0):
+        return jsonify({
+            "ok": False,
+            "error": "Has enviado demasiadas solicitudes seguidas. Intenta nuevamente en unos minutos.",
+        }), 429
+
     data = request.get_json(silent=True) or {}
-    nombre = str(data.get("nombre") or "").strip()
-    negocio = str(data.get("negocio") or "").strip()
-    email = str(data.get("email") or "").strip()
-    telefono = str(data.get("telefono") or "").strip()
-    tipo_negocio = str(data.get("tipo_negocio") or "").strip()
-    profesionales = str(data.get("profesionales") or "").strip()
+    nombre = sanitizar_texto(data.get("nombre"), max_len=120)
+    negocio = sanitizar_texto(data.get("negocio"), max_len=140)
+    email = sanitizar_texto(data.get("email"), max_len=160)
+    telefono = sanitizar_texto(data.get("telefono"), max_len=40)
+    tipo_negocio = sanitizar_texto(data.get("tipo_negocio"), max_len=80)
+    profesionales = sanitizar_texto(data.get("profesionales"), max_len=40)
     acepto_terminos = bool(data.get("acepto_terminos"))
     acepto_privacidad = bool(data.get("acepto_privacidad"))
 
@@ -103,11 +110,7 @@ def registrar_lead_contacto():
             "error": "Es necesario aceptar los Términos y la Política de Privacidad conforme a la Ley 1581 para continuar.",
         }), 400
 
-    ip_remota = (
-        request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-        or request.remote_addr
-        or "127.0.0.1"
-    )
+    ip_remota = cliente_ip()
 
     # 1. Registrar evidencia legal inmutable para auditorías de la SIC
     try:
