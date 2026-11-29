@@ -411,15 +411,21 @@
       if (stLocal) {
         if (Array.isArray(stLocal.servicios) && stLocal.servicios.length >= (data.servicios || []).length) {
           const mostrarP = stLocal.configuracion?.mostrarPrecioEnlace !== false;
+          const apiPorNombre = new Map((data.servicios || []).map(x => [String(x.nombre || "").trim().toLowerCase(), x]));
           data.servicios = stLocal.servicios
             .filter(s => s.activo !== false)
-            .map(s => ({
-              id: s.id,
-              nombre: s.nombre,
-              categoria: s.categoria || "Servicios",
-              duracion: s.duracion || 45,
-              precio: mostrarP ? s.precio : null,
-            }));
+            .map(s => {
+              const apiMatch = apiPorNombre.get(String(s.nombre || "").trim().toLowerCase()) || {};
+              return {
+                id: s.id,
+                nombre: s.nombre,
+                descripcion: s.descripcion || apiMatch.descripcion || "",
+                foto: s.foto || apiMatch.foto || "",
+                categoria: s.categoria || "Servicios",
+                duracion: s.duracion || 45,
+                precio: mostrarP ? s.precio : null,
+              };
+            });
         }
         if (Array.isArray(stLocal.especialistas) && stLocal.especialistas.length >= (data.especialistas || []).length) {
           data.especialistas = stLocal.especialistas
