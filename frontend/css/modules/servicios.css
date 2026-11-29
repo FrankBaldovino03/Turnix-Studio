@@ -400,6 +400,78 @@
   text-decoration: underline;
 }
 
+/* Foto del servicio en Crear/Editar y miniaturas en catálogo */
+.svc-photo-box {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border-gold);
+  background: var(--surface-1);
+}
+.svc-photo-preview {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  cursor: pointer;
+}
+.svc-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.svc-photo-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.svc-photo-meta strong {
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+.svc-photo-meta small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+.svc-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.3rem;
+}
+.svc-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex: none;
+}
+.svc-row-name {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+@media (max-width: 520px) {
+  .svc-photo-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Servicio interno y Activo */
 .svc-interno-row {
   display: flex;

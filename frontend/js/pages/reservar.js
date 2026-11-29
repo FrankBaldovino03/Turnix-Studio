@@ -168,8 +168,10 @@
       ? filtrados.map(({ s, origIdx }) => `
         <button type="button" class="pub-svc-card ${selServicio?.nombre === s.nombre ? "active" : ""}" data-svc-idx="${origIdx}">
           <span class="pub-svc-ck">✓</span>
-          <div style="display:flex;align-items:center;gap:0.55rem;color:var(--pub-gold);">
-            ${iconoServicioSvg(`${s.nombre} ${s.categoria || ""}`, 24)}
+          <div style="display:flex;align-items:center;gap:0.65rem;color:var(--pub-gold);">
+            ${s.foto
+              ? `<img src="${s.foto}" alt="${s.nombre}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--pub-border);" />`
+              : iconoServicioSvg(`${s.nombre} ${s.categoria || ""}`, 24)}
             <strong style="color:var(--pub-text);padding-right:1rem;">${s.nombre}</strong>
           </div>
           <small>⏱ ${s.duracion} min · ${s.categoria || "General"}</small>

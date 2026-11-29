@@ -39,6 +39,7 @@ def public_booking_info(slug):
             "categoria": s.get("categoria") or "Servicios",
             "duracion": s.get("duracion") or 45,
             "precio": s.get("precio") if mostrar_precio else None,
+            "foto": s.get("foto") or "",
         }
         for s in raw_servs
         if s.get("activo", True) is not False

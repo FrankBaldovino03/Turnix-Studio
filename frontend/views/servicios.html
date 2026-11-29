@@ -66,6 +66,24 @@
             <input type="hidden" id="sv-edit-idx" value="" />
 
             <div class="svc-field">
+              <label>Foto del servicio <span class="muted" style="font-weight:400;">(opcional)</span></label>
+              <div class="svc-photo-box">
+                <div class="svc-photo-preview" id="sv-foto-preview" title="Adjuntar foto del servicio">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </div>
+                <div class="svc-photo-meta">
+                  <strong id="sv-foto-title">Adjunta una imagen representativa</strong>
+                  <small>Se mostrará en tu catálogo y en tu página pública de reservas (JPG, PNG o WebP).</small>
+                  <div class="svc-photo-actions">
+                    <button type="button" class="mini-act" id="sv-foto-btn">Adjuntar foto</button>
+                    <button type="button" class="mini-act danger hidden" id="sv-foto-quitar">Quitar</button>
+                  </div>
+                </div>
+                <input type="file" id="sv-foto-input" accept="image/*" hidden />
+              </div>
+            </div>
+
+            <div class="svc-field">
               <label for="sv-nombre">Nombre</label>
               <input id="sv-nombre" type="text" class="svc-box-input" maxlength="60" placeholder="Nombre del servicio" autocomplete="off" />
             </div>

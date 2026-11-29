@@ -4,6 +4,53 @@ let svcSortAsc = true;
 let svcVistaModo = "lista";
 let svcTrabSeleccionados = [];
 let svcComisionesFijasTmp = [];
+let svcFotoActual = "";
+
+function renderPreviewFotoServicio() {
+  const prev = $("sv-foto-preview");
+  const btn = $("sv-foto-btn");
+  const quitar = $("sv-foto-quitar");
+  const title = $("sv-foto-title");
+  if (!prev) return;
+  if (svcFotoActual) {
+    prev.innerHTML = `<img src="${escapeHtml(svcFotoActual)}" alt="Foto del servicio" />`;
+    if (btn) btn.textContent = "Cambiar foto";
+    if (title) title.textContent = "Foto del servicio cargada";
+    quitar?.classList.remove("hidden");
+  } else {
+    prev.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`;
+    if (btn) btn.textContent = "Adjuntar foto";
+    if (title) title.textContent = "Adjunta una imagen representativa";
+    quitar?.classList.add("hidden");
+  }
+}
+
+function comprimirFotoServicio(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Archivo de imagen inválido."));
+      img.onload = () => {
+        const maxSide = 480;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else { w = Math.round((w * maxSide) / h); h = maxSide; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 function renderServicios() {
   const q = ($("svc-buscar")?.value || "").trim().toLowerCase();
@@ -46,8 +93,13 @@ function renderServicios() {
     ? filas.map(({ s, idx, activo, cat, precio }) => `
         <tr>
           <td>
-            <strong>${escapeHtml(s.nombre)}</strong>
-            ${s.interno ? `<span class="fin-origen-tag" style="margin-left:0.4rem">Interno</span>` : ""}
+            <div class="svc-row-name">
+              ${s.foto ? `<img class="svc-thumb" src="${escapeHtml(s.foto)}" alt="${escapeHtml(s.nombre)}" />` : ""}
+              <div>
+                <strong>${escapeHtml(s.nombre)}</strong>
+                ${s.interno ? `<span class="fin-origen-tag" style="margin-left:0.4rem">Interno</span>` : ""}
+              </div>
+            </div>
           </td>
           <td class="muted">${escapeHtml(cat)} · Comisión ${Number(s.comision ?? 40)}%</td>
           <td><strong>${money(precio)}</strong></td>
@@ -71,9 +123,12 @@ function renderServicios() {
     ? filas.map(({ s, idx, activo, cat, precio }) => `
         <div class="svc-card-item">
           <div class="svc-card-top">
-            <div>
-              <strong>${escapeHtml(s.nombre)}</strong>
-              <div class="svc-card-meta">${escapeHtml(cat)} · ${Number(s.duracion || 30)} min · Comisión ${Number(s.comision ?? 40)}%</div>
+            <div class="svc-row-name">
+              ${s.foto ? `<img class="svc-thumb" src="${escapeHtml(s.foto)}" alt="${escapeHtml(s.nombre)}" />` : ""}
+              <div>
+                <strong>${escapeHtml(s.nombre)}</strong>
+                <div class="svc-card-meta">${escapeHtml(cat)} · ${Number(s.duracion || 30)} min · Comisión ${Number(s.comision ?? 40)}%</div>
+              </div>
             </div>
             <span class="eq-badge-estado ${activo ? "activo" : "inactivo"}">${activo ? "Activo" : "Inactivo"}</span>
           </div>
@@ -146,6 +201,8 @@ function abrirFormServicio(idx = null) {
   $("svc-form-title").textContent = editando ? "Editar Servicio" : "Crear Servicio";
 
   const s = editando ? store.servicios[idx] : null;
+  svcFotoActual = s?.foto || "";
+  renderPreviewFotoServicio();
   $("sv-nombre").value = s ? s.nombre || "" : "";
   $("sv-desc").value = s ? s.descripcion || "" : "";
 
@@ -259,6 +316,29 @@ TurnixInits.push(() => {
     }
   });
 
+  // Adjuntar / quitar foto del servicio
+  const abrirSelectorFotoSvc = () => $("sv-foto-input")?.click();
+  $("sv-foto-btn")?.addEventListener("click", abrirSelectorFotoSvc);
+  $("sv-foto-preview")?.addEventListener("click", abrirSelectorFotoSvc);
+  $("sv-foto-quitar")?.addEventListener("click", () => {
+    svcFotoActual = "";
+    renderPreviewFotoServicio();
+  });
+  $("sv-foto-input")?.addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      return toast("Selecciona una imagen válida (JPG, PNG o WebP)");
+    }
+    try {
+      svcFotoActual = await comprimirFotoServicio(file);
+      renderPreviewFotoServicio();
+    } catch (err) {
+      toast(err?.message || "No se pudo cargar la foto");
+    }
+  });
+
   // Formateo de precio COP, comisión y botones rápidos de duración
   $("sv-precio").addEventListener("input", e => formatearMiles(e.target));
   $("sv-dur-chips")?.addEventListener("click", e => {
@@ -299,6 +379,7 @@ TurnixInits.push(() => {
       id: prev ? prev.id : `sv-${Date.now()}`,
       nombre,
       descripcion,
+      foto: svcFotoActual || "",
       categoria: prev?.categoria || "General",
       duracion,
       precio,
