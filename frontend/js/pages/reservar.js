@@ -144,6 +144,8 @@
     }
   }
 
+  const descAbiertas = new Set();
+
   function renderServicios() {
     const list = pubData?.servicios || [];
     if (!list.length) {
@@ -175,7 +177,10 @@
             <strong style="color:var(--pub-text);padding-right:1.25rem;">${s.nombre}</strong>
           </div>
           ${s.descripcion
-            ? `<p style="margin:0.3rem 0 0.35rem;font-size:0.8rem;line-height:1.4;color:var(--pub-muted);text-align:left;">${String(s.descripcion).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`
+            ? `
+              <p class="pub-svc-desc ${descAbiertas.has(origIdx) ? "" : "hidden"}" style="margin:0.3rem 0 0.25rem;font-size:0.8rem;line-height:1.42;color:var(--pub-muted);text-align:left;">${String(s.descripcion).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+              <span class="pub-svc-more" role="button" tabindex="0" data-svc-more="${origIdx}" style="align-self:flex-start;font-size:0.76rem;font-weight:700;color:var(--pub-gold);text-decoration:underline;margin:0.1rem 0 0.2rem;cursor:pointer;">${descAbiertas.has(origIdx) ? "Ver menos" : "Ver más"}</span>
+            `
             : ""}
           <small>⏱ ${s.duracion} min · ${s.categoria || "General"}</small>
           ${s.precio !== null ? `<span class="pub-svc-price">${money(s.precio)}</span>` : ""}
@@ -561,6 +566,16 @@
   $("pub-svc-search")?.addEventListener("input", renderServicios);
 
   $("pub-services-grid").addEventListener("click", e => {
+    const moreBtn = e.target.closest("[data-svc-more]");
+    if (moreBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = Number(moreBtn.dataset.svcMore);
+      if (descAbiertas.has(idx)) descAbiertas.delete(idx);
+      else descAbiertas.add(idx);
+      renderServicios();
+      return;
+    }
     const btn = e.target.closest("[data-svc-idx]");
     if (!btn) return;
     selServicio = pubData.servicios[Number(btn.dataset.svcIdx)];
