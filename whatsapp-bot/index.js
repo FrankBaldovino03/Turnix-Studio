@@ -60,7 +60,7 @@ function guardarEstadoJson(db) {
 }
 
 function reportarEstadoSesion(telefono, estado, qrDataUrl = "", numeroVinculado = "") {
-  if (!telefono || telefono === "default") return;
+  if (!telefono) return;
   const db = leerEstadoJson();
   db.whatsapp_bot_sessions = db.whatsapp_bot_sessions || {};
   const sess = db.whatsapp_bot_sessions[telefono] || { telefono };
@@ -1527,7 +1527,9 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
               });
               const dataCli = await resCli.json();
               replyCli = dataCli?.reply || null;
-            } catch (_) {}
+            } catch (errCli) {
+              console.error("[Bot Negocio] Error /api/whatsapp/ask:", errCli?.message || errCli);
+            }
           }
           if (!replyCli) {
             replyCli = "Por favor, selecciona una de las opciones disponibles o escribe *Menú* para ver todas las opciones.";
@@ -1593,7 +1595,9 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
               }
             }
           }
-        } catch (_) {}
+        } catch (errSys) {
+          console.error("[Bot Sistema] Error /api/whatsapp/ask:", errSys?.message || errSys);
+        }
       }
     });
   } finally {
