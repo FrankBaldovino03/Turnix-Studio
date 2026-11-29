@@ -107,7 +107,12 @@ def whatsapp_ask():
     if modo_cliente:
         respuesta = responder_bot_cliente_local(mensaje, estado)
     else:
-        respuesta = responder_asistente_turnix(mensaje, estado, ya_saludado=ya_saludado)
+        respuesta = responder_asistente_turnix(
+            mensaje,
+            estado,
+            ya_saludado=ya_saludado,
+            remitente_id=normalizar_telefono_co(tel) or str(tel or "").strip(),
+        )
     return jsonify(ok=True, authorized=True, telefono=normalizar_telefono_co(tel), reply=respuesta)
 
 
