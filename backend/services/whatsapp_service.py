@@ -6,6 +6,7 @@ import threading
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta
@@ -698,22 +699,21 @@ def registrar_reserva_publica(slug: str, data: dict) -> tuple[bool, dict]:
     usr = estado.get("user") or {}
     neg_nombre = usr.get("nombre") or "Nuestro Estudio"
     ubicacion = ", ".join(x for x in [usr.get("direccion"), usr.get("ciudad")] if x) or "En nuestro local"
+    maps_query = ", ".join(x for x in [usr.get("direccion"), usr.get("ciudad")] if x) or neg_nombre or "Colombia"
+    maps_url = f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(maps_query, safe='')}"
     hora_ini_12 = _fmt_hora12(hora)
-    hora_fin_12 = _fmt_hora12(nueva_cita["horaFin"])
+    hora_ini_12_upper = _fmt_hora12_upper(hora)
+    fecha_bonita = _fmt_dia_fecha_es(fecha)
     codigo_reserva = f"TX-{str(nueva_cita['id'])[-5:]}"
 
     mensaje_wa = (
-        f"✅ *¡Reserva confirmada en {neg_nombre}!*\n"
-        f"Código: *{codigo_reserva}*\n\n"
-        f"Hola *{nombre}*, tu cita quedó agendada con éxito:\n"
-        f"• *Servicio:* {serv_nombre} ({_money(precio)})\n"
-        f"• *Profesional:* {esp_nombre}\n"
-        f"• *Fecha:* {fecha}\n"
-        f"• *Horario:* {hora_ini_12} – {hora_fin_12}\n"
-        f"• *Dirección:* {ubicacion}\n\n"
-        "⏰ *Importante:* Por favor recuerda llegar *15 minutos antes* de tu hora agendada. "
-        "(Te enviaremos un recordatorio automático 20 minutos antes de tu cita).\n\n"
-        "¡Te esperamos! Si tienes alguna consulta, puedes responder a este mensaje."
+        f"✅ *{nombre}, ¡tu cita está confirmada!*\n\n"
+        f"✂️ *Servicio:* {serv_nombre} ({_money(precio)} COP · {duracion} min)\n"
+        f"💈 *Especialista:* {esp_nombre}\n"
+        f"📅 *Fecha y Hora:* {fecha_bonita} · {hora_ini_12_upper}\n"
+        f"📍 *Ubicación:* {maps_url}\n\n"
+        "⏰ _Te sugerimos llegar *15 minutos antes*. Recibirás un recordatorio automático 20 minutos antes de tu cita._\n\n"
+        "_(Si necesitas modificar o cancelar tu cita, responde *5* o escribe *Menú*)_."
     )
 
     tel_neg_out = normalizar_telefono_co(estado.get("telefono", "") or usr.get("telefono", ""))
@@ -1488,6 +1488,29 @@ def _fmt_hora12(hhmm: str) -> str:
     suf = "pm" if hi >= 12 else "am"
     h12 = hi % 12 or 12
     return f"{h12}:{m}{suf}"
+
+
+def _fmt_hora12_upper(hhmm: str) -> str:
+    if not hhmm or ":" not in hhmm:
+        return hhmm or ""
+    h, m = hhmm.split(":", 1)
+    hi = int(h)
+    suf = "PM" if hi >= 12 else "AM"
+    h12 = hi % 12 or 12
+    return f"{h12}:{m.zfill(2)} {suf}"
+
+
+def _fmt_dia_fecha_es(iso_fecha: str) -> str:
+    try:
+        dt = datetime.strptime(str(iso_fecha).strip()[:10], "%Y-%m-%d")
+        dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+        meses = [
+            "enero", "febrero", "marzo", "abril", "mayo", "junio",
+            "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+        ]
+        return f"{dias[dt.weekday()]}, {dt.day} de {meses[dt.month - 1]}"
+    except Exception:
+        return str(iso_fecha or "")
 
 
 def _resolver_periodo(q: str):
