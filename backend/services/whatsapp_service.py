@@ -1591,10 +1591,94 @@ def _responder_con_gemini(pregunta: str, contexto: dict) -> str | None:
         return None
 
 
+def _responder_asesor_comercial_gemini(pregunta: str, ya_saludado: bool = False) -> str | None:
+    """Asesor comercial inteligente con Gemini para prospectos que llegan desde la Landing Page sin conocer el software."""
+    try:
+        reload_env()
+    except Exception:
+        pass
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    modelo = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+    base_url = os.getenv("TURNIX_PUBLIC_URL", "").strip().rstrip("/") or "https://turnix-studio-production.up.railway.app"
+    link_registro = f"{base_url}/registro"
+
+    regla_saludo = (
+        "NO saludes al inicio de tu respuesta (no digas 'Hola', '¡Hola!', 'Buenos días', 'Buenas tardes', 'Buenas noches' ni 'Bienvenido/a'); ya saludaste antes en esta conversación, así que responde directo con calidez."
+        if ya_saludado
+        else "Empieza con un saludo breve, cálido y cercano (solo esta primera vez), transmitiendo confianza y entusiasmo."
+    )
+
+    instrucciones = (
+        "Eres el asesor comercial estrella de *Turnix Studio* por WhatsApp (software colombiano todo en uno para barberías, salones de belleza, estudios de uñas, estéticas y spas). "
+        "Hablas con personas que llegan desde la página web buscando información y que todavía NO conocen el software. "
+        f"{regla_saludo} "
+        "Tu objetivo es enamorar, resolver dudas con claridad y guiar suavemente al prospecto para que cree su cuenta gratis y se convierta en cliente de Turnix Studio. "
+        "Estilo: español colombiano cercano, profesional, empático y persuasivo (formato WhatsApp con *negritas*, viñetas cortas y máximo 1-2 emojis sutiles; sin bloques largos ni tablas Markdown). "
+        "Beneficios clave que debes destacar según lo que pregunte el cliente:\n"
+        "- *Agenda y reservas online 24/7*: enlace propio para que los clientes agenden solos sin crear cuenta ni esperar respuesta.\n"
+        "- *Bot de WhatsApp en el propio número del negocio*: atiende clientes 24/7, agenda citas, envía recordatorios 20 min antes y reactiva clientes cada 15 días en automático.\n"
+        "- *Nómina, comisiones y portal de especialistas*: cada barbero/estilista ve sus citas y ganancias desde su celular, sin peleas ni cuentas manuales.\n"
+        "- *Cierre de caja e inventario*: separa efectivo y Nequi/transferencias y muestra la ganancia libre real del negocio.\n"
+        "- *Súper fácil de usar*: se configura en 2 minutos desde el celular o PC.\n"
+        f"- *Prueba sin riesgo*: *15 días 100% GRATIS* sin tarjeta de crédito en {link_registro} (luego Plan Premium accesible en COP por Nequi).\n"
+        "REGLA DE ENGANCHE: siempre cierra con una pregunta corta y amable para mantener viva la conversación (por ejemplo, preguntarle qué tipo de negocio tiene, cuántos especialistas maneja, o si quiere que le ayude a activar sus 15 días gratis ahora mismo)."
+    )
+
+    body = json.dumps({
+        "system_instruction": {"parts": [{"text": instrucciones}]},
+        "contents": [{
+            "role": "user",
+            "parts": [{"text": f"Mensaje del prospecto interesado:\n{pregunta}"}],
+        }],
+        "generationConfig": {"temperature": 0.55, "maxOutputTokens": 500},
+    }).encode("utf-8")
+
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            cands = data.get("candidates") or []
+            if not cands:
+                return None
+            parts = ((cands[0].get("content") or {}).get("parts")) or []
+            texto = "".join(p.get("text", "") for p in parts).strip()
+            if not texto:
+                return None
+            return _quitar_saludo_inicial(texto) if ya_saludado else texto
+    except Exception as e:
+        print(f"[Turnix Asesor Comercial] Error Gemini: {e}")
+        return None
+
+
+def _mensaje_bienvenida_comercial(ya_saludado: bool = False) -> str:
+    base_url = os.getenv("TURNIX_PUBLIC_URL", "").strip().rstrip("/") or "https://turnix-studio-production.up.railway.app"
+    link_registro = f"{base_url}/registro"
+    encabezado = (
+        "En *Turnix Studio* ayudamos a barberías, salones de belleza, estudios de uñas y spas en Colombia a organizar y hacer crecer su negocio en piloto automático:\n\n"
+        if ya_saludado
+        else "👋 ¡Hola! Qué alegría saludarte, bienvenido/a a *Turnix Studio* ✨\n\n"
+        "Ayudamos a barberías, salones de belleza, estudios de uñas y spas en Colombia a llenar su agenda en piloto automático:\n\n"
+    )
+    return (
+        f"{encabezado}"
+        "📅 *Reservas online 24/7* sin que tus clientes creen cuenta.\n"
+        "🤖 *Bot de WhatsApp en tu propio número* que agenda, recuerda citas y recupera clientes cada 15 días.\n"
+        "💸 *Nómina, comisiones y cierre de caja* calculados al instante.\n\n"
+        f"🎁 Puedes probarlo *15 días totalmente GRATIS* (sin tarjeta de crédito) aquí:\n👉 {link_registro}\n\n"
+        "Cuéntame, ¿qué tipo de negocio tienes y cuántos especialistas trabajan contigo? Así te muestro cómo Turnix Studio te puede ahorrar horas cada semana 😊"
+    )
+
+
 def responder_asistente_turnix(pregunta: str, estado: dict | None, ya_saludado: bool = False) -> str:
     q = _norm(pregunta)
     q = re.sub(r"^(?:hey|ei|hay|oye|hola)\s+turnix\s*", "", q).strip()
     if not q:
+        if not estado or not estado.get("store"):
+            return _mensaje_bienvenida_comercial(ya_saludado=ya_saludado)
         pref = "" if ya_saludado else "¡Hola! "
         return (
             f"{pref}Soy *Turnix Asistente*. Pregúntame lo que necesites sobre tu negocio:\n"
@@ -1605,17 +1689,19 @@ def responder_asistente_turnix(pregunta: str, estado: dict | None, ya_saludado: 
             "• Clientes y recordatorios de 15 días"
         )
 
+    # Si viene desde el botón de WhatsApp de la Landing Page ("asesoría personalizada sobre el software")
+    es_lead_landing = bool(re.search(r"\b(asesoria personalizada|conocer el software|informacion del software|quiero probar turnix|como funciona turnix)\b", q))
+    if es_lead_landing:
+        return _mensaje_bienvenida_comercial(ya_saludado=ya_saludado)
+
+    # Si el remitente aún NO tiene un negocio vinculado, atenderlo como prospecto comercial para engancharlo y convertirlo en cliente
     if not estado or not estado.get("store"):
-        resp_ia_general = _responder_con_gemini(
-            pregunta,
-            {"estadoCuenta": "sin_negocio_vinculado", "nota": "Responde sobre el sistema Turnix Studio o guía al usuario para vincular su número en Configuración → Editar perfil."},
-        )
-        if resp_ia_general:
-            return resp_ia_general
-        return (
-            "Aún no tengo datos sincronizados de tu negocio. "
-            "Abre Turnix en tu navegador, guarda tu número en *Configuración → Editar perfil* y vuelve a escribirme."
-        )
+        if not ya_saludado and re.match(r"^(hola|buenos dias|buenas tardes|buenas noches|hey|saludos|info|informacion)\b", q):
+            return _mensaje_bienvenida_comercial(ya_saludado=False)
+        resp_comercial = _responder_asesor_comercial_gemini(pregunta, ya_saludado=ya_saludado)
+        if resp_comercial:
+            return resp_comercial
+        return _mensaje_bienvenida_comercial(ya_saludado=ya_saludado)
 
     st = estado["store"]
     usr = estado.get("user") or {}

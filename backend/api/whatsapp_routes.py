@@ -103,7 +103,7 @@ def whatsapp_ask():
     resp_encuesta = procesar_respuesta_encuesta(tel, mensaje)
     if resp_encuesta:
         return jsonify(ok=True, authorized=True, survey=True, telefono=normalizar_telefono_co(tel), reply=resp_encuesta)
-    estado = obtener_estado_por_telefono(negocio_tel or tel)
+    estado = obtener_estado_por_telefono(negocio_tel or tel, estricto=not modo_cliente)
     if modo_cliente:
         respuesta = responder_bot_cliente_local(mensaje, estado)
     else:
