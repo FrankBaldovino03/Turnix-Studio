@@ -30,7 +30,7 @@ const SESSIONS_ROOT = CUSTOM_DATA_DIR
   : path.join(__dirname, "sessions");
 const QR_PNG_PATH = process.env.QR_PNG_PATH || (CUSTOM_DATA_DIR ? path.join(CUSTOM_DATA_DIR, "whatsapp", "qr_whatsapp.png") : path.join(__dirname, "qr_whatsapp.png"));
 const TIMEOUT_CIERRE_MS = 15 * 60 * 1000; // 15 minutos
-const TIMEOUT_RESOLVI_DUDA_MS = 30 * 1000; // 30 segundos
+const TIMEOUT_RESOLVI_DUDA_MS = 3 * 60 * 1000; // 3 minutos
 
 if (!fs.existsSync(SESSIONS_ROOT)) {
   fs.mkdirSync(SESSIONS_ROOT, { recursive: true });
