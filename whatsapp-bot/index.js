@@ -879,7 +879,7 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
 
   const mapsUrl = construirUrlMaps(usr, neg);
 
-  const cliConocido = buscarClienteRegistrado(st, remitenteNum, jid);
+  const cliConocido = buscarClienteRegistrado(st, remitenteNum, remitenteJid);
   const saludoNombre = cliConocido?.nombre ? ` *${cliConocido.nombre}*` : "";
   const menuPrincipal = (omitirSaludo = yaSaludado) =>
     (omitirSaludo
@@ -1114,7 +1114,7 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
       }
 
       // Paso 5: Identificación automática del cliente (si ya conocemos su número/JID, confirma directo sin pedir el nombre)
-      const cliReg = buscarClienteRegistrado(st, remitenteNum, jid);
+      const cliReg = buscarClienteRegistrado(st, remitenteNum, remitenteJid);
       if (cliReg?.nombre) {
         fl.nombre = cliReg.nombre;
         return guardarYConfirmarDirecto(fl);
@@ -1224,7 +1224,7 @@ function responderClienteLocalDirecto(negocioTel, remitenteNum, texto, remitente
       if (matchHora) {
         fl.hora = matchHora.hora;
         fl.especialistaFinal = matchHora.especialista;
-        const cliReg = buscarClienteRegistrado(st, remitenteNum, jid);
+        const cliReg = buscarClienteRegistrado(st, remitenteNum, remitenteJid);
         if (cliReg?.nombre) {
           fl.nombre = cliReg.nombre;
           return guardarYConfirmarDirecto(fl);
