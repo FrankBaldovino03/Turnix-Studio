@@ -168,12 +168,16 @@
       ? filtrados.map(({ s, origIdx }) => `
         <button type="button" class="pub-svc-card ${selServicio?.nombre === s.nombre ? "active" : ""}" data-svc-idx="${origIdx}">
           <span class="pub-svc-ck">✓</span>
-          <div style="display:flex;align-items:center;gap:0.65rem;color:var(--pub-gold);">
-            ${s.foto
-              ? `<img src="${s.foto}" alt="${s.nombre}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--pub-border);" />`
-              : iconoServicioSvg(`${s.nombre} ${s.categoria || ""}`, 24)}
-            <strong style="color:var(--pub-text);padding-right:1rem;">${s.nombre}</strong>
+          ${s.foto
+            ? `<img src="${s.foto}" alt="${s.nombre}" style="width:100%;height:126px;border-radius:10px;object-fit:cover;display:block;margin-bottom:0.6rem;border:1px solid var(--pub-border);" />`
+            : ""}
+          <div style="display:flex;align-items:center;gap:0.55rem;color:var(--pub-gold);">
+            ${!s.foto ? iconoServicioSvg(`${s.nombre} ${s.categoria || ""}`, 24) : ""}
+            <strong style="color:var(--pub-text);padding-right:1.25rem;">${s.nombre}</strong>
           </div>
+          ${s.descripcion
+            ? `<p style="margin:0.3rem 0 0.35rem;font-size:0.8rem;line-height:1.4;color:var(--pub-muted);text-align:left;">${String(s.descripcion).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`
+            : ""}
           <small>⏱ ${s.duracion} min · ${s.categoria || "General"}</small>
           ${s.precio !== null ? `<span class="pub-svc-price">${money(s.precio)}</span>` : ""}
         </button>

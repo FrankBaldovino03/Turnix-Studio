@@ -330,6 +330,12 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
             cfg = store_data.get("configuracion") or {}
             tel = _tel_co(user_data.get("telefono") or "") or "+570000000000"
 
+            # Guardar mapa de fotos de servicios dentro de tema_config (JSONB) para persistencia inmediata en Supabase
+            srv_photos_map = {}
+            for s in (store_data.get("servicios") or []):
+                if isinstance(s, dict) and s.get("nombre") and s.get("foto"):
+                    srv_photos_map[_norm(s.get("nombre"))] = str(s.get("foto"))
+
             # El nombre del negocio es inmutable una vez creada la cuenta (no se incluye en UPDATE)
             est_payload = {
                 "tipo_negocio": str(user_data.get("vertical") or "Barbería"),
@@ -351,6 +357,7 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
                     "colorTema": cfg.get("colorTema") or "purple",
                     "apariencia": cfg.get("apariencia") or "auto",
                     "modoConfirmacionEnlace": cfg.get("modoConfirmacionEnlace") or "libre",
+                    "servicePhotos": srv_photos_map,
                 },
                 "mostrar_precio_enlace": cfg.get("mostrarPrecioEnlace", True) is not False,
                 "wizard_completado": bool(store_data.get("wizardDismissed")),
@@ -885,6 +892,11 @@ def cargar_store_desde_supabase(est: dict, usar_cache: bool = True) -> dict:
                 "nombre": s["nombre"],
                 "categoria": s.get("categoria") or "Servicios",
                 "descripcion": s.get("descripcion") or "",
+                "foto": (
+                    ((est.get("tema_config") or {}).get("servicePhotos") or {}).get(_norm(s["nombre"]), "")
+                    if isinstance(est.get("tema_config"), dict)
+                    else ""
+                ),
                 "precio": float(s.get("precio") or 0),
                 "comision": float(s.get("comision_pct") if s.get("comision_pct") is not None else 40),
                 "duracion": int(s.get("duracion_minutos") or 45),

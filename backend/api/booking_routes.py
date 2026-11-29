@@ -36,6 +36,7 @@ def public_booking_info(slug):
         {
             "id": s.get("id"),
             "nombre": s.get("nombre"),
+            "descripcion": s.get("descripcion") or "",
             "categoria": s.get("categoria") or "Servicios",
             "duracion": s.get("duracion") or 45,
             "precio": s.get("precio") if mostrar_precio else None,
