@@ -9,12 +9,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from config.settings import DATA_PATH, reload_env
 
 BOT_WHATSAPP_NUMBER = "573015454159"
 _STATE_LOCK = threading.RLock()
+_TZ_COLOMBIA = timezone(timedelta(hours=-5))
+
+
+def _ahora_colombia() -> datetime:
+    """Devuelve la fecha/hora actual en Colombia (UTC-5) como datetime naive para comparar con horarios locales."""
+    return datetime.now(_TZ_COLOMBIA).replace(tzinfo=None)
 
 
 def normalizar_telefono_co(raw: str) -> str:
@@ -722,11 +728,11 @@ def registrar_reserva_publica(slug: str, data: dict) -> tuple[bool, dict]:
         "mensaje": mensaje_wa,
     })
 
-    # Programar recordatorio automático 20 minutos antes de la cita
+    # Programar recordatorio automático exactamente 20 minutos antes de la cita (hora Colombia UTC-5)
     try:
         dt_cita = datetime.strptime(f"{fecha} {hora}", "%Y-%m-%d %H:%M")
         dt_rec = dt_cita - timedelta(minutes=20)
-        ya_paso_ventana = datetime.now() > dt_rec + timedelta(minutes=5)
+        ya_paso_ventana = _ahora_colombia() > dt_rec + timedelta(seconds=90)
         msg_recordatorio = (
             f"🔔 *Recordatorio de tu cita en {neg_nombre}*\n\n"
             f"Hola *{nombre}*, te recordamos que tu cita de *{serv_nombre}* con *{esp_nombre}* "
@@ -812,15 +818,15 @@ def _consumir_whatsapp_outbox_unlocked() -> list:
     if items:
         db["whatsapp_outbox"] = []
 
-    # Verificar si hay recordatorios exactamente 20 minutos antes de la cita listos para enviar
+    # Verificar si hay recordatorios exactamente 20 minutos antes de la cita listos para enviar (hora Colombia UTC-5)
     reminders = db.get("whatsapp_reminders") or []
-    ahora = datetime.now()
+    ahora = _ahora_colombia()
     for rem in reminders:
         if rem.get("enviado"):
             continue
         try:
-            dt_send = datetime.fromisoformat(rem["send_at"])
-            datetime.fromisoformat(rem["cita_at"])
+            dt_send = datetime.fromisoformat(str(rem["send_at"])[:19])
+            datetime.fromisoformat(str(rem["cita_at"])[:19])
         except Exception:
             rem["enviado"] = True
             changed = True
@@ -832,7 +838,7 @@ def _consumir_whatsapp_outbox_unlocked() -> list:
             changed = True
             continue
 
-        # Enviar puntualmente cuando llegamos al minuto 20 antes de la cita (dt_send <= ahora <= dt_send + 90s)
+        # Enviar puntualmente cuando llegamos exactamente al minuto 20 antes de la cita (dt_send <= ahora <= dt_send + 90s)
         if ahora >= dt_send:
             rem["enviado"] = True
             changed = True
@@ -844,7 +850,8 @@ def _consumir_whatsapp_outbox_unlocked() -> list:
             })
             enviar_mensaje_whatsapp(rem.get("to", ""), rem.get("mensaje", ""))
             correo_rem = rem.get("correo") or ""
-            if correo_rem and "@" in correo_rem:
+            if correo_rem and "@" in correo_rem and not rem.get("correo_enviado_rem"):
+                rem["correo_enviado_rem"] = True
                 threading.Thread(
                     target=enviar_correo_recordatorio,
                     args=(
@@ -869,7 +876,7 @@ def procesar_recordatorios_correo() -> int:
     with _STATE_LOCK:
         db = cargar_estados()
         reminders = db.get("whatsapp_reminders") or []
-        ahora = datetime.now()
+        ahora = _ahora_colombia()
         changed = False
         for rem in reminders:
             if rem.get("correo_enviado_rem"):
@@ -880,12 +887,12 @@ def procesar_recordatorios_correo() -> int:
                 changed = True
                 continue
             try:
-                dt_send = datetime.fromisoformat(rem["send_at"])
+                dt_send = datetime.fromisoformat(str(rem["send_at"])[:19])
             except Exception:
                 rem["correo_enviado_rem"] = True
                 changed = True
                 continue
-            if ahora > dt_send + timedelta(minutes=5):
+            if ahora > dt_send + timedelta(seconds=90):
                 rem["correo_enviado_rem"] = True
                 changed = True
                 continue

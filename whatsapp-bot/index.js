@@ -731,13 +731,16 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
     db.latest.store = st;
   }
 
-  // Programar recordatorio automático 20 minutos antes
-  const dtCita = new Date(`${flow.fecha}T${flow.hora}:00`);
-  if (!Number.isNaN(dtCita.getTime())) {
-    const dtRec = new Date(dtCita.getTime() - 20 * 60 * 1000);
-    const yaPaso = Date.now() > dtRec.getTime() + 5 * 60 * 1000;
+  // Programar recordatorio automático exactamente 20 minutos antes (hora oficial de Colombia UTC-5)
+  const citaMs = Date.parse(`${flow.fecha}T${String(flow.hora).slice(0, 5)}:00-05:00`);
+  if (!Number.isNaN(citaMs)) {
+    const recMs = citaMs - 20 * 60 * 1000;
+    const yaPaso = Date.now() > recMs + 90 * 1000;
     const pad = n => String(n).padStart(2, "0");
-    const toLocalIso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+    const toColombiaIso = ms => {
+      const d = new Date(ms - 5 * 60 * 60 * 1000);
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:00`;
+    };
     db.whatsapp_reminders = db.whatsapp_reminders || [];
     db.whatsapp_reminders.push({
       id: `rem-${id}`,
@@ -750,8 +753,8 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
       negocio: neg,
       ubicacion,
       cita: nuevaCita,
-      send_at: toLocalIso(dtRec),
-      cita_at: toLocalIso(dtCita),
+      send_at: toColombiaIso(recMs),
+      cita_at: toColombiaIso(citaMs),
       mensaje:
         `⏰ *Recordatorio de cita · ${neg}*\n` +
         `Hola *${nuevaCita.cliente}*, tu turno de *${nuevaCita.servicio}* con *${nuevaCita.especialista}* ` +
@@ -1651,23 +1654,30 @@ async function procesarOutboxYRecordatorios() {
     changed = true;
   }
 
-  // Revisar recordatorios programados 20 minutos antes de la cita (ventana de tolerancia de 5 minutos)
+  // Revisar recordatorios programados exactamente 20 minutos antes de la cita (siempre en hora Colombia UTC-5)
   const reminders = Array.isArray(db.whatsapp_reminders) ? db.whatsapp_reminders : [];
-  const ahora = new Date();
+  const ahoraMs = Date.now();
+  const parseColombiaMs = isoStr => {
+    const clean = String(isoStr || "").trim().slice(0, 19);
+    if (!clean) return NaN;
+    return Date.parse(`${clean}-05:00`);
+  };
   for (const rem of reminders) {
     if (rem.enviado) continue;
-    const dtSend = new Date(rem.send_at);
-    if (Number.isNaN(dtSend.getTime())) {
+    const sendMs = parseColombiaMs(rem.send_at);
+    if (Number.isNaN(sendMs)) {
       rem.enviado = true;
       changed = true;
       continue;
     }
-    if (ahora.getTime() > dtSend.getTime() + 5 * 60 * 1000) {
+    // Si ya pasó la ventana de 20 minutos antes (por más de 90s), descartar
+    if (ahoraMs > sendMs + 90 * 1000) {
       rem.enviado = true;
       changed = true;
       continue;
     }
-    if (ahora.getTime() >= dtSend.getTime()) {
+    // Enviar puntualmente solo cuando llegue el minuto exacto (20 min antes, NUNCA antes)
+    if (ahoraMs >= sendMs) {
       const inst = elegirSocketParaEnvio(rem.negocioTel);
       if (!inst?.sock) continue;
       rem.enviado = true;
