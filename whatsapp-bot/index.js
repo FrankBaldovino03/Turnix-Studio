@@ -493,58 +493,93 @@ function calcularHorariosDisponibles(st, fechaISO, espNombre, durSvc, desdeMinFi
     ? especialistas.find(e => normalizarTxt(e.nombre) === normalizarTxt(espNombre))
     : null;
 
-  const citas = [...(st.citas || []), ...(st.publicQueue || [])];
-  const slots = [];
+  const citas = [
+    ...(st.citas || []),
+    ...(st.publicQueue || []).map(it => it?.cita || it),
+  ].filter(Boolean);
 
-  // Candidatos cada 15 min + horas exactas en las que termina cada cita del día (ej. 8:45, 9:35, 10:00)
-  const candidatosSet = new Set();
-  for (let m = iniMin; m + dur <= finMin; m += 15) {
-    candidatosSet.add(m);
+  const hhmmAMin = h => {
+    const [hh, mm] = String(h || "00:00").slice(0, 5).split(":").map(Number);
+    return (hh || 0) * 60 + (mm || 0);
+  };
+
+  const ocupadasDia = citas
+    .filter(c => c.fecha === fechaISO && c.estado !== "cancelada")
+    .map(c => {
+      const ini = hhmmAMin(c.hora);
+      const fin = c.horaFin ? hhmmAMin(c.horaFin) : ini + 45;
+      return {
+        especialista: normalizarTxt(c.especialista || ""),
+        ini,
+        fin: Math.max(ini + 5, fin),
+      };
+    });
+
+  const tramosDia = [];
+  if (turnosNegocioDia) {
+    if (turnosNegocioDia.mananaActiva) {
+      tramosDia.push([turnoAMin(turnosNegocioDia.mananaIni), turnoAMin(turnosNegocioDia.mananaFin)]);
+    }
+    if (turnosNegocioDia.tardeActiva) {
+      tramosDia.push([turnoAMin(turnosNegocioDia.tardeIni), turnoAMin(turnosNegocioDia.tardeFin)]);
+    }
+  } else {
+    tramosDia.push([iniMin, finMin]);
   }
-  citas.forEach(c => {
-    if (!c || c.fecha !== fechaISO || c.estado === "cancelada") return;
-    const hf = String(c.horaFin || "").slice(0, 5);
-    if (hf.includes(":")) {
-      const [hh, mm] = hf.split(":").map(Number);
-      const finC = (hh || 0) * 60 + (mm || 0);
-      if (finC >= iniMin && finC + dur <= finMin) candidatosSet.add(finC);
-    }
-  });
-  const candidatos = [...candidatosSet].sort((a, b) => a - b);
 
-  for (const m of candidatos) {
-    if (esHoy && m <= col.horaMin) continue;
-    if (desdeMinFiltro !== null && m < desdeMinFiltro) continue;
-
-    // Verificar turnos del negocio (o excepción de ese día)
-    if (turnosNegocioDia) {
-      const trN = turnosNegocioDia;
-      const enMN = trN.mananaActiva && m >= turnoAMin(trN.mananaIni) && (m + dur) <= turnoAMin(trN.mananaFin);
-      const enTN = trN.tardeActiva && m >= turnoAMin(trN.tardeIni) && (m + dur) <= turnoAMin(trN.tardeFin);
-      if (!enMN && !enTN) continue;
-    }
-
-    const hhmm = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-    const horaFin = sumarMinutosHHMM(hhmm, dur);
-
-    if (!esCualquiera) {
-      if (espObj && !trabajadorDisponibleEnHora(espObj, infoDia, m, m + dur)) continue;
-      if (hayChoqueCitaWhatsapp(citas, fechaISO, espNombre, hhmm, horaFin)) continue;
-      slots.push({ hora: hhmm, especialista: espObj?.nombre || espNombre });
-    } else if (especialistas.length > 0) {
-      const libre = especialistas.find(
-        e => trabajadorDisponibleEnHora(e, infoDia, m, m + dur) && !hayChoqueCitaWhatsapp(citas, fechaISO, e.nombre, hhmm, horaFin)
-      );
-      if (libre) {
-        slots.push({ hora: hhmm, especialista: libre.nombre });
-      }
-    } else {
-      if (!hayChoqueCitaWhatsapp(citas, fechaISO, "", hhmm, horaFin)) {
-        slots.push({ hora: hhmm, especialista: "Equipo" });
+  const calcularSlotsParaEsp = (eObj, nombreE) => {
+    const normE = normalizarTxt(nombreE || "");
+    const ocupadasE = ocupadasDia
+      .filter(o => !normE || !o.especialista || o.especialista === normE)
+      .sort((a, b) => a.ini - b.ini);
+    const out = [];
+    for (const [tIni, tFin] of tramosDia) {
+      let m = tIni;
+      while (m + dur <= tFin) {
+        const choque = ocupadasE.find(o => m < o.fin && (m + dur) > o.ini);
+        if (choque) {
+          m = Math.max(m + 1, choque.fin);
+          continue;
+        }
+        if (eObj && !trabajadorDisponibleEnHora(eObj, infoDia, m, m + dur)) {
+          m += dur;
+          continue;
+        }
+        const pasaAhora = !esHoy || m > col.horaMin;
+        const pasaFiltro = desdeMinFiltro === null || m >= desdeMinFiltro;
+        if (pasaAhora && pasaFiltro) {
+          out.push(m);
+        }
+        m += dur;
       }
     }
+    return out;
+  };
+
+  const slotMap = new Map();
+  if (!esCualquiera) {
+    const nomFinal = espObj?.nombre || espNombre;
+    calcularSlotsParaEsp(espObj, nomFinal).forEach(m => {
+      if (!slotMap.has(m)) slotMap.set(m, nomFinal);
+    });
+  } else if (especialistas.length > 0) {
+    for (const e of especialistas) {
+      calcularSlotsParaEsp(e, e.nombre).forEach(m => {
+        if (!slotMap.has(m)) slotMap.set(m, e.nombre);
+      });
+    }
+  } else {
+    calcularSlotsParaEsp(null, "").forEach(m => {
+      if (!slotMap.has(m)) slotMap.set(m, "Equipo");
+    });
   }
-  return slots;
+
+  return [...slotMap.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([m, especialista]) => ({
+      hora: `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`,
+      especialista,
+    }));
 }
 
 function buscarSiguienteDiaDisponible(st, desdeISO, espNombre, durSvc) {

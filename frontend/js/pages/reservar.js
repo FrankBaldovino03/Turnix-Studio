@@ -314,7 +314,17 @@
     const negAbierto = !esNoLaborable && (Boolean(excepcionDia) || !diasNeg.length || diasNeg.includes(infoDia.largo));
     const turnosNegocioDia = excepcionDia?.turnos || neg.turnos || null;
 
-    const durSvc = Number(selServicio?.duracion || 45);
+    const durSvc = selServicio ? Math.max(5, Number(selServicio.duracion || 45)) : 0;
+    if (!selServicio) {
+      selHora = "";
+      $("pub-hours-grid").innerHTML = `
+        <div class="pub-hours-empty">
+          Selecciona primero un servicio arriba para calcular y mostrar los horarios disponibles según su duración.
+        </div>`;
+      actualizarResumen();
+      return;
+    }
+
     const iniMin = parseHora12A24(neg.horaAbre, 8);
     const finMin = Math.max(iniMin + 60, parseHora12A24(neg.horaCierra, 20));
     const esHoy = selFecha === hoyLocalISO();
@@ -335,54 +345,68 @@
       .map(c => {
         const ini = hhmmAMin(c.hora);
         const fin = c.horaFin ? hhmmAMin(c.horaFin) : ini + 45;
-        return { especialista: String(c.especialista || "").trim().toLowerCase(), ini, fin: Math.max(ini + 15, fin) };
+        return { especialista: String(c.especialista || "").trim().toLowerCase(), ini, fin: Math.max(ini + 5, fin) };
       });
 
-    const especialistaOcupado = (nombreEsp, minIni, minFin) => {
+    const tramosDia = [];
+    if (turnosNegocioDia) {
+      if (turnosNegocioDia.mananaActiva) {
+        tramosDia.push([turnoAMin(turnosNegocioDia.mananaIni), turnoAMin(turnosNegocioDia.mananaFin)]);
+      }
+      if (turnosNegocioDia.tardeActiva) {
+        tramosDia.push([turnoAMin(turnosNegocioDia.tardeIni), turnoAMin(turnosNegocioDia.tardeFin)]);
+      }
+    } else {
+      tramosDia.push([iniMin, finMin]);
+    }
+
+    const calcularSlotsParaEspecialista = (espItem, nombreEsp) => {
       const normEsp = String(nombreEsp || "").trim().toLowerCase();
-      return ocupadasDia.some(o =>
-        (!normEsp || !o.especialista || o.especialista === normEsp) &&
-        minIni < o.fin && minFin > o.ini
-      );
+      const ocupadasEsp = ocupadasDia
+        .filter(o => !normEsp || !o.especialista || o.especialista === normEsp)
+        .sort((a, b) => a.ini - b.ini);
+      const resMins = [];
+      for (const [tIni, tFin] of tramosDia) {
+        let m = tIni;
+        while (m + durSvc <= tFin) {
+          const choque = ocupadasEsp.find(o => m < o.fin && (m + durSvc) > o.ini);
+          if (choque) {
+            // Saltar exactamente al minuto en que termina la cita que choca
+            m = Math.max(m + 1, choque.fin);
+            continue;
+          }
+          if (espItem && !trabajadorDisponibleEnHora(espItem, infoDia, m, m + durSvc)) {
+            m += durSvc;
+            continue;
+          }
+          if (!esHoy || m > minAhora) {
+            resMins.push(m);
+          }
+          m += durSvc;
+        }
+      }
+      return resMins;
     };
 
     const listaEsps = pubData.especialistas || [];
     const disponibles = [];
     if (negAbierto) {
-      // Construir horarios candidatos cada 15 min + horas exactas de finalización de citas existentes (ej. 8:45, 9:35, 10:00)
-      const candidatosSet = new Set();
-      for (let m = iniMin; m + durSvc <= finMin; m += 15) {
-        candidatosSet.add(m);
+      const minsSet = new Set();
+      if (selEspecialista !== "__cualquiera__") {
+        calcularSlotsParaEspecialista(espObj, selEspecialista).forEach(m => minsSet.add(m));
+      } else if (listaEsps.length > 0) {
+        listaEsps.forEach(e => {
+          calcularSlotsParaEspecialista(e, e.nombre).forEach(m => minsSet.add(m));
+        });
+      } else {
+        calcularSlotsParaEspecialista(null, "").forEach(m => minsSet.add(m));
       }
-      ocupadasDia.forEach(o => {
-        if (o.fin >= iniMin && o.fin + durSvc <= finMin) {
-          candidatosSet.add(o.fin);
-        }
-      });
-      const candidatos = [...candidatosSet].sort((a, b) => a - b);
-
-      for (const m of candidatos) {
-        if (esHoy && m <= minAhora) continue;
-        if (turnosNegocioDia) {
-          const trN = turnosNegocioDia;
-          const enMN = trN.mananaActiva && m >= turnoAMin(trN.mananaIni) && (m + durSvc) <= turnoAMin(trN.mananaFin);
-          const enTN = trN.tardeActiva && m >= turnoAMin(trN.tardeIni) && (m + durSvc) <= turnoAMin(trN.tardeFin);
-          if (!enMN && !enTN) continue;
-        }
-        const hhmm = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-        if (selEspecialista !== "__cualquiera__") {
-          if (especialistaOcupado(selEspecialista, m, m + durSvc)) continue;
-          if (espObj && !trabajadorDisponibleEnHora(espObj, infoDia, m, m + durSvc)) continue;
-        } else if (listaEsps.length > 0) {
-          const hayLibre = listaEsps.some(
-            e => trabajadorDisponibleEnHora(e, infoDia, m, m + durSvc) && !especialistaOcupado(e.nombre, m, m + durSvc)
-          );
-          if (!hayLibre) continue;
-        } else {
-          if (especialistaOcupado("", m, m + durSvc)) continue;
-        }
-        disponibles.push(hhmm);
-      }
+      [...minsSet]
+        .sort((a, b) => a - b)
+        .forEach(m => {
+          const hhmm = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+          disponibles.push(hhmm);
+        });
     }
 
     if (!disponibles.includes(selHora)) {
