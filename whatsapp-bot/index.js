@@ -1505,7 +1505,19 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
         const remitente = await extraerNumeroRemitente(sock, msg);
         const texto = extraerTextoMensaje(msg);
 
-        if (msg.key.fromMe && remitente && remitente !== miNumero) continue;
+        // Si el agente humano de soporte escribe desde el WhatsApp del sistema, detectar si da la sesión por terminada
+        if (!esSesionNegocio && msg.key.fromMe) {
+          if (texto && estaEnSoporteHumano(jid) && esMensajeCierreAgente(texto)) {
+            finalizarSoporteHumano(jid);
+            conversacionesActivas.delete(jid);
+            cancelarFollowUp(jid);
+            cancelarCierreInactividad(jid);
+            console.log(`[Soporte Humano] Sesión dada por terminada por el agente para ${jid}. Bot reactivado.`);
+          }
+          if (remitente && remitente !== miNumero) continue;
+        } else if (msg.key.fromMe && remitente && remitente !== miNumero) {
+          continue;
+        }
 
         // Si el cliente envía audio/imagen/video/sticker/documento al Bot de reservas, responder con mensaje de respaldo
         // Ignorar mensajes internos de protocolo de WhatsApp (ej. mensajes temporales, senderKeyDistribution, etc.)
@@ -1592,7 +1604,15 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
           continue;
         }
 
-        // 3. Si es el Bot del sistema Turnix (+57 3015454159): responde cualquier consulta administrativa, soporte, finanzas, inventario, etc.
+        // 3. Si es el Bot del sistema Turnix (+57 3015454159):
+        // Si este chat fue transferido a un agente humano de soporte técnico, el bot NO responde nada
+        // hasta que el agente dé la sesión por terminada.
+        if (estaEnSoporteHumano(jid)) {
+          cancelarFollowUp(jid);
+          cancelarCierreInactividad(jid);
+          continue;
+        }
+
         try {
           const yaSaludadoSys = conversacionesActivas.has(jid);
           const res = await fetch(`${TURNIX_API_URL}/api/whatsapp/ask`, {
@@ -1617,13 +1637,16 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
             }
             const limpio = texto.trim().toLowerCase();
             const replyLow = String(data.reply || "").toLowerCase();
+            const esTransferenciaHumano = esRespuestaTransferenciaHumano(data.reply);
+            if (esTransferenciaHumano) {
+              activarSoporteHumano(jid);
+              console.log(`[Soporte Humano] Bot pausado para ${jid} hasta que el agente dé la sesión por terminada.`);
+            }
             const esCierreConversacion =
+              esTransferenciaHumano ||
               replyLow.includes("haber resuelto tu duda") ||
               replyLow.includes("escríbeme con toda confianza") ||
               replyLow.includes("escribeme con toda confianza") ||
-              replyLow.includes("contacto con un agente de soporte") ||
-              replyLow.includes("asesor humano de turnix") ||
-              replyLow.includes("enseguida te atendemos") ||
               /^(?:si+|sí+|claro|sip|yes|resuelto|ya quedo|ya quedó|ya|gracias|muchas gracias|excelente|perfecto|listo|no+|todavia no|todavía no|aun no|aún no)$/i.test(limpio);
 
             if (esCierreConversacion) {
@@ -1650,6 +1673,74 @@ async function iniciarSesionWhatsApp(sessionKey, authDir, esSesionNegocio = fals
   } finally {
     startingSessions.delete(sessionKey);
   }
+}
+
+const soporteHumanoChats = new Set();
+let _soporteHumanoCargado = false;
+
+function _cargarSoporteHumanoSiFalta() {
+  if (_soporteHumanoCargado) return;
+  _soporteHumanoCargado = true;
+  try {
+    const db = leerEstadoJson();
+    const map = db.soporte_humano_chats || {};
+    Object.keys(map).forEach(k => {
+      if (map[k]) soporteHumanoChats.add(k);
+    });
+  } catch (_) {}
+}
+
+function estaEnSoporteHumano(jid) {
+  if (!jid) return false;
+  _cargarSoporteHumanoSiFalta();
+  return soporteHumanoChats.has(jid);
+}
+
+function activarSoporteHumano(jid) {
+  if (!jid) return;
+  _cargarSoporteHumanoSiFalta();
+  soporteHumanoChats.add(jid);
+  try {
+    const db = leerEstadoJson();
+    db.soporte_humano_chats = db.soporte_humano_chats || {};
+    db.soporte_humano_chats[jid] = new Date().toISOString();
+    guardarEstadoJson(db);
+  } catch (_) {}
+}
+
+function finalizarSoporteHumano(jid) {
+  if (!jid) return;
+  _cargarSoporteHumanoSiFalta();
+  soporteHumanoChats.delete(jid);
+  try {
+    const db = leerEstadoJson();
+    if (db.soporte_humano_chats && db.soporte_humano_chats[jid]) {
+      delete db.soporte_humano_chats[jid];
+      guardarEstadoJson(db);
+    }
+  } catch (_) {}
+}
+
+function esRespuestaTransferenciaHumano(replyText) {
+  const low = String(replyText || "").toLowerCase();
+  return (
+    low.includes("contacto con un agente de soporte") ||
+    low.includes("agente de soporte técnico") ||
+    low.includes("agente de soporte tecnico") ||
+    low.includes("asesor humano de turnix") ||
+    low.includes("se pondrá en contacto contigo") ||
+    low.includes("se pondra en contacto contigo") ||
+    low.includes("enseguida te atendemos") ||
+    low.includes("transferirte con un agente") ||
+    low.includes("conectaré con un agente") ||
+    low.includes("conectare con un agente")
+  );
+}
+
+function esMensajeCierreAgente(texto) {
+  const t = String(texto || "").trim();
+  if (!t) return false;
+  return /(?:^\/(?:fin|cerrar|terminar|bot)\b|^#(?:fin|cerrar)\b|\b(?:sesi[oó]n\s+(?:terminada|finalizada|cerrada)|dar\s+por\s+terminada|damos\s+por\s+terminada|doy\s+por\s+terminada|fin\s+(?:de\s+)?(?:la\s+)?(?:sesi[oó]n|soporte)|cerrar\s+(?:la\s+)?(?:sesi[oó]n|soporte|caso|ticket)|caso\s+cerrado|ticket\s+cerrado|soporte\s+(?:terminado|finalizado|cerrado)|atenci[oó]n\s+(?:terminada|finalizada))\b)/i.test(t);
 }
 
 function elegirSocketParaEnvio(negocioTel) {
