@@ -316,14 +316,33 @@ async function sincronizarDesdeSupabase(forzar = false) {
       localStorage.setItem("turnix_negocio", JSON.stringify(user));
     }
 
-    // Comparar y reemplazar las colecciones de Supabase (si se borró algo en la BD, desaparece aquí)
+    // Comparar y sincronizar las colecciones de Supabase (para 'citas' se fusiona para que NUNCA se borre ninguna cita)
     let cambio = false;
     _CLAVES_SYNC_DB.forEach(k => {
       if (data.store[k] !== undefined) {
+        let nextVal = data.store[k];
+        if (k === "citas" && Array.isArray(nextVal) && Array.isArray(store.citas)) {
+          const fusion = [...nextVal];
+          const existeEnRemoto = c => fusion.some(r =>
+            (c.id && r.id === c.id) ||
+            (
+              String(r.fecha || "") === String(c.fecha || "") &&
+              String(r.hora || "").slice(0, 5) === String(c.hora || "").slice(0, 5) &&
+              String(r.cliente || "").trim().toLowerCase() === String(c.cliente || "").trim().toLowerCase() &&
+              String(r.servicio || "").trim().toLowerCase() === String(c.servicio || "").trim().toLowerCase()
+            )
+          );
+          store.citas.forEach(loc => {
+            if (loc && !existeEnRemoto(loc)) {
+              fusion.push(loc);
+            }
+          });
+          nextVal = fusion;
+        }
         const prevJson = JSON.stringify(store[k] ?? null);
-        const nextJson = JSON.stringify(data.store[k] ?? null);
+        const nextJson = JSON.stringify(nextVal ?? null);
         if (prevJson !== nextJson) {
-          store[k] = data.store[k];
+          store[k] = nextVal;
           cambio = true;
         }
       }

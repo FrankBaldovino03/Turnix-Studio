@@ -68,6 +68,146 @@ def _safe_date(val: str | None, default_iso: str | None = None) -> str | None:
     return default_iso
 
 
+def _es_uuid_valido(val: str | None) -> bool:
+    try:
+        uuid.UUID(str(val or "").strip())
+        return True
+    except Exception:
+        return False
+
+
+def _id_cita_uuid(est_id: str, ct: dict) -> str:
+    raw_id = str(ct.get("id") or "").strip()
+    if _es_uuid_valido(raw_id):
+        return raw_id
+    semilla = raw_id or (
+        f"{_safe_date(ct.get('fecha'), '')}|{_safe_time(ct.get('hora'), '09:00:00')}|"
+        f"{_norm(ct.get('cliente') or '')}|{_norm(ct.get('servicio') or '')}|{_norm(ct.get('especialista') or '')}"
+    )
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"turnix-cita::{est_id}::{semilla}"))
+
+
+def _build_cita_row(
+    est_id: str,
+    ct: dict,
+    hoy_iso: str,
+    cli_map: dict | None = None,
+    esp_map: dict | None = None,
+    srv_map: dict | None = None,
+) -> dict:
+    estados_validos = {"agendada", "progreso", "completada", "pagada", "cancelada"}
+    est_c = str(ct.get("estado") or "agendada").strip().lower()
+    if est_c not in estados_validos:
+        est_c = "agendada"
+    precio = float(ct.get("precio") or 0)
+    com_pct = float(ct.get("comisionPct") if ct.get("comisionPct") is not None else 40)
+    com_val = round(precio * (com_pct / 100.0))
+    t10 = re.sub(r"\D", "", str(ct.get("telefono") or ""))[-10:]
+    cod_raw = str(ct.get("codigoReserva") or "").strip()
+    if not cod_raw:
+        cid_raw = str(ct.get("id") or "").strip()
+        cod_raw = f"TX-{cid_raw[-5:]}" if cid_raw else "TX-0000"
+    metodo_raw = str(ct.get("metodoPago") or "").strip()[:30] or None
+    return {
+        "id_cita": _id_cita_uuid(est_id, ct),
+        "id_establecimiento": est_id,
+        "id_cliente": (cli_map or {}).get(t10),
+        "id_especialista": (esp_map or {}).get(_norm(ct.get("especialista") or "")),
+        "id_servicio": (srv_map or {}).get(_norm(ct.get("servicio") or "")),
+        "cliente_nombre": str(ct.get("cliente") or "Cliente").strip()[:160] or "Cliente",
+        "cliente_telefono": str(ct.get("telefono") or "").strip()[:30],
+        "cliente_correo": str(ct.get("correo") or "").strip()[:180],
+        "wa_jid": str(ct.get("waJid") or "").strip()[:120],
+        "especialista_nombre": str(ct.get("especialista") or "").strip()[:140],
+        "servicio_nombre": str(ct.get("servicio") or "Servicio").strip()[:150] or "Servicio",
+        "codigo_reserva": cod_raw[:30],
+        "fecha": _safe_date(ct.get("fecha"), hoy_iso),
+        "hora_inicio": _safe_time(ct.get("hora"), "09:00:00"),
+        "hora_fin": _safe_time(ct.get("horaFin") or ct.get("hora"), "09:45:00"),
+        "valor_total": precio,
+        "comision_pct": com_pct,
+        "comision_valor": com_val,
+        "metodo_pago": metodo_raw,
+        "estado": est_c,
+        "origen": str(ct.get("origen") or "panel").strip()[:20] or "panel",
+        "nomina_cerrada": bool(ct.get("nominaCerrada")),
+        "notas": str(ct.get("notas") or ""),
+    }
+
+
+def guardar_cita_directa_supabase(
+    est_id: str,
+    cita: dict,
+    cliente: dict | None = None,
+    email_negocio: str = "",
+) -> bool:
+    """Persiste inmediatamente una cita (enlace público o WhatsApp) en Supabase usando upsert sin borrar ninguna cita."""
+    if not isinstance(cita, dict):
+        return False
+    try:
+        db = get_db()
+        eid = str(est_id or "").strip()
+        if not eid and email_negocio:
+            res_e = (
+                db.table("establecimientos")
+                .select("id_establecimiento")
+                .ilike("correo", str(email_negocio).strip())
+                .limit(1)
+                .execute()
+            )
+            if res_e.data:
+                eid = str(res_e.data[0]["id_establecimiento"])
+        if not eid:
+            return False
+
+        hoy_iso = datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
+        id_maps = _ID_MAPS.get(eid) or {}
+        row = _build_cita_row(
+            eid,
+            cita,
+            hoy_iso,
+            cli_map=id_maps.get("cli"),
+            esp_map=id_maps.get("esp"),
+            srv_map=id_maps.get("srv"),
+        )
+        db.table("citas").upsert(row, on_conflict="id_cita").execute()
+
+        # Si viene cliente nuevo, asegurarlo también en tabla clientes si no existe por teléfono
+        if isinstance(cliente, dict) and cliente.get("nombre"):
+            tel_c = str(cliente.get("telefono") or "").strip()[:30]
+            try:
+                existe_cli = False
+                if tel_c:
+                    q_cli = (
+                        db.table("clientes")
+                        .select("id_cliente")
+                        .eq("id_establecimiento", eid)
+                        .eq("telefono_whatsapp", tel_c)
+                        .limit(1)
+                        .execute()
+                    )
+                    existe_cli = bool(q_cli.data)
+                if not existe_cli:
+                    db.table("clientes").insert({
+                        "id_establecimiento": eid,
+                        "nombre": str(cliente.get("nombre") or "Cliente")[:160],
+                        "correo": str(cliente.get("correo") or "-")[:180],
+                        "telefono_whatsapp": tel_c,
+                        "wa_jid": str(cliente.get("waJid") or "")[:120],
+                        "fecha_ultimo_servicio": _safe_date(cliente.get("ultima"), hoy_iso),
+                    }).execute()
+            except Exception:
+                pass
+
+        with _SYNC_LOCK:
+            (_SECTION_HASHES.get(eid) or {}).pop("citas", None)
+        invalidar_cache_negocio(eid)
+        return True
+    except Exception as e:
+        print(f"[Supabase] Error guardando cita directa: {e}")
+        return False
+
+
 def _safe_time(val: str | None, default_t: str = "09:00:00") -> str:
     s = str(val or "").strip()
     m = re.match(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$", s)
@@ -488,47 +628,32 @@ def sincronizar_store_a_supabase(user_data: dict, store_data: dict) -> str | Non
                 id_maps["cli"] = cli_map
                 prev_h["clis"] = h_clis
 
-            # --- Citas ---
+            # --- Citas (UPSERT seguro: NUNCA hace delete masivo para que ninguna cita se borre jamás) ---
             raw_citas = store_data.get("citas") or []
             h_citas = _hash_obj(raw_citas)
             if prev_h.get("citas") != h_citas:
-                db.table("citas").delete().eq("id_establecimiento", est_id).execute()
-                estados_validos = {"agendada", "progreso", "completada", "pagada", "cancelada"}
-                citas_rows = []
-                for ct in raw_citas:
-                    est_c = str(ct.get("estado") or "agendada").strip().lower()
-                    if est_c not in estados_validos:
-                        est_c = "agendada"
-                    precio = float(ct.get("precio") or 0)
-                    com_pct = float(ct.get("comisionPct") if ct.get("comisionPct") is not None else 40)
-                    com_val = round(precio * (com_pct / 100.0))
-                    t10 = re.sub(r"\D", "", str(ct.get("telefono") or ""))[-10:]
-                    citas_rows.append({
-                        "id_establecimiento": est_id,
-                        "id_cliente": cli_map.get(t10),
-                        "id_especialista": esp_map.get(_norm(ct.get("especialista") or "")),
-                        "id_servicio": srv_map.get(_norm(ct.get("servicio") or "")),
-                        "cliente_nombre": str(ct.get("cliente") or "Cliente"),
-                        "cliente_telefono": str(ct.get("telefono") or ""),
-                        "cliente_correo": str(ct.get("correo") or ""),
-                        "wa_jid": str(ct.get("waJid") or ""),
-                        "especialista_nombre": str(ct.get("especialista") or ""),
-                        "servicio_nombre": str(ct.get("servicio") or "Servicio"),
-                        "codigo_reserva": str(ct.get("codigoReserva") or ct.get("id") or "TX-0000"),
-                        "fecha": _safe_date(ct.get("fecha"), hoy_iso),
-                        "hora_inicio": _safe_time(ct.get("hora"), "09:00:00"),
-                        "hora_fin": _safe_time(ct.get("horaFin") or ct.get("hora"), "09:45:00"),
-                        "valor_total": precio,
-                        "comision_pct": com_pct,
-                        "comision_valor": com_val,
-                        "metodo_pago": ct.get("metodoPago") or None,
-                        "estado": est_c,
-                        "origen": str(ct.get("origen") or "panel"),
-                        "nomina_cerrada": bool(ct.get("nominaCerrada")),
-                        "notas": str(ct.get("notas") or ""),
-                    })
+                citas_rows = [
+                    _build_cita_row(
+                        est_id,
+                        ct,
+                        hoy_iso,
+                        cli_map=cli_map,
+                        esp_map=esp_map,
+                        srv_map=srv_map,
+                    )
+                    for ct in raw_citas
+                    if isinstance(ct, dict)
+                ]
                 if citas_rows:
-                    db.table("citas").insert(citas_rows).execute()
+                    try:
+                        db.table("citas").upsert(citas_rows, on_conflict="id_cita").execute()
+                    except Exception as e_batch:
+                        print(f"[Supabase] Batch upsert citas falló, guardando fila por fila: {e_batch}")
+                        for row_c in citas_rows:
+                            try:
+                                db.table("citas").upsert(row_c, on_conflict="id_cita").execute()
+                            except Exception as e_row:
+                                print(f"[Supabase] Error guardando cita {row_c.get('id_cita')}: {e_row}")
                 prev_h["citas"] = h_citas
 
             # --- Categorías y Productos ---

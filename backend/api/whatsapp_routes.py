@@ -94,6 +94,26 @@ def whatsapp_report_session():
     return jsonify(ok=True, session=sess)
 
 
+@whatsapp_bp.post("/api/whatsapp/sync-cita")
+def whatsapp_sync_cita():
+    """Persiste inmediatamente en Supabase una cita creada o modificada por el bot local de WhatsApp."""
+    if not _es_bot_local():
+        return jsonify(ok=False, error="No autorizado."), 403
+    from services.supabase_sync_service import guardar_cita_directa_supabase
+
+    data = request.get_json(silent=True) or {}
+    cita = data.get("cita")
+    if not isinstance(cita, dict):
+        return jsonify(ok=False, error="Cita inválida."), 400
+    ok = guardar_cita_directa_supabase(
+        est_id=str(data.get("id_establecimiento") or ""),
+        cita=cita,
+        cliente=data.get("cliente") if isinstance(data.get("cliente"), dict) else None,
+        email_negocio=str(data.get("email") or ""),
+    )
+    return jsonify(ok=ok)
+
+
 @whatsapp_bp.post("/api/whatsapp/ask")
 def whatsapp_ask():
     """Responde una pregunta para el número de WhatsApp del local."""

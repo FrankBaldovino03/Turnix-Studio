@@ -803,6 +803,21 @@ function guardarCitaDesdeWhatsapp(negocioTel, remitenteNum, flow, remitenteJid =
   } catch (_) {}
 
   guardarEstadoJson(db);
+
+  // Persistir inmediatamente en Supabase vía backend local para que ninguna cita de WhatsApp se pierda jamás
+  try {
+    fetch(`${TURNIX_API_URL}/api/whatsapp/sync-cita`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_establecimiento: String(usr.id_establecimiento || ""),
+        email: String(usr.email || ""),
+        cita: { ...nuevaCita, codigoReserva: codigo },
+        cliente: nuevoCli,
+      }),
+    }).catch(() => {});
+  } catch (_) {}
+
   return { cita: nuevaCita, codigo, neg, ubicacion, dur };
 }
 
@@ -811,6 +826,7 @@ function cancelarCitaDesdeWhatsapp(negocioTel, citaId) {
   const target = (db.by_phone || {})[negocioTel] || db.latest;
   if (!target || !target.store) return null;
   const st = target.store;
+  const usr = target.user || {};
   const cita = (st.citas || []).find(c => c.id === citaId);
   if (!cita) return null;
   cita.estado = "cancelada";
@@ -818,6 +834,19 @@ function cancelarCitaDesdeWhatsapp(negocioTel, citaId) {
     db.latest.store = st;
   }
   guardarEstadoJson(db);
+
+  try {
+    fetch(`${TURNIX_API_URL}/api/whatsapp/sync-cita`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id_establecimiento: String(usr.id_establecimiento || ""),
+        email: String(usr.email || ""),
+        cita,
+      }),
+    }).catch(() => {});
+  } catch (_) {}
+
   return cita;
 }
 

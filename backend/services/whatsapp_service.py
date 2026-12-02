@@ -223,6 +223,27 @@ def _guardar_estado_negocio_unlocked(telefono: str, user_data: dict, store_data:
         if prev_queue:
             store_data["publicQueue"] = list(prev_queue)
         prev_citas_list = prev_st.get("citas") or []
+
+        # Fusionar citas previas para que NUNCA se borre ninguna cita (ni de días siguientes ni de WhatsApp/enlace)
+        incoming_citas = list(store_data.get("citas") or [])
+        inc_ids = {str(c.get("id") or "").strip() for c in incoming_citas if isinstance(c, dict) and c.get("id")}
+        inc_fps = {
+            f"{str(c.get('fecha') or '').strip()}|{str(c.get('hora') or '').strip()[:5]}|{_norm(c.get('cliente'))}|{_norm(c.get('servicio'))}"
+            for c in incoming_citas
+            if isinstance(c, dict)
+        }
+        for pc in prev_citas_list:
+            if not isinstance(pc, dict):
+                continue
+            pc_id = str(pc.get("id") or "").strip()
+            pc_fp = f"{str(pc.get('fecha') or '').strip()}|{str(pc.get('hora') or '').strip()[:5]}|{_norm(pc.get('cliente'))}|{_norm(pc.get('servicio'))}"
+            if (pc_id and pc_id in inc_ids) or pc_fp in inc_fps:
+                continue
+            incoming_citas.append(pc)
+            if pc_id:
+                inc_ids.add(pc_id)
+            inc_fps.add(pc_fp)
+        store_data["citas"] = incoming_citas
     else:
         prev_citas_list = []
 
@@ -796,6 +817,25 @@ def registrar_reserva_publica(slug: str, data: dict) -> tuple[bool, dict]:
 
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Persistir inmediatamente en Supabase para que la cita NUNCA dependa de que el panel esté abierto
+    try:
+        from services.supabase_sync_service import guardar_cita_directa_supabase
+
+        nueva_cita_db = {**nueva_cita, "codigoReserva": codigo_reserva, "correo": correo if "@" in correo else ""}
+        threading.Thread(
+            target=guardar_cita_directa_supabase,
+            kwargs={
+                "est_id": str(usr.get("id_establecimiento") or ""),
+                "cita": nueva_cita_db,
+                "cliente": nuevo_cliente,
+                "email_negocio": str(usr.get("email") or ""),
+            },
+            daemon=True,
+        ).start()
+    except Exception as e_sb:
+        print(f"[Reserva Pública] Aviso al persistir en Supabase: {e_sb}")
+
     return True, {
         "cita": nueva_cita,
         "codigo": codigo_reserva,
