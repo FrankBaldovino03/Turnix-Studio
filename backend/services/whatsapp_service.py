@@ -1395,16 +1395,20 @@ def _enviar_via_apps_script_https(
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            raw = resp.read().decode("utf-8", errors="ignore")
+            raw = resp.read().decode("utf-8", errors="ignore").strip()
             try:
                 data = json.loads(raw)
-                if data.get("ok"):
+                if isinstance(data, dict) and data.get("ok") is True:
                     return True, "Código enviado vía HTTPS"
-                return False, str(data.get("error") or raw[:120])
+                err_msg = data.get("error") if isinstance(data, dict) else raw[:160]
+                return False, f"Apps Script rechazó el envío: {err_msg}"
             except Exception:
-                if 200 <= resp.status < 300:
-                    return True, "Código enviado vía HTTPS"
-                return False, f"HTTP {resp.status}"
+                # Google Apps Script devuelve HTML 200 cuando requiere permisos, caducó o excedió cuota: NO es éxito
+                snippet = re.sub(r"\s+", " ", raw)[:160]
+                return False, f"Apps Script devolvió respuesta no JSON (HTTP {resp.status}): {snippet}"
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="ignore")[:160]
+        return False, f"Apps Script HTTP {e.code}: {body}"
     except Exception as e:
         return False, str(e)
 
@@ -1413,8 +1417,13 @@ def _enviar_via_brevo_https(destino_email: str, asunto: str, html_body: str, tex
     brevo_key = os.getenv("BREVO_API_KEY", "").strip()
     if not brevo_key:
         return False, ""
+    sender_email = (
+        os.getenv("BREVO_SENDER_EMAIL", "").strip()
+        or remitente_email
+        or "sqxsolutionstech@gmail.com"
+    )
     payload = json.dumps({
-        "sender": {"name": "Turnix", "email": remitente_email or "sqxsolutionstech@gmail.com"},
+        "sender": {"name": "Turnix", "email": sender_email},
         "to": [{"email": destino_email}],
         "subject": asunto,
         "htmlContent": html_body,
@@ -1433,9 +1442,14 @@ def _enviar_via_brevo_https(destino_email: str, asunto: str, html_body: str, tex
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
             if 200 <= resp.status < 300:
-                return True, "Código enviado vía HTTPS"
-            return False, f"HTTP {resp.status}"
+                return True, "Código enviado vía Brevo HTTPS"
+            return False, f"Brevo HTTP {resp.status}"
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="ignore")[:200]
+        print(f"[Correo Brevo] Error HTTP {e.code}: {body}")
+        return False, f"Brevo HTTP {e.code}: {body}"
     except Exception as e:
+        print(f"[Correo Brevo] Error: {e}")
         return False, str(e)
 
 
